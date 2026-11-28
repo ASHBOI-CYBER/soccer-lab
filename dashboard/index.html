@@ -283,10 +283,21 @@
     $("updated").textContent = "Updated " + new Date(data.generated).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }) + " · refreshes every 5 minutes";
   }
 
+  // the team's private link: ...github.io/soccer-lab/#k=KEY opens the page with no login (key checked by the database)
+  let linkKey = (location.hash.match(/k=([\w-]+)/) || [])[1] || "";
+  if (linkKey) { try { localStorage.setItem("statsKey", linkKey); } catch {} }
+  else { try { linkKey = localStorage.getItem("statsKey") || ""; } catch {} }
+
   async function load() {
     $("updated").textContent = "Loading…";
-    const { data: d, error } = await sb.rpc("admin_dashboard", { p_days: days });
+    const { data: d, error } = linkKey
+      ? await sb.rpc("dashboard_by_key", { p_key: linkKey, p_days: days })
+      : await sb.rpc("admin_dashboard", { p_days: days });
     if (error) {
+      if (linkKey && /not allowed/.test(error.message)) {
+        linkKey = ""; try { localStorage.removeItem("statsKey"); } catch {}
+        return showLogin("That link has been turned off. Ask Asher for the new one, or log in.");
+      }
       if (/not allowed/.test(error.message)) { await sb.auth.signOut(); return showLogin("This account isn't a team admin."); }
       $("updated").textContent = "Couldn't load: " + error.message; return;
     }
@@ -312,7 +323,8 @@
   });
   setInterval(() => { if (!$("app").hidden && document.visibilityState === "visible") load(); }, 5 * 60 * 1000);
 
-  sb.auth.getSession().then(({ data: s }) => (s.session ? showApp() : showLogin()));
+  if (linkKey) { $("out").hidden = true; showApp(); }
+  else sb.auth.getSession().then(({ data: s }) => (s.session ? showApp() : showLogin()));
 </script>
 </body>
 </html>

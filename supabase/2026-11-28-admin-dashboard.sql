@@ -1,14 +1,12 @@
 -- 2026-11-28: numbers for the team dashboard (dashboard/index.html). Portal admins only.
 -- Who paid or started a trial (RevenueCat webhook -> purchase_events, real App Store only), and what they do in the app
 -- (AI uses, Socco messages, XP, onboarding answers). No names, emails or messages: a short id per person.
-create or replace function public.admin_dashboard(p_days int default 14) returns jsonb
+create or replace function private.dashboard_data(p_days int default 14) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
   since date := (now() at time zone 'utc')::date - greatest(1, least(p_days, 90)) + 1;
   out jsonb;
 begin
-  if not private.is_portal_admin() then raise exception 'not allowed'; end if;
-
   with ev as (
     select * from public.purchase_events where environment = 'PRODUCTION' and app_user_id is not null and type <> 'TRANSFER'),
   buyers as (
@@ -86,5 +84,28 @@ begin
   ) into out;
   return out;
 end $$;
+revoke all on function private.dashboard_data(int) from public, anon, authenticated;
+
+-- Portal admins, logged in.
+create or replace function public.admin_dashboard(p_days int default 14) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_portal_admin() then raise exception 'not allowed'; end if;
+  return private.dashboard_data(p_days);
+end $$;
 revoke all on function public.admin_dashboard(int) from public, anon;
 grant execute on function public.admin_dashboard(int) to authenticated;
+
+-- 2026-11-28: a private link instead of a login (the team asked). The page sends the key from its link (#k=...);
+-- keys live only here, never in the repo. Remove a row to turn that link off.
+create table if not exists private.dashboard_keys (key text primary key, note text, created_at timestamptz default now());
+create or replace function public.dashboard_by_key(p_key text, p_days int default 14) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if p_key is null or length(p_key) < 24 or not exists (select 1 from private.dashboard_keys k where k.key = p_key) then
+    raise exception 'not allowed';
+  end if;
+  return private.dashboard_data(p_days);
+end $$;
+revoke all on function public.dashboard_by_key(text, int) from public;
+grant execute on function public.dashboard_by_key(text, int) to anon, authenticated;
