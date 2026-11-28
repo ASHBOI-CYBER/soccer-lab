@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soccer Lab Stats</title>
+<!-- Team dashboard (2026-11-28). Portal admins log in with their creator-portal email + password; the numbers come from
+     public.admin_dashboard() (supabase/2026-11-28-admin-dashboard.sql), which refuses anyone who isn't an admin.
+     No names or emails are shown: one short id per person. -->
+<style>
+  :root {
+    --bg: #05070d; --card: #0d1220; --line: #1b2336; --grid: #1a2133;
+    --ink: #eef2fb; --ink2: #aab4c8; --muted: #6f7a90;
+    --blue: #3d8bff; --blue-wash: rgba(61,139,255,.12);
+    --good: #34c27a; --warn: #e9a23b; --bad: #ef5d5d;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f4f6fb; --card: #ffffff; --line: #e2e7f0; --grid: #e9edf4;
+      --ink: #0d1424; --ink2: #44506a; --muted: #6b7690;
+      --blue: #1f6fe5; --blue-wash: rgba(31,111,229,.10);
+      --good: #1d9a5b; --warn: #b87412; --bad: #cf3838;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f6fb; --card: #ffffff; --line: #e2e7f0; --grid: #e9edf4;
+    --ink: #0d1424; --ink2: #44506a; --muted: #6b7690;
+    --blue: #1f6fe5; --blue-wash: rgba(31,111,229,.10);
+    --good: #1d9a5b; --warn: #b87412; --bad: #cf3838;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 24px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 18px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button, select, input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-child { border-radius: 10px 0 0 10px; }
+  .seg button:last-child { border-radius: 0 10px 10px 0; }
+  .seg button.on { background: var(--blue-wash); border-color: var(--blue); color: var(--ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tile .k { color: var(--ink2); font-size: 13px; }
+  .tile .v { font-size: 28px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .s { color: var(--muted); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .axis { stroke: var(--grid); stroke-width: 1; }
+  .bar { fill: var(--blue); }
+  .hit { fill: transparent; cursor: default; }
+  .hbar { display: grid; grid-template-columns: 110px 1fr 48px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .hbar .track { height: 14px; }
+  .hbar .fill { height: 14px; background: var(--blue); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .hbar .n { text-align: right; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .hbar .name { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 8px; display: none; z-index: 9; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--card); cursor: pointer; }
+  td.num, th.num { text-align: right; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .zero { color: var(--muted); }
+  #login { max-width: 380px; margin: 12vh auto 0; }
+  #login input { width: 100%; margin: 6px 0 10px; }
+  .err { color: var(--bad); font-size: 13px; min-height: 18px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<main id="login" hidden>
+  <div class="card">
+    <h1>Soccer Lab Stats</h1>
+    <p class="sub">For the team only. Log in with your creator-portal admin email and password.</p>
+    <form id="form">
+      <label class="sub">Email<input id="em" type="email" autocomplete="username" required></label>
+      <label class="sub">Password<input id="pw" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="err"></div>
+      <button class="primary" type="submit" style="width:100%">Log in</button>
+    </form>
+  </div>
+</main>
+
+<main id="app" hidden>
+  <div class="top">
+    <div>
+      <h1>Soccer Lab Stats</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="range">
+        <button data-d="7" type="button">7 days</button><button data-d="14" type="button" class="on">14 days</button><button data-d="30" type="button">30 days</button>
+      </div>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="out" type="button">Log out</button>
+    </div>
+  </div>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="grid2">
+    <div class="card"><h2>New accounts per day</h2><p class="sub">People who opened the app and made an account</p><div id="cAccounts"></div></div>
+    <div class="card"><h2>Money per day</h2><p class="sub">What people paid on the App Store (before Apple's cut)</p><div id="cRevenue"></div></div>
+    <div class="card"><h2>Paid purchases per day</h2><p class="sub">New Weekly or Yearly payments, including renewals</p><div id="cPaid"></div></div>
+    <div class="card"><h2>Free-month codes used per day</h2><p class="sub">Trials started with a creator code</p><div id="cTrials"></div></div>
+  </section>
+
+  <h2 style="margin:6px 2px 8px">AI features used per day</h2>
+  <section class="grid4">
+    <div class="card"><h2>Socco messages</h2><div id="cSocco"></div></div>
+    <div class="card"><h2>Film reviews</h2><div id="cFilm"></div></div>
+    <div class="card"><h2>Food scans</h2><div id="cFood"></div></div>
+    <div class="card"><h2>Nutrition plans</h2><div id="cPlan"></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Where people heard about us</h2><p class="sub">All accounts, from the start screens</p><div id="hSource"></div></div>
+    <div class="card"><h2>Playing level</h2><p class="sub">All accounts</p><div id="hLevel"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="top" style="margin-bottom:8px">
+      <div><h2>People who paid or started a trial</h2><p class="sub" style="margin:0">What each person has done in the app. Tap a column name to sort.</p></div>
+      <div class="seg" id="who">
+        <button data-k="paid" type="button" class="on">Paid</button><button data-k="trial" type="button">Free month</button><button data-k="all" type="button">Everyone</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table id="people"></table></div>
+  </section>
+
+  <p class="note">Numbers come straight from the app's database and the App Store (through RevenueCat). Test purchases are left out. XP goes up when someone finishes a drill. "Renewal off" means they turned off auto-renew and won't be charged again.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+  const URL_ = "https://pojdwcgicconsiiinyyi.supabase.co";
+  const KEY = "sb_publishable_HPvVa5jQ9raq6fAHbNAGgA_yUOJRv4A";   // the public key the app ships with
+  const sb = supabase.createClient(URL_, KEY);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => "$" + Number(n || 0).toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const int = (n) => Number(n || 0).toLocaleString("en");
+  const shortDay = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+  const ago = (t) => {
+    if (!t) return "–";
+    const m = Math.round((Date.now() - new Date(t)) / 60000);
+    if (m < 60) return m + " min ago"; if (m < 1440) return Math.round(m / 60) + " h ago"; return Math.round(m / 1440) + " d ago";
+  };
+  let days = 14, who = "paid", data = null, sortKey = "first", sortDir = -1;
+
+  // ---- tooltip
+  const tip = $("tip");
+  function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; moveTip(e); }
+  function moveTip(e) {
+    const w = tip.offsetWidth, x = Math.min(e.clientX + 12, innerWidth - w - 8);
+    tip.style.left = x + "px"; tip.style.top = (e.clientY - 36) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+
+  // ---- column chart: one measure, one hue; 4px rounded tops, square at the baseline; hairline grid
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+  }
+  function columns(el, rows, key, fmt, h = 170) {
+    const W = 560, L = 40, B = 22, T = 8, n = rows.length;
+    const vals = rows.map((r) => Number(r[key] || 0)), max = niceMax(Math.max(...vals));
+    const band = (W - L) / n, bw = Math.min(24, band - 2), ph = h - B - T;
+    let s = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(key)} per day">`;
+    for (let i = 0; i <= 2; i++) {
+      const v = (max / 2) * i, y = T + ph - (v / max) * ph;
+      s += `<line class="axis" x1="${L}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${esc(fmt(v, true))}</text>`;
+    }
+    const every = Math.ceil(n / 7);
+    rows.forEach((r, i) => {
+      const v = vals[i], x = L + band * i + (band - bw) / 2, bh = (v / max) * ph, y = T + ph - bh;
+      const tipHtml = `${esc(shortDay(r.day))}: <b>${esc(fmt(v))}</b>`;
+      s += `<rect class="hit" x="${L + band * i}" y="${T}" width="${band}" height="${ph}" data-tip="${esc(tipHtml)}"/>`;
+      if (v > 0) {
+        const rr = Math.min(4, bh);
+        s += `<path class="bar" d="M${x},${T + ph} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + bw - rr} Q${x + bw},${y} ${x + bw},${y + rr} V${T + ph} Z" pointer-events="none"/>`;
+      }
+      if (i % every === 0 || i === n - 1) s += `<text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle">${esc(shortDay(r.day))}</text>`;
+    });
+    // label the latest day's value on its cap
+    const last = vals[n - 1];
+    if (last > 0) {
+      const x = L + band * (n - 1) + band / 2, y = T + ph - (last / max) * ph - 5;
+      s += `<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--ink2);font-weight:600">${esc(fmt(last))}</text>`;
+    }
+    el.innerHTML = s + "</svg>";
+    el.querySelectorAll(".hit").forEach((r) => {
+      r.addEventListener("mouseenter", (e) => showTip(e, r.dataset.tip));
+      r.addEventListener("mousemove", moveTip);
+      r.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  function hbars(el, obj) {
+    const rows = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...rows.map((r) => r[1])), total = rows.reduce((a, r) => a + r[1], 0) || 1;
+    el.innerHTML = rows.map(([k, n]) =>
+      `<div class="hbar" title="${esc(k)}: ${int(n)} (${Math.round((n / total) * 100)}%)"><span class="name">${esc(k)}</span>
+        <span class="track"><span class="fill" style="display:block;width:${(n / max) * 100}%"></span></span><span class="n">${int(n)}</span></div>`).join("");
+  }
+
+  function tiles(t) {
+    const conv = t.accounts ? ((t.paid_people / t.accounts) * 100).toFixed(1) : "0";
+    const items = [
+      ["Accounts", int(t.accounts), `${int(t.accounts_today)} today`],
+      ["Paying now", int(t.paying_now), `${int(t.paid_people)} have ever paid · ${conv}% of accounts`],
+      ["Money in", money(t.revenue), `${money(t.net)} after Apple's cut`],
+      ["Free months", int(t.trials), `${int(t.trials_renewing)} still set to renew`],
+      ["Finished a drill", int(t.trained), "people with XP above 0"],
+      ["AI used", int(Number(t.socco) + Number(t.film) + Number(t.food) + Number(t.plan)),
+        `${int(t.socco)} Socco · ${int(t.film)} film · ${int(t.food)} food · ${int(t.plan)} plans`],
+    ];
+    $("tiles").innerHTML = items.map(([k, v, s]) => `<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  }
+
+  const STATUS = { renewing: ["var(--good)", "Renewing"], "renewal off": ["var(--warn)", "Renewal off"], ended: ["var(--muted)", "Ended"] };
+  const COLS = [
+    ["id", "Person"], ["kind", "Type"], ["plan", "Plan"], ["status", "Status"], ["first", "Joined"], ["usd", "Paid", true],
+    ["xp", "XP", true], ["socco", "Socco", true], ["film", "Film", true], ["food", "Food", true], ["plan_ai", "Plans", true],
+    ["last_seen", "Last seen"], ["source", "Heard from"], ["level", "Level"], ["position", "Pos"], ["creator", "Creator code"],
+  ];
+  function table() {
+    const list = (data.people || []).filter((p) => who === "all" || p.kind === who).slice();
+    list.sort((a, b) => {
+      const x = a[sortKey] ?? "", y = b[sortKey] ?? "";
+      return (typeof x === "number" || typeof y === "number" ? (Number(x) - Number(y)) : String(x).localeCompare(String(y))) * sortDir;
+    });
+    const head = "<tr>" + COLS.map(([k, n, num]) => `<th data-k="${k}" class="${num ? "num" : ""}">${n}${sortKey === k ? (sortDir < 0 ? " ↓" : " ↑") : ""}</th>`).join("") + "</tr>";
+    const cell = (v) => (v === 0 || v === "0" ? `<span class="zero">0</span>` : esc(v));
+    const body = list.map((p) => {
+      const st = STATUS[p.status] || ["var(--muted)", p.status];
+      return `<tr>
+        <td>${esc(p.id)}${p.account ? "" : ' <span class="pill" title="Bought without making an account, so their activity can\'t be seen">no account</span>'}</td>
+        <td>${p.kind === "paid" ? "Paid" : "Free month"}</td><td>${esc(p.plan || "–")}</td>
+        <td><span class="pill"><span class="dot" style="background:${st[0]}"></span>${esc(st[1])}</span></td>
+        <td>${esc(new Date(p.first).toLocaleDateString("en", { month: "short", day: "numeric" }))}</td>
+        <td class="num">${Number(p.usd) ? money(p.usd) : '<span class="zero">$0</span>'}</td>
+        <td class="num">${cell(p.xp)}</td><td class="num">${cell(p.socco)}</td><td class="num">${cell(p.film)}</td>
+        <td class="num">${cell(p.food)}</td><td class="num">${cell(p.plan_ai)}</td>
+        <td>${esc(ago(p.last_seen))}</td><td>${esc(p.source || "–")}</td><td>${esc(p.level || "–")}</td>
+        <td>${esc(p.position || "–")}</td><td>${esc(p.creator || "–")}</td></tr>`;
+    }).join("");
+    $("people").innerHTML = "<thead>" + head + "</thead><tbody>" + (body || `<tr><td colspan="${COLS.length}" class="zero">Nobody yet.</td></tr>`) + "</tbody>";
+    $("people").querySelectorAll("th").forEach((th) => th.onclick = () => {
+      const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; table();
+    });
+  }
+
+  function render() {
+    tiles(data.totals);
+    const d = data.days || [];
+    const n0 = (v) => int(v);
+    const m0 = (v, axis) => axis ? "$" + Math.round(v) : money(v);
+    columns($("cAccounts"), d, "accounts", n0);
+    columns($("cRevenue"), d, "revenue", m0);
+    columns($("cPaid"), d, "paid", n0);
+    columns($("cTrials"), d, "trials", n0);
+    columns($("cSocco"), d, "socco", n0, 140);
+    columns($("cFilm"), d, "film", n0, 140);
+    columns($("cFood"), d, "food", n0, 140);
+    columns($("cPlan"), d, "plan", n0, 140);
+    hbars($("hSource"), data.sources);
+    hbars($("hLevel"), data.levels);
+    table();
+    $("updated").textContent = "Updated " + new Date(data.generated).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }) + " · refreshes every 5 minutes";
+  }
+
+  async function load() {
+    $("updated").textContent = "Loading…";
+    const { data: d, error } = await sb.rpc("admin_dashboard", { p_days: days });
+    if (error) {
+      if (/not allowed/.test(error.message)) { await sb.auth.signOut(); return showLogin("This account isn't a team admin."); }
+      $("updated").textContent = "Couldn't load: " + error.message; return;
+    }
+    data = d; render();
+  }
+
+  function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("err").textContent = msg || ""; }
+  function showApp() { $("login").hidden = true; $("app").hidden = false; load(); }
+
+  $("form").onsubmit = async (e) => {
+    e.preventDefault(); $("err").textContent = "";
+    const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
+    if (error) return ($("err").textContent = "Wrong email or password.");
+    showApp();
+  };
+  $("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
+  $("refresh").onclick = load;
+  $("range").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    $("range").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); days = +b.dataset.d; load();
+  });
+  $("who").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    $("who").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); who = b.dataset.k; if (data) table();
+  });
+  setInterval(() => { if (!$("app").hidden && document.visibilityState === "visible") load(); }, 5 * 60 * 1000);
+
+  sb.auth.getSession().then(({ data: s }) => (s.session ? showApp() : showLogin()));
+</script>
+</body>
+</html>
