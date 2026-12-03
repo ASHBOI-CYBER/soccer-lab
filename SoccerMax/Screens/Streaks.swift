@@ -4,6 +4,14 @@
 // once every 3 days keeps the fire going.
 import SwiftUI
 
+/// "M T W T F S S" in the app's language, Monday first, for the calendar's header row.
+private let weekInitials: [String] = {
+    var cal = Calendar(identifier: .gregorian)
+    cal.locale = Locale(identifier: Lang.code)
+    let s = cal.veryShortStandaloneWeekdaySymbols   // Sunday first
+    return Array(s.dropFirst()) + [s[0]]
+}()
+
 struct StreakSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -159,7 +167,7 @@ struct StreakSheet: View {
                 Spacer()
                 VStack(spacing: 1) {
                     Text(month.formatted(.dateTime.month(.wide).year())).font(F.round(16, .bold)).foregroundStyle(C.creme)
-                    Text("\(count) day\(count == 1 ? "" : "s") trained").font(F.round(12, .semibold)).foregroundStyle(C.muted)
+                    Text("\(count) days trained").font(F.round(12, .semibold)).foregroundStyle(C.muted)
                 }
                 Spacer()
                 Button { month = cal.date(byAdding: .month, value: 1, to: month)! } label: {
@@ -170,8 +178,8 @@ struct StreakSheet: View {
             }
             .foregroundStyle(C.brandHi)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
-                ForEach(["M", "T", "W", "T", "F", "S", "S"].indices, id: \.self) { i in
-                    Text(["M", "T", "W", "T", "F", "S", "S"][i]).font(F.round(11, .bold)).foregroundStyle(C.muted)
+                ForEach(weekInitials.indices, id: \.self) { i in
+                    Text(verbatim: weekInitials[i]).font(F.round(11, .bold)).foregroundStyle(C.muted)
                 }
                 ForEach(0..<lead, id: \.self) { _ in Color.clear.frame(height: 34) }
                 ForEach(1...days, id: \.self) { n in

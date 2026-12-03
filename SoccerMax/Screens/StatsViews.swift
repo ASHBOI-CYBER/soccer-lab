@@ -654,8 +654,24 @@ enum ChartRange: String, CaseIterable, Identifiable {
     case thisWeek = "THIS WEEK", lastWeek = "LAST WEEK", thisMonth = "THIS MONTH", lastMonth = "LAST MONTH"
     var id: String { rawValue }
     var isMonth: Bool { self == .thisMonth || self == .lastMonth }
-    /// "This week"
-    var title: String { let s = rawValue.lowercased(); return s.prefix(1).uppercased() + s.dropFirst() }
+    /// "This week", in the app's language.
+    var title: String {
+        switch self {
+        case .thisWeek: return String(localized: "This week")
+        case .lastWeek: return String(localized: "Last week")
+        case .thisMonth: return String(localized: "This month")
+        case .lastMonth: return String(localized: "Last month")
+        }
+    }
+    /// "Nothing logged this week", as one sentence so it can be translated.
+    var nothingLogged: String {
+        switch self {
+        case .thisWeek: return String(localized: "Nothing logged this week")
+        case .lastWeek: return String(localized: "Nothing logged last week")
+        case .thisMonth: return String(localized: "Nothing logged this month")
+        case .lastMonth: return String(localized: "Nothing logged last month")
+        }
+    }
 }
 
 /// Training minutes only, for the picked time frame. No card, no border.
@@ -749,7 +765,7 @@ struct TrainingChart: View {
                 if total == 0 {
                     VStack(spacing: 8) {
                         Image(systemName: "soccerball").font(.system(size: 26, weight: .bold)).foregroundStyle(C.muted.opacity(0.6))
-                        Text("Nothing logged \(range.rawValue.lowercased())").font(F.round(15, .semibold)).foregroundStyle(C.muted)
+                        Text(range.nothingLogged).font(F.round(15, .semibold)).foregroundStyle(C.muted)
                     }
                     .padding(.bottom, 24)
                     .allowsHitTesting(false)

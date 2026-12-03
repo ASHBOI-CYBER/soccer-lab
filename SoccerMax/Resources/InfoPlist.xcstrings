@@ -1,7 +1,90 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "comment": "Permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach ein Foto deiner Mahlzeit, damit der Food-Scan Kalorien und Eiweiß zählen kann. Das Foto wird nicht gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una foto de tu comida para que el escáner cuente sus calorías y proteínas. La foto no se guarda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prends ton repas en photo pour que le scan compte ses calories et ses protéines. La photo n'est pas conservée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scatta una foto del tuo pasto così la scansione può contare calorie e proteine. La foto non viene conservata."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een foto van je maaltijd zodat de voedselscan de calorieën en eiwitten kan tellen. De foto wordt niet bewaard."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tire uma foto da sua refeição para o scanner de comida contar as calorias e a proteína. A foto não é guardada."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miss die Strecke, das Tempo und die Route deiner Läufe, auch bei ausgeschaltetem Bildschirm. Deine Laufroute bleibt auf deinem Handy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mide la distancia, el ritmo y la ruta de tus carreras, incluso con la pantalla apagada. Tu ruta se queda en tu móvil."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure la distance, l'allure et le parcours de tes courses, même écran éteint. Ton parcours reste sur ton téléphone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misura distanza, ritmo e percorso delle tue corse, anche a schermo spento. Il percorso resta sul tuo telefono."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meet de afstand, het tempo en de route van je runs, ook als je scherm uit staat. Je route blijft op je telefoon."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meça a distância, o ritmo e o trajeto das suas corridas, mesmo com a tela desligada. Seu trajeto fica no seu celular."
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

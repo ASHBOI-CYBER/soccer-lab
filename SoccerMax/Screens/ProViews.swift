@@ -133,7 +133,7 @@ struct PlayerPoster: View {
             .overlay(shape.stroke(C.line, lineWidth: 1))
             .contentShape(shape)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(pro.title), \(pro.position ?? ""), \(minutes) minutes\(saved ? ", saved" : "")")
+            .accessibilityLabel("\(pro.title), \(tr(pro.position ?? "")), \(minutes) minutes\(saved ? String(localized: ", saved") : "")")
     }
 }
 
@@ -169,7 +169,7 @@ struct TechniqueTile: View {
         .overlay(shape.stroke(C.line, lineWidth: 1))
         .contentShape(shape)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(pro.title), \(minutes) minutes\(saved ? ", saved" : "")")
+        .accessibilityLabel("\(pro.title), \(minutes) minutes\(saved ? String(localized: ", saved") : "")")
     }
 }
 

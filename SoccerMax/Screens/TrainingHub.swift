@@ -445,11 +445,14 @@ struct VoiceDrill: View {
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
+    /// Calls are spoken in the app's language, the same words the screen shows.
     private func say(_ text: String) {
-        let u = AVSpeechUtterance(string: text)
+        let u = AVSpeechUtterance(string: tr(text))
         u.rate = 0.52
         u.volume = 1
-        u.voice = AVSpeechSynthesisVoice(language: "en-GB") ?? AVSpeechSynthesisVoice(language: "en-US")
+        let local = ["de": "de-DE", "nl": "nl-NL", "pt": "pt-BR", "es": "es-ES", "fr": "fr-FR", "it": "it-IT"][Lang.code]
+        u.voice = local.flatMap { AVSpeechSynthesisVoice(language: $0) }
+            ?? AVSpeechSynthesisVoice(language: "en-GB") ?? AVSpeechSynthesisVoice(language: "en-US")
         voice.stopSpeaking(at: .immediate)
         voice.speak(u)
     }

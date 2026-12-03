@@ -157,6 +157,6 @@ struct StadiumModel: View {
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(level.name), level \(index + 1), \(level.minutes) minute sessions\(current ? ", your training level" : "")")
+        .accessibilityLabel("\(tr(level.name)), level \(index + 1), \(level.minutes) minute sessions\(current ? String(localized: ", your training level") : "")")
     }
 }

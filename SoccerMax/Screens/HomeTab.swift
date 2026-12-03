@@ -293,7 +293,7 @@ struct HomeTab: View {
                     .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(C.gold.opacity(0.16)))
                 VStack(alignment: .leading, spacing: 3) {
                     Text("FROM YOUR FILM").font(F.round(12, .bold)).kerning(1.6).foregroundStyle(C.muted)
-                    Text("\(n) drill\(n == 1 ? "" : "s") on your Fix List").font(F.round(17, .bold)).foregroundStyle(C.creme)
+                    Text("\(n) drills on your Fix List").font(F.round(17, .bold)).foregroundStyle(C.creme)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .heavy)).foregroundStyle(C.muted)

@@ -189,7 +189,7 @@ struct ProfileTab: View {
             }
             .buttonStyle(.press(.stud))
             .accessibilityLabel("\(fullName). Edit name")
-            Text("\(store.answers.positionName) · \(store.answers.foot ?? "Right") foot")
+            Text("\(tr(store.answers.positionName)) · \(tr(store.answers.foot ?? "Right")) foot")
                 .font(F.round(15, .semibold)).foregroundStyle(C.muted)
             if Nav.teamsOn {
                 TeamChip { showTeams = true }

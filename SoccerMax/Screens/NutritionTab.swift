@@ -556,7 +556,7 @@ struct MealPlan: Identifiable {
     var protein: Double { items.reduce(0) { $0 + $1.protein } }
     var carbs: Double { items.reduce(0) { $0 + $1.carbs } }
     var fat: Double { items.reduce(0) { $0 + $1.fat } }
-    var lines: [String] { items.map { "\($0.name), \($0.serving)" } + notes }
+    var lines: [String] { items.map { tr($0.name) + ", " + tr($0.serving) } + notes }
 
     static let categories = ["Pre-match", "Recovery", "Training", "Snacks", "Hydration"]
     static func icon(_ c: String) -> String {
@@ -713,7 +713,8 @@ struct FoodSheet: View {
         let words = query.lowercased().split(separator: " ").map(String.init)
         if !words.isEmpty {
             return Foods.all.filter { f in
-                let hay = (f.name + " " + f.group + " " + f.serving).lowercased()
+                // English and the player's language both match ("Apfel" finds Apple).
+                let hay = [f.name, f.group, f.serving, tr(f.name), tr(f.group), tr(f.serving)].joined(separator: " ").lowercased()
                 return words.allSatisfy { hay.contains($0) }
             }
         }
@@ -733,7 +734,7 @@ struct FoodSheet: View {
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(f.name).font(F.round(16, .bold)).foregroundStyle(C.creme)
-                        Text("\(f.serving) · \(f.kcal) kcal · \(Int(f.protein)) g protein")
+                        Text("\(tr(f.serving)) · \(f.kcal) kcal · \(Int(f.protein)) g protein")
                             .font(F.round(13, .semibold)).foregroundStyle(C.muted)
                     }
                     Spacer(minLength: 0)

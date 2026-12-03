@@ -161,6 +161,13 @@ struct NutritionPlanSheet: View {
         .sheet(isPresented: $editing) { FuelBodySheet() }
     }
 
+    /// " and your goal: build muscle", in the app's language (goals are stored in English).
+    private var goalPart: String {
+        guard let g = lab.body.goal else { return "" }
+        let name: String = lower(tr(g))
+        return String(localized: " and your goal: \(name)")
+    }
+
     private var targets: some View {
         let t = lab.targets
         return VStack(alignment: .leading, spacing: 10) {
@@ -172,7 +179,7 @@ struct NutritionPlanSheet: View {
                 chip("\(t.fat)g", "fat", Color(hex: 0xA78BFA))
             }
             if lab.body.isSet {
-                Text("From your \(Int(lab.body.weightKg)) kg, \(Int(lab.body.heightCm)) cm, age \(lab.body.age), \(lab.body.trainingDays) training days a week\(lab.body.goal.map { " and your goal: \($0.lowercased())" } ?? "").")
+                Text("From your \(Int(lab.body.weightKg)) kg, \(Int(lab.body.heightCm)) cm, age \(lab.body.age), \(lab.body.trainingDays) training days a week\(goalPart).")
                     .font(F.round(13, .semibold)).foregroundStyle(C.muted).fixedSize(horizontal: false, vertical: true)
             }
         }

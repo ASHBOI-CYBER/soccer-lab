@@ -125,7 +125,7 @@ struct SkillMapCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(a.name): \(v)\(gain > 0 ? ", up \(gain) in 4 weeks" : "")")
+        .accessibilityLabel("\(tr(a.name)): \(v)\(gain > 0 ? String(localized: ", up \(gain) in 4 weeks") : "")")
         .accessibilityHint("Shows what built it")
     }
 
@@ -253,7 +253,7 @@ struct SkillRadar: View {
         if link {
             NavigationLink(value: SkillRoute.attribute(k)) { face }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(SkillMap.attr(k).name) \(v)\(up > 0 ? ", up \(up)" : "")")
+                .accessibilityLabel("\(tr(SkillMap.attr(k).name)) \(v)\(up > 0 ? String(localized: ", up \(up)") : "")")
         } else {
             face
                 .accessibilityElement(children: .ignore)
