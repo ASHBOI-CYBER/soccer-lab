@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A1C0DE0A0A0A0A0A0A0A0A3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1C0DE0A0A0A0A0A0A0A0A4 /* InfoPlist.xcstrings */; };
+		5A1C0DE0A0A0A0A0A0A0A0A1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1C0DE0A0A0A0A0A0A0A0A2 /* Localizable.xcstrings */; };
 		004B2D8639EF32D4F25A49CD /* StatsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C7F5F2B7F9167160A08560 /* StatsViews.swift */; };
 		0347330A1BAA039C2DB1704A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 07CBEE73F8A1EB4E5DFFC025 /* Assets.xcassets */; };
 		0624BA16D28C64347DD497B4 /* DrillsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEE9E1E1AA16C79912CA8B96 /* DrillsViews.swift */; };
@@ -136,6 +138,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5A1C0DE0A0A0A0A0A0A0A0A4 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		5A1C0DE0A0A0A0A0A0A0A0A2 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		008B54515A513BD184531E29 /* MapTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapTab.swift; sourceTree = "<group>"; };
 		9C10A029003F997E062DD793 /* PlanReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanReveal.swift; sourceTree = "<group>"; };
 		FE2422053CFE0F3B746D9D06 /* Streaks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Streaks.swift; sourceTree = "<group>"; };
@@ -289,6 +293,8 @@
 				BD53E79884137D7F8B8C7464 /* DrillVideos */,
 				817FE338D80200657BCB3875 /* Gear */,
 				45B6D9E7D9276BDE7146C0F1 /* library.json */,
+				5A1C0DE0A0A0A0A0A0A0A0A4 /* InfoPlist.xcstrings */,
+				5A1C0DE0A0A0A0A0A0A0A0A2 /* Localizable.xcstrings */,
 				E4AF4D27989EF6AB8F30828D /* Mascot */,
 				1051E08B27073BF75D4803DB /* Matchday */,
 				030B35341F13A9C0584E3325 /* Players */,
@@ -519,6 +525,12 @@
 			knownRegions = (
 				Base,
 				en,
+				de,
+				nl,
+				pt,
+				es,
+				fr,
+				it,
 			);
 			mainGroup = EFCAF33CEDF88D0A824683F3;
 			minimizedProjectReferenceProxies = 1;
@@ -566,6 +578,8 @@
 				420D7B62CE8D0884711BB67E /* Stage in Resources */,
 				254283F73B0C082FDF1BED88 /* Technique in Resources */,
 				4C5F814D437F431CEC5E5A36 /* library.json in Resources */,
+				5A1C0DE0A0A0A0A0A0A0A0A3 /* InfoPlist.xcstrings in Resources */,
+				5A1C0DE0A0A0A0A0A0A0A0A1 /* Localizable.xcstrings in Resources */,
 				EE1BFF22E45256693D5FAC32 /* portrait-gold.png in Resources */,
 				2603FE7FEE423130608F8E46 /* portrait-max.png in Resources */,
 			);
@@ -714,6 +728,8 @@
 				DEVELOPMENT_TEAM = DMBB7V39Y5;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SoccerMax/Info.plist;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -882,6 +898,8 @@
 				DEVELOPMENT_TEAM = DMBB7V39Y5;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SoccerMax/Info.plist;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

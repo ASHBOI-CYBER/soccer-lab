@@ -97,9 +97,9 @@ struct PlanItem: Codable, Hashable {
     var repText: String? {
         guard let reps else { return nil }
         guard let unit, !unit.isEmpty else { return "\(reps)" }
-        return "\(reps) \(unit)"
+        return "\(reps) \(tr(unit))"
     }
-    var dose: String { repText.map { "\(sets) × \($0)" } ?? "\(sets) set\(sets == 1 ? "" : "s") · \(min) min" }
+    var dose: String { repText.map { "\(sets) × \($0)" } ?? String(localized: "\(sets) sets") + " · " + String(localized: "\(min) min") }
 }
 
 /// A named session the player builds: drills with their own sets and reps. Start it any time (no days since
@@ -133,7 +133,7 @@ struct Session: Codable, Identifiable, Hashable {
 
     var minutes: Int { items.reduce(0) { $0 + $1.min } }
     var drills: [Drill] { items.map { Library.shared.drill($0.drill) } }
-    var summary: String { "\(items.count) drill\(items.count == 1 ? "" : "s") · \(minutes) min" }
+    var summary: String { String(localized: "\(items.count) drills") + " · " + String(localized: "\(minutes) min") }
 }
 
 /// Where a drill on a day comes from: one of the day's sessions, or a raw drill put on the day by itself.
@@ -315,7 +315,7 @@ final class AppStore {
         let names = sessions(on: day).map(\.name)
         guard !names.isEmpty else { return nil }
         let extra = raw(day).count
-        return names.joined(separator: " + ") + (extra > 0 ? " + \(extra) drill\(extra == 1 ? "" : "s")" : "")
+        return names.joined(separator: " + ") + (extra > 0 ? " + " + String(localized: "\(extra) drills") : "")
     }
 
     // MARK: sessions
@@ -608,15 +608,15 @@ enum Recommend {
         for (i, f) in a.fix.enumerated() where d.fixes.contains(f) {
             let v = Double(5 - i)
             score += v
-            reasons.append((v, "Fixes your \(f.lowercased())"))
+            reasons.append((v, String(localized: "Fixes your \(lower(tr(f)))")))
         }
         if let fear = a.fear, d.fears?.contains(fear) == true {
             score += 3
-            reasons.append((3, "For \"\(fear.lowercased())\""))
+            reasons.append((3, String(localized: "For \"\(lower(tr(fear)))\"")))
         }
         let pw = posCats[a.position]?[d.skill] ?? 0
         score += pw
-        if pw >= 2 { reasons.append((pw, "Built for \(a.positionName.lowercased())s")) }
+        if pw >= 2 { reasons.append((pw, String(localized: "Built for your position: \(lower(a.positionName))"))) }
         if d.skill == "Goalkeeping" && a.position != "GK" { score -= 8 }
         let target = levelTarget[a.level ?? ""] ?? 2.5
         let gap = abs(Double(d.level) - target)

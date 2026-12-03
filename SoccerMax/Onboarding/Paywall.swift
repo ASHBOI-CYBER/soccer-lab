@@ -119,9 +119,9 @@ struct SoccerMaxPaywall: View {
                 // the two codes, as buttons you can see (2026-11-18): a creator's 6 digits, and Apple's own offer code
                 HStack(spacing: 8) {
                     if let name = team.creatorName {
-                        CodeChip(icon: "checkmark.seal.fill", text: "Supporting \(name)", on: true) { joining = true }
+                        CodeChip(icon: "checkmark.seal.fill", text: String(localized: "Supporting \(name)"), on: true) { joining = true }
                     } else if let c = team.pendingCode {
-                        CodeChip(icon: "ticket.fill", text: "Use code \(c)", on: true) { joining = true }
+                        CodeChip(icon: "ticket.fill", text: String(localized: "Use code \(c)"), on: true) { joining = true }
                     } else {
                         CodeChip(icon: "ticket.fill", text: "Creator code", on: false) { joining = true }
                     }
@@ -199,7 +199,7 @@ struct SoccerMaxPaywall: View {
         }
         let rows: [(String, Color, String)] = [
             ("flame.fill", Color(hex: 0xFF9F43), "Walk into every match ready"),
-            ("shield.lefthalf.filled", C.brandHi, "Become the \(role) your team relies on"),
+            ("shield.lefthalf.filled", C.brandHi, String(localized: "Become the \(tr(role)) your team relies on")),
             ("bolt.fill", Color(hex: 0xF5C542), "Turn practice into more game time"),
             ("trophy.fill", C.gold, "Stand out every time you play"),
         ]
@@ -302,11 +302,11 @@ struct SoccerMaxPaywall: View {
 
     private var plans: some View {
         HStack(alignment: .bottom, spacing: 8) {
-            DayTile(on: pick == PayID.yearly, badge: pay.trialOffered ? "\(pay.trialDays) DAYS FREE" : pay.yearlySavesPercent.map { "\($0)% OFF" }, name: "Yearly",
-                    perDay: pay.perDayValue(PayID.yearly), line: "\(pay.price(PayID.yearly))/year",
+            DayTile(on: pick == PayID.yearly, badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }, name: "Yearly",
+                    perDay: pay.perDayValue(PayID.yearly), line: String(localized: "\(pay.price(PayID.yearly))/year"),
                     billed: pay.perWeek(PayID.yearly), was: "vs \(pay.weeklyForAYear)/yr") { pick = PayID.yearly }
             DayTile(on: pick == PayID.weekly, badge: nil, name: "Weekly",
-                    perDay: pay.perDayValue(PayID.weekly), line: "\(pay.price(PayID.weekly))/week",
+                    perDay: pay.perDayValue(PayID.weekly), line: String(localized: "\(pay.price(PayID.weekly))/week"),
                     billed: nil, was: nil) { pick = PayID.weekly }
             // no LIFETIME tile (2026-11-14): Skiller AI's listing sells yearly and monthly only. Lifetime code passes
             // (free-pass links) still work; they never went through this tile.
@@ -342,11 +342,11 @@ struct SoccerMaxPaywall: View {
     /// The price line Apple wants right by the button.
     private var fine: String {
         switch pick {
-        case PayID.yearly: trial ? "\(pay.trialDays) days free, then \(pay.price(PayID.yearly))/year. Renews yearly. Cancel anytime."
-                                 : "Just \(pay.price(PayID.yearly)) per year (\(pay.yearlyMonthly)/mo) · Auto-renews · Cancel anytime."
-        case PayID.weekly: "Just \(pay.price(PayID.weekly)) per week · Auto-renews · Cancel anytime."
-        case PayID.monthly: "\(pay.price(PayID.monthly))/month. Renews monthly. Cancel anytime."
-        default: "\(pay.price(PayID.lifetime)) once. No subscription."
+        case PayID.yearly: trial ? String(localized: "\(pay.trialDays) days free, then \(pay.price(PayID.yearly))/year. Renews yearly. Cancel anytime.")
+                                 : String(localized: "Just \(pay.price(PayID.yearly)) per year (\(pay.yearlyMonthly)/mo) · Auto-renews · Cancel anytime.")
+        case PayID.weekly: String(localized: "Just \(pay.price(PayID.weekly)) per week · Auto-renews · Cancel anytime.")
+        case PayID.monthly: String(localized: "\(pay.price(PayID.monthly))/month. Renews monthly. Cancel anytime.")
+        default: String(localized: "\(pay.price(PayID.lifetime)) once. No subscription.")
         }
     }
 }
@@ -501,7 +501,7 @@ private struct TrialSteps: View {
     let price: String
     var days = 7
     var body: some View {
-        let steps = [("Today", "Full access, free", C.brand), ("Day \(days)", "First \(price)", C.gold), ("Anytime", "Cancel in Settings", C.creme2)]
+        let steps = [("Today", "Full access, free", C.brand), (String(localized: "Day \(days)"), String(localized: "First \(price)"), C.gold), ("Anytime", "Cancel in Settings", C.creme2)]
         ZStack(alignment: .top) {
             Rectangle().fill(C.char600).frame(height: 3).padding(.horizontal, 50).padding(.top, 7)
             HStack(alignment: .top, spacing: 0) {
@@ -575,11 +575,11 @@ private struct FeaturesSheet: View {
     @State private var shown = false
 
     private var rows: [(PayIcon, String, String)] {
-        let fix = answers.fix.first?.lowercased()
+        let fix = answers.fix.first.map { lower(tr($0)) }
         let days = answers.days.count
         let custom = days > 0
-            ? "\(days) days a week, built around your \(fix ?? "game")"
-            : "Your week, built around your \(fix ?? "game")"
+            ? String(localized: "\(days) days a week, built around your \(fix ?? lower(tr("game")))")
+            : String(localized: "Your week, built around your \(fix ?? lower(tr("game")))")
         return [
             (.drills, "400+ DRILLS IN 3D", "See every move before you try it"),
             (.custom, "MADE FOR YOU", custom),

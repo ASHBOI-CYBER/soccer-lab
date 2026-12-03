@@ -159,7 +159,7 @@ struct DayDetail: View {
                     GroupHeader(title: s.name, sub: s.summary) {
                         Menu {
                             Button("Open session", systemImage: "list.bullet") { path.append(SessionRoute.session(s.id)) }
-                            Button("Take off \(FULL_DAY[day]!.lowercased())", systemImage: "minus.circle", role: .destructive) {
+                            Button(String(localized: "Take off \(lower(weekdayName(day)))"), systemImage: "minus.circle", role: .destructive) {
                                 Haptics.play(.unlatch)
                                 store.toggle(s.id, on: day)
                             }
@@ -264,7 +264,7 @@ struct SessionDayPicker: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Disp("SESSIONS ON \(day.uppercased())", size: 24).padding(.top, 24)
+            Disp(String(localized: "SESSIONS ON \(weekdayName(day).uppercased())"), size: 24).padding(.top, 24)
             ScrollView {
                 VStack(spacing: 10) {
                     ForEach(store.sessions) { s in
@@ -353,7 +353,7 @@ struct SessionRow: View {
                             .shadow(color: full ? C.brandInk : C.charInk, radius: 0, y: 2)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
-                        Text(done > 0 && !full ? "\(item.dose) · \(done) of \(item.sets) sets" : item.dose)
+                        Text(done > 0 && !full ? item.dose + " · " + String(localized: "\(done) of \(item.sets) sets") : item.dose)
                             .font(F.round(14, .semibold))
                             .foregroundStyle(full ? C.brandInk : C.muted)
                             .lineLimit(1)
@@ -385,7 +385,7 @@ struct AddDrills: View {
     let day: String
     @Environment(AppStore.self) private var store
     var body: some View {
-        DrillPicker(title: "ADD TO \(day.uppercased())", picked: Set(store.raw(day).map(\.drill))) { id in
+        DrillPicker(title: String(localized: "ADD TO \(weekdayName(day).uppercased())"), picked: Set(store.raw(day).map(\.drill))) { id in
             store.raw(day).contains { $0.drill == id } ? store.remove(id, from: day) : store.add(id, to: day)
         }
     }
@@ -486,7 +486,7 @@ struct SessionDone: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .lastTextBaseline) {
-                    Disp("LEVEL \(lv)", size: 36).contentTransition(.numericText(value: Double(lv)))
+                    Disp(String(localized: "LEVEL \(lv)"), size: 36).contentTransition(.numericText(value: Double(lv)))
                     Spacer(minLength: 8)
                     Text(levelUp ? "LEVEL UP!" : LevelBadge.of(lv).name.uppercased())
                         .font(F.round(15, .heavy)).kerning(1)
@@ -504,7 +504,7 @@ struct SessionDone: View {
                 StreakFire(heat: max(0.35, streak.air()), size: 120, interactive: false)
                     .frame(width: 96, height: 110)
                 VStack(alignment: .leading, spacing: 2) {
-                    Disp("\(streak.days)-DAY", size: 36)
+                    Disp(String(localized: "\(streak.days)-DAY"), size: 36)
                     Text("STREAK").font(F.round(15, .heavy)).kerning(1.2).foregroundStyle(C.muted)
                 }
                 Spacer()

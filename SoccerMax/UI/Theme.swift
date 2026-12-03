@@ -269,7 +269,7 @@ extension TabHeader where Right == EmptyView {
 extension View {
     /// Detail-page title: small bubble type in the nav bar, native back button and swipe-back kept.
     func screenTitle(_ t: String) -> some View {
-        navigationTitle(t)
+        navigationTitle(tr(t))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -280,7 +280,7 @@ extension View {
 
     /// Tab root: the title lives in the content, the bar only keeps the status area clear.
     func tabRoot(_ t: String) -> some View {
-        navigationTitle(t).toolbar(.hidden, for: .navigationBar)
+        navigationTitle(tr(t)).toolbar(.hidden, for: .navigationBar)
     }
 }
 
@@ -343,4 +343,80 @@ extension EnvironmentValues {
 extension View {
     /// Tab roots, onboarding and the paywall: a centered column on the iPhone Duo inner display (DuoColumn).
     func duoColumn(_ width: CGFloat = 600, fill: Bool = true) -> some View { modifier(DuoColumn(width: width, fill: fill)) }
+}
+
+// MARK: - languages (2026-12-04)
+// The app speaks English, German, Dutch, Portuguese, Spanish, French and Italian: Resources/Localizable.xcstrings
+// (permission prompts: Resources/InfoPlist.xcstrings). The phone's language picks one; Settings > Soccer Lab >
+// Language switches it for this app only.
+//   - Text("literal"), Button("literal"), Label("literal", ...) are translated by SwiftUI as always.
+//   - Text the app builds from data (drill steps from library.json, food names, tips, answers, the day names) is shown
+//     through `tr`: it looks the English up in the same catalog and falls back to the English when there is none.
+//     The Text / Label / Button overloads below do that for every String that is not a literal, so a screen showing
+//     `Text(drill.name)` needs no change. User content (names, chat) is never a catalog key, so it shows as typed.
+//   - Sentences with numbers or names in them are String(localized: "...\(n)...") where they are built.
+//   - The drill library is translated as it loads (Library.shared), so search works in the player's language.
+
+enum Lang {
+    /// The language the app is showing: "en", "de", "nl", "pt", "es", "fr" or "it".
+    static let code: String = {
+        let c = Bundle.main.preferredLocalizations.first ?? "en"
+        return String(c.prefix(2)).lowercased()
+    }()
+    static var isEnglish: Bool { code == "en" }
+    /// Its name in English ("German"), for the AI functions: they answer in this language.
+    static var englishName: String { Locale(identifier: "en_US").localizedString(forLanguageCode: code) ?? "English" }
+    /// The compiled catalog for this language (<code>.lproj/Localizable.strings), read once.
+    static let table: [String: String] = {
+        guard !isEnglish,
+              let path = Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: code),
+              let d = NSDictionary(contentsOfFile: path) as? [String: String] else { return [:] }
+        return d
+    }()
+    /// The same, keyed by the English in capitals.
+    static let upper: [String: String] = {
+        var u: [String: String] = [:]
+        for (k, v) in table where k != k.uppercased() { u[k.uppercased()] = v.uppercased(with: locale) }
+        return u
+    }()
+    /// For dates and month names in the app's language (with the phone's region).
+    static var locale: Locale { .current }
+}
+
+/// The text in the app's language, if the catalog has it; else the text as it is. Text shown in capitals
+/// ("SHOOTING", from "Shooting".uppercased()) is found through the catalog's capitalised copy.
+func tr(_ s: String) -> String {
+    guard !Lang.isEnglish, !s.isEmpty else { return s }
+    return Lang.table[s] ?? Lang.upper[s] ?? s
+}
+
+extension Text {
+    /// A String that isn't a literal (data, a variable): translated through the catalog when it is known text.
+    @_disfavoredOverload
+    init(_ content: String) { self.init(verbatim: tr(content)) }
+}
+
+extension Label where Title == Text, Icon == Image {
+    @_disfavoredOverload
+    init(_ title: String, systemImage name: String) {
+        self.init { Text(verbatim: tr(title)) } icon: { Image(systemName: name) }
+    }
+}
+
+extension Button where Label == Text {
+    @_disfavoredOverload
+    init(_ title: String, action: @escaping @MainActor () -> Void) {
+        self.init(action: action) { Text(verbatim: tr(title)) }
+    }
+}
+
+/// A word from the catalog in lower case, for the middle of a sentence ("your passing"). German keeps its capitals.
+func lower(_ s: String) -> String { Lang.code == "de" ? s : s.lowercased() }
+
+/// "Monday" in the app's language, from the plan's day key ("Mon").
+func weekdayName(_ day: String) -> String {
+    guard let i = DAYS.firstIndex(of: day) else { return day }
+    var cal = Calendar(identifier: .gregorian)
+    cal.locale = Lang.locale
+    return cal.standaloneWeekdaySymbols[(i + 1) % 7].capitalized(with: Lang.locale)
 }

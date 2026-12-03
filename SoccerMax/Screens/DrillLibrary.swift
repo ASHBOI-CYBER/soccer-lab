@@ -59,7 +59,7 @@ struct LabDrillLibrary: View {
                             Text("\(groups[s]?.count ?? 0)").font(F.round(13, .bold)).foregroundStyle(C.muted)
                         }
                         ForEach(groups[s] ?? []) { d in
-                            LabDrillRow(drill: d, note: "\(d.levelName) \u{00B7} \(d.who) \u{00B7} \(d.min) min", canTick: false)
+                            LabDrillRow(drill: d, note: "\(d.levelName) \u{00B7} \(tr(d.who)) \u{00B7} " + String(localized: "\(d.min) min"), canTick: false)
                         }
                     }
                 }

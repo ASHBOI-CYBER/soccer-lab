@@ -6,7 +6,7 @@
 //
 // Deploy: supabase functions deploy nutrition-plan --no-verify-jwt
 import Anthropic from "npm:@anthropic-ai/sdk@1.8.0";
-import { cors, giveBack, MODEL, parsed, player, reply, take } from "../_shared/ai.ts";
+import { cors, giveBack, language, MODEL, parsed, player, reply, take } from "../_shared/ai.ts";
 
 const MAX_CONTEXT = 3000;
 
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
   const me = await player(req);
   if (!me) return reply({ error: "Sign in to get your nutrition plan." }, 401);
 
-  let body: { context?: unknown };
+  let body: { context?: unknown; lang?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
       model: MODEL,
       max_tokens: 6000,
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, ...language(body.lang)],
       messages: [{ role: "user", content: `<player>\n${context}\n</player>\n\nMake my nutrition plan.` }],
     });
     console.log("nutrition-plan", me.id, res.usage.input_tokens, res.usage.output_tokens, res.stop_reason);

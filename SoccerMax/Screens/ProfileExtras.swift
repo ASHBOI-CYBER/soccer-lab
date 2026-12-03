@@ -153,10 +153,10 @@ struct SkillMapCard: View {
 
     /// "12 days trained in 4 of the last 5 weeks. Steady weeks make every set count more."
     static func steady(_ s: SkillSnapshot) -> String {
-        let days = "\(s.activeDays) day\(s.activeDays == 1 ? "" : "s") trained"
-        let weeks = "in \(s.activeWeeks) of \(s.spanWeeks) week\(s.spanWeeks == 1 ? "" : "s")"
+        let days = String(localized: "\(s.activeDays) days trained")
+        let weeks = String(localized: "in \(s.activeWeeks) of \(s.spanWeeks) weeks")
         let pct = Int(((s.consistency - 1) * 100).rounded())
-        let tail = pct > 0 ? "Your steady training makes every set count \(pct)% more."
+        let tail = pct > 0 ? String(localized: "Your steady training makes every set count \(pct)% more.")
             : "Train every week and each set counts for more."
         return "\(days) \(weeks). \(tail)"
     }
@@ -302,7 +302,7 @@ struct SkillDetail: View {
             .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 30)
         }
         .page()
-        .screenTitle(a.name.uppercased())
+        .screenTitle(tr(a.name).uppercased())
     }
 
     private func hero(_ a: SkillAttr, tint: Color, v: Int, base: Int, recent: Int, since: Bool, trained: Bool) -> some View {
@@ -313,8 +313,8 @@ struct SkillDetail: View {
             Disp("\(v)", size: 72, color: trained ? C.brand : C.creme2)
             if trained {
                 HStack(spacing: 8) {
-                    if since { pill(recent > 0 ? "+\(recent) in 4 weeks" : "Same as 4 weeks ago", on: recent > 0) }
-                    pill("+\(v - base) since you started", on: v > base)
+                    if since { pill(recent > 0 ? String(localized: "+\(recent) in 4 weeks") : String(localized: "Same as 4 weeks ago"), on: recent > 0) }
+                    pill(String(localized: "+\(v - base) since you started"), on: v > base)
                 }
             } else {
                 Text("Your starting level. Train to build it.").font(F.round(15, .semibold)).foregroundStyle(C.muted)
@@ -368,7 +368,7 @@ struct SkillDetail: View {
             VStack(alignment: .leading, spacing: 12) {
                 LabKicker("WHAT BUILT IT")
                 if sources.isEmpty {
-                    Text(s.trained ? "Nothing for \(a.name.lowercased()) yet. Your training so far went into other skills."
+                    Text(s.trained ? "Nothing for \(lower(tr(a.name))) yet. Your training so far went into other skills."
                                    : "Nothing yet. This is where everyone starts.")
                         .font(F.round(14, .medium)).foregroundStyle(C.creme2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -383,7 +383,7 @@ struct SkillDetail: View {
                     Text("Top drills").font(F.round(13, .semibold)).foregroundStyle(C.muted)
                     ForEach(Array(top), id: \.key) { item in
                         NavigationLink(value: Library.shared.drill(item.key)) {
-                            line("soccerball", Library.shared.drill(item.key).name, "\(item.value) set\(item.value == 1 ? "" : "s")", nil, tint, chevron: true)
+                            line("soccerball", Library.shared.drill(item.key).name, String(localized: "\(item.value) sets"), nil, tint, chevron: true)
                         }
                         .buttonStyle(.plain)
                     }
@@ -394,10 +394,10 @@ struct SkillDetail: View {
 
     private func detail(_ src: String, _ k: String, _ s: SkillSnapshot) -> String {
         switch src {
-        case "sets": let n = s.sets[k] ?? 0; return "\(n) set\(n == 1 ? "" : "s") ticked"
-        case "sessions": return "About \(Int((s.minutes[k] ?? 0).rounded())) min of \(s.sessions) session\(s.sessions == 1 ? "" : "s")"
-        case "runs": return String(format: "%.1f km run", s.km)
-        case "film": return "\(s.reviews) review\(s.reviews == 1 ? "" : "s")"
+        case "sets": let n = s.sets[k] ?? 0; return String(localized: "\(n) sets ticked")
+        case "sessions": return String(localized: "About \(Int((s.minutes[k] ?? 0).rounded())) min from your sessions")
+        case "runs": return String(localized: "\(String(format: "%.1f", s.km)) km run")
+        case "film": return String(localized: "\(s.reviews) reviews")
         case "fixes": return "Drills from your film reviews"
         default: return ""
         }
@@ -417,7 +417,7 @@ struct SkillDetail: View {
                     Text("Try these").font(F.round(13, .semibold)).foregroundStyle(C.muted).padding(.top, 2)
                     ForEach(picks) { d in
                         NavigationLink(value: d) {
-                            line("plus.circle.fill", d.name, "\(d.skill) · \(d.levelName) · \(d.min) min", nil, tint, chevron: true)
+                            line("plus.circle.fill", d.name, "\(tr(d.skill)) · \(d.levelName) · " + String(localized: "\(d.min) min"), nil, tint, chevron: true)
                         }
                         .buttonStyle(.plain)
                     }

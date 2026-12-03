@@ -26,7 +26,7 @@ struct PlayerRadarCard: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Disp(a.firstName.uppercased(), size: 24)
-                    Text("\(a.foot ?? "Right") foot · \(a.level ?? "Club")").font(F.round(15)).foregroundStyle(C.muted)
+                    Text("\(tr(a.foot ?? "Right")) foot · \(tr(a.level ?? "Club"))").font(F.round(15)).foregroundStyle(C.muted)
                 }
                 .padding(.top, 6)
                 Spacer()
@@ -210,7 +210,7 @@ struct StatDetail: View {
                     }
                     .listRowBackground(C.char800)
                 }
-            } header: { Text("What builds it: \(a.builds.lowercased())").font(F.round(15, .bold)).foregroundStyle(C.muted).textCase(nil) }
+            } header: { Text("What builds it: \(lower(a.builds))").font(F.round(15, .bold)).foregroundStyle(C.muted).textCase(nil) }
             footer: { Text("A training rating: it goes up when you train, not a measured ability.").font(F.round(13)).foregroundStyle(C.muted) }
         }
         .listStyle(.insetGrouped)
@@ -588,10 +588,10 @@ struct PlanCard: View {
             ? "Free for life with a code. Yours forever." : "Paid once. Yours forever."
         case .yearly, .monthly, .weekly:
             let price = Purchases.shared.price(plan == .yearly ? PayID.yearly : plan == .weekly ? PayID.weekly : PayID.monthly)
-            let per = plan == .yearly ? "year" : plan == .weekly ? "week" : "month"
-            guard let d else { return "\(price) a \(per)" }
-            return renews ? "\(price) a \(per) · renews \(d)" : "Ends \(d) · won't renew"
-        case .trial: return d.map { "Free until \($0)" } ?? "Free from your team"
+            let per = plan == .yearly ? String(localized: "\(price) a year") : plan == .weekly ? String(localized: "\(price) a week") : String(localized: "\(price) a month")
+            guard let d else { return per }
+            return renews ? per + " · " + String(localized: "renews \(d)") : String(localized: "Ends \(d) · won't renew")
+        case .trial: return d.map { String(localized: "Free until \($0)") } ?? "Free from your team"
         case .member: return "Every drill, every session."
         }
     }

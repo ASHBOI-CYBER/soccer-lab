@@ -84,7 +84,7 @@ struct CancelFlow: View {
 
     private var why: some View {
         VStack(spacing: 14) {
-            Mascot(lines: ["Wait, \(store.answers.firstName)… why are you leaving?"], size: 150)
+            Mascot(lines: [String(localized: "Wait, \(store.answers.firstName)… why are you leaving?")], size: 150)
             ForEach(Reason.allCases, id: \.self) { r in
                 Tile3D(on: reason == r, height: 62) {
                     reason = r
@@ -138,11 +138,11 @@ struct CancelFlow: View {
         return VStack(spacing: 16) {
             Mascot(lines: ["Here's what you'd lose.", "Sure you want to go?"], size: 130)
             VStack(spacing: 0) {
-                loss("flame.fill", air.alive ? "Your \(air.days)-day streak" : "Your streak")
+                loss("flame.fill", air.alive ? String(localized: "Your \(air.days)-day streak") : "Your streak")
                 Divider().overlay(C.char600)
-                loss("checkmark.seal.fill", "\(store.completions.count) logged session\(store.completions.count == 1 ? "" : "s")")
+                loss("checkmark.seal.fill", String(localized: "\(store.completions.count) logged sessions"))
                 Divider().overlay(C.char600)
-                loss("star.fill", "Level \(store.level.lv) and your stats")
+                loss("star.fill", String(localized: "Level \(store.level.lv) and your stats"))
                 Divider().overlay(C.char600)
                 loss("play.rectangle.fill", "Every drill, Socco and your film reviews")
             }

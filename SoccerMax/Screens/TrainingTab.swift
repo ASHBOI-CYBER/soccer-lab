@@ -99,7 +99,7 @@ struct TrainingTab: View {
     private var week: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Disp("WEEK \(lab.week())", size: 24)
+                Disp(String(localized: "WEEK \(lab.week())"), size: 24)
                 Spacer()
                 Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)))
                     .font(F.round(14, .semibold)).foregroundStyle(C.muted)
@@ -118,7 +118,7 @@ struct TrainingTab: View {
         return Menu {
             Picker("Match day", selection: Binding(get: { m ?? "" }, set: { setMatch($0.isEmpty ? nil : $0) })) {
                 Text("No match").tag("")
-                ForEach(DAYS, id: \.self) { d in Text(FULL_DAY[d]?.capitalized ?? d).tag(d) }
+                ForEach(DAYS, id: \.self) { d in Text(verbatim: weekdayName(d)).tag(d) }
             }
         } label: {
             HStack(spacing: 10) {
@@ -126,7 +126,7 @@ struct TrainingTab: View {
                     .frame(width: 34, height: 34)
                     .background(Circle().fill((m == nil ? C.muted : C.gold).opacity(0.16)))
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(m.map { "Match day: \(FULL_DAY[$0]?.capitalized ?? $0)" } ?? "Got a match this week?")
+                    Text(m.map { String(localized: "Match day: \(weekdayName($0))") } ?? String(localized: "Got a match this week?"))
                         .font(F.round(15, .bold)).foregroundStyle(C.creme)
                     Text(m == nil ? "Pick the day and your plan works around it." : "Light session the day before, rest the day after.")
                         .font(F.round(12, .semibold)).foregroundStyle(C.muted).lineLimit(1).minimumScaleFactor(0.8)
@@ -140,7 +140,7 @@ struct TrainingTab: View {
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(C.line, lineWidth: 1)))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(m.map { "Match day, \(FULL_DAY[$0]?.capitalized ?? $0). Change" } ?? "No match day set. Set match day")
+        .accessibilityLabel(m.map { String(localized: "Match day, \(weekdayName($0)). Change") } ?? String(localized: "No match day set. Set match day"))
     }
 
     private func setMatch(_ d: String?) {
@@ -165,7 +165,7 @@ struct TrainingTab: View {
         else if trained { tint = picked ? Color.white : C.brand }
         else if rest { tint = picked ? Color.white : C.muted }
         else { tint = today ? C.brandHi : Color.clear }
-        var spoken = "\(FULL_DAY[d]?.capitalized ?? d) \(Calendar.current.component(.day, from: when))"
+        var spoken = "\(weekdayName(d)) \(Calendar.current.component(.day, from: when))"
         if today { spoken += ", today" }
         if match { spoken += ", match day" }
         if trained { spoken += ", trained" } else if isRest(d) { spoken += ", recovery day" }
@@ -204,8 +204,8 @@ struct TrainingTab: View {
         let minutes = list.reduce(0) { $0 + $1.min }
         let light = kind(day) == .sharpen
         return VStack(alignment: .leading, spacing: 12) {
-            LabKicker(light ? (isToday ? "TODAY · MATCH TOMORROW" : "\(FULL_DAY[day] ?? day) · MATCH TOMORROW")
-                      : isToday ? "TODAY'S SESSION" : "\(FULL_DAY[day] ?? day)'S SESSION")
+            LabKicker(light ? (isToday ? String(localized: "TODAY · MATCH TOMORROW") : String(localized: "\(weekdayName(day).uppercased()) · MATCH TOMORROW"))
+                      : isToday ? String(localized: "TODAY'S SESSION") : String(localized: "\(weekdayName(day).uppercased())'S SESSION"))
             LabPanel {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 14) {
@@ -215,7 +215,7 @@ struct TrainingTab: View {
                         .frame(width: 62, height: 62)
                         VStack(alignment: .leading, spacing: 4) {
                             // the day's agenda, big (2026-11-19): "Passing & First Touch", not just "Midfielder session"
-                            Text(light ? "SHORT AND SHARP" : "\(LabPlan.group(store.answers.position).uppercased()) PROGRAM")
+                            Text(light ? "SHORT AND SHARP" : "\(tr(LabPlan.group(store.answers.position)).uppercased()) PROGRAM")
                                 .font(F.round(12, .heavy)).kerning(1.2).foregroundStyle(light ? C.gold : C.brandHi)
                             Text(LabPlan.dayTitle(store.answers, date: date))
                                 .font(.system(size: 25, weight: .heavy)).foregroundStyle(C.creme)
@@ -261,7 +261,7 @@ struct TrainingTab: View {
         let light = LabPlan.recovery(date: date)
         let minutes = light.reduce(0) { $0 + $1.min }
         return VStack(alignment: .leading, spacing: 12) {
-            LabKicker(isToday ? "TODAY · RECOVERY DAY" : "\(FULL_DAY[day] ?? day) · RECOVERY DAY")
+            LabKicker(isToday ? String(localized: "TODAY · RECOVERY DAY") : String(localized: "\(weekdayName(day).uppercased()) · RECOVERY DAY"))
             LabPanel {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 14) {
@@ -311,7 +311,7 @@ struct TrainingTab: View {
         let cool = LabPlan.coolDown(date: date)
         let warmDone = isToday ? warm.filter { lab.isDone($0.id) }.count : 0
         return VStack(alignment: .leading, spacing: 12) {
-            LabKicker(isToday ? "TODAY · MATCH DAY" : "\(FULL_DAY[day] ?? day) · MATCH DAY")
+            LabKicker(isToday ? String(localized: "TODAY · MATCH DAY") : String(localized: "\(weekdayName(day).uppercased()) · MATCH DAY"))
             LabPanel {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 14) {
@@ -427,7 +427,7 @@ struct TrainingTab: View {
                     Text("Do each one \(Lab.fixGoal) times and it leaves the list.")
                         .font(F.round(14, .semibold)).foregroundStyle(C.muted)
                     ForEach(fixes) { d in
-                        LabDrillRow(drill: d, note: "\(lab.fixCount[d.id] ?? 0) of \(Lab.fixGoal) done")
+                        LabDrillRow(drill: d, note: String(localized: "\(lab.fixCount[d.id] ?? 0) of \(Lab.fixGoal) done"))
                     }
                 }
             }
@@ -451,7 +451,7 @@ struct TrainingTab: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Live run").font(F.round(18, .bold)).foregroundStyle(C.creme)
                             Text(mine.isEmpty ? "Track distance, pace and your route with GPS."
-                                 : "\(String(format: "%.1f", km)) km this week · \(mine.count) run\(mine.count == 1 ? "" : "s")")
+                                 : String(localized: "\(String(format: "%.1f", km)) km this week") + " · " + String(localized: "\(mine.count) runs"))
                                 .font(F.round(14, .semibold)).foregroundStyle(C.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -565,7 +565,7 @@ struct LabDrillRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(drill.name).font(F.round(16, .bold)).foregroundStyle(done ? C.muted : C.creme)
                             .strikethrough(done, color: C.muted)
-                        Text(note ?? "\(drill.reps) · \(drill.min) min")
+                        Text(note ?? drill.reps + " · " + String(localized: "\(drill.min) min"))
                             .font(F.round(13, .semibold)).foregroundStyle(C.muted).lineLimit(1)
                     }
                     Spacer(minLength: 0)
@@ -622,7 +622,7 @@ struct LabSessionPage: View {
                 VStack(spacing: 10) {
                     ForEach(rows, id: \.id) { r in
                         let d = Library.shared.drill(r.id)
-                        LabDrillRow(drill: d, note: "\(r.sets ?? 3) sets · \(d.reps) · \(d.min) min")
+                        LabDrillRow(drill: d, note: String(localized: "\(r.sets ?? 3) sets") + " · \(d.reps) · " + String(localized: "\(d.min) min"))
                     }
                 }
             }

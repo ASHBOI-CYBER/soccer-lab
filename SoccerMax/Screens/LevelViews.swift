@@ -90,7 +90,7 @@ struct LevelCarousel: View {
         Haptics.play(.goal)
         guard moved > 0 else { return }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-            toast = "\(moved) saved session\(moved == 1 ? "" : "s") moved to \(Library.shared.levels[i].name)"
+            toast = String(localized: "\(moved) saved sessions moved to \(Library.shared.levels[i].name)")
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) { withAnimation(.easeOut(duration: 0.3)) { toast = nil } }
     }

@@ -100,9 +100,9 @@ struct StreakStrip: View {
 
     private func line(_ now: Date) -> String {
         if !air.alive { return "Train 10 min to grow your fire." }
-        if air.keptToday { return "Lit today · best \(air.best) days" }
+        if air.keptToday { return String(localized: "Lit today · best \(air.best) days") }
         let h = Int((air.deadline?.timeIntervalSince(now) ?? 0) / 3600)
-        return h < 24 ? "Goes out in \(h) h — train 10 min" : "Burns \(h / 24) more days · best \(air.best)"
+        return h < 24 ? String(localized: "Goes out in \(h) h — train 10 min") : String(localized: "Burns \(h / 24) more days · best \(air.best)")
     }
 }
 

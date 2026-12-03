@@ -118,7 +118,7 @@ enum Ago {
     static func text(_ d: Date) -> String {
         let cal = Calendar.current
         let days = cal.dateComponents([.day], from: cal.startOfDay(for: d), to: cal.startOfDay(for: Date())).day ?? 0
-        return days == 0 ? "Today" : days == 1 ? "Yesterday" : "\(days)d ago"
+        return days == 0 ? String(localized: "Today") : days == 1 ? String(localized: "Yesterday") : String(localized: "\(days)d ago")
     }
 }
 

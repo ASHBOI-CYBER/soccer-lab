@@ -225,8 +225,45 @@ struct SamplePlayer: Codable { let name: String; let level: Int; let xp: Int; le
 final class Library: Decodable {
     static let shared: Library = {
         let url = Bundle.main.url(forResource: "library", withExtension: "json")!
-        return try! JSONDecoder().decode(Library.self, from: Data(contentsOf: url))
+        let data = try! Data(contentsOf: url)
+        return try! JSONDecoder().decode(Library.self, from: Lang.isEnglish ? data : translated(data))
     }()
+
+    /// The library's words in the app's language (2026-12-04, Theme.swift `Lang`): every text a player reads is looked
+    /// up in Localizable.xcstrings before decoding. Ids and the words the app matches on (skill, gear, fixes, tags,
+    /// needs) stay English; screens translate those as they show them.
+    private static func translated(_ data: Data) -> Data {
+        guard var root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return data }
+        func each(_ key: String, _ fields: [String], also: ((inout [String: Any]) -> Void)? = nil) {
+            guard let list = root[key] as? [[String: Any]] else { return }
+            root[key] = list.map { item in
+                var o = item
+                for f in fields {
+                    if let s = o[f] as? String { o[f] = tr(s) }
+                    else if let a = o[f] as? [String] { o[f] = a.map(tr) }
+                }
+                also?(&o)
+                return o
+            }
+        }
+        each("drills", ["name", "setup", "space", "how", "points", "progression", "reps"]) { o in
+            if let kit = o["kit"] as? [[String: Any]] {
+                o["kit"] = kit.map { var k = $0; if let l = k["label"] as? String { k["label"] = tr(l) }; return k }
+            }
+        }
+        each("levels", ["name", "line"])
+        each("axes", ["label", "builds"])
+        each("templates", ["name", "sub"])
+        for k in ["pros", "technique", "fitness", "workouts", "hybrid"] { each(k, ["title", "position", "quality"]) }
+        each("moves", ["name", "use"]) { o in
+            if let steps = o["steps"] as? [[String: Any]] {
+                o["steps"] = steps.map { var s = $0; if let t = s["text"] as? String { s["text"] = tr(t) }; return s }
+            }
+        }
+        if let names = root["levelNames"] as? [String] { root["levelNames"] = names.map(tr) }
+        if let pos = root["positions"] as? [String: String] { root["positions"] = pos.mapValues(tr) }
+        return (try? JSONSerialization.data(withJSONObject: root)) ?? data
+    }
 
     let categories: [String]
     let levelNames: [String]
@@ -329,7 +366,7 @@ func dateOf(_ day: String, now: Date = Date()) -> Date {
 
 private let monthFormat: DateFormatter = {
     let f = DateFormatter()
-    f.locale = Locale(identifier: "en_US")
+    f.locale = Locale.current
     f.dateFormat = "MMM"
     return f
 }()

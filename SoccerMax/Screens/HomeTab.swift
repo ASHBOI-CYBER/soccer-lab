@@ -102,10 +102,10 @@ struct HomeTab: View {
         let line: String
         if match { line = finished ? "Warm-up and cool-down done. Rest up and drink plenty of water." : "Warm up well, eat 3 to 4 hours before kick-off and drink water. Good luck!" }
         else if afterMatch { line = "You played yesterday. Today: easy stretches at home, water and sleep." }
-        else if rest { line = "You train \(store.answers.trainingDaysPerWeek) days a week, so today is for rest: easy stretches at home, water and sleep." }
-        else if finished { line = light ? "Done. Rest tonight and get ready for tomorrow's match." : "All \(list.count) drills done. Recover well and come back tomorrow." }
-        else if light { line = "Match tomorrow. \(list.count) light drills, about \(minutes) minutes. Save your legs." }
-        else { line = "\(list.count) drills built for a \(store.answers.positionName.lowercased()), about \(minutes) minutes." }
+        else if rest { line = String(localized: "You train \(store.answers.trainingDaysPerWeek) days a week, so today is for rest: easy stretches at home, water and sleep.") }
+        else if finished { line = light ? "Done. Rest tonight and get ready for tomorrow's match." : String(localized: "All \(list.count) drills done. Recover well and come back tomorrow.") }
+        else if light { line = String(localized: "Match tomorrow. \(list.count) light drills, about \(minutes) minutes. Save your legs.") }
+        else { line = String(localized: "\(list.count) drills built for your position (\(lower(store.answers.positionName))), about \(minutes) minutes.") }
         let action = match ? "See match-day plan" : rest ? "See recovery plan" : finished ? "See this week's plan" : done == 0 ? "Start training" : "Keep going"
         return VStack(alignment: .leading, spacing: 14) {
             HStack {

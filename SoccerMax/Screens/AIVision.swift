@@ -93,8 +93,8 @@ final class AIUsage {
     }
     /// "2 left today" / "5 a day"
     func line(_ kind: String) -> String {
-        if let n = remaining(kind) { return n == 0 ? "None left today" : "\(n) left today" }
-        return "\(Self.trial[kind] ?? 0) a day"
+        if let n = remaining(kind) { return n == 0 ? String(localized: "None left today") : String(localized: "\(n) left today") }
+        return String(localized: "\(Self.trial[kind] ?? 0) a day")
     }
 }
 
@@ -109,6 +109,8 @@ enum AICall {
     @MainActor static func post<T: Decodable>(_ fn: String, _ body: [String: Any], kind: String, as: T.Type) async throws -> T {
         let code: Int, data: Data
         do {
+            var body = body
+            body["lang"] = Lang.englishName   // the reply comes back in the app's language (2026-12-04)
             (code, data) = try await Team.shared.api.function(fn, body)
         } catch let e as SupabaseError {
             throw Failure(message: e.message)

@@ -177,8 +177,8 @@ struct StayOfferView: View {
         let name = store.answers.firstName.trimmingCharacters(in: .whitespaces)
         ScrollView {
             VStack(spacing: 12) {
-                Mascot(lines: launch ? ["You made the launch list\(name.isEmpty ? "" : ", \(name)")!", "Here's your 40% off everything."]
-                                     : ["WAIT\(name.isEmpty ? "" : ", \(name)")! Don't delete me!",
+                Mascot(lines: launch ? [name.isEmpty ? String(localized: "You made the launch list!") : String(localized: "You made the launch list, \(name)!"), "Here's your 40% off everything."]
+                                     : [name.isEmpty ? String(localized: "WAIT! Don't delete me!") : String(localized: "WAIT, \(name)! Don't delete me!"),
                                         "Here's 40% off everything.", "But only for 10 minutes!"], size: 92)
                     .padding(.horizontal, 20)
                 ticket
@@ -335,9 +335,9 @@ struct StayOfferView: View {
     /// The price line Apple wants right by the button.
     private var fine: String {
         switch pick {
-        case PayID.yearlyOff: "\(pay.price(PayID.yearlyOff))/year. Renews yearly at this price. Cancel anytime."
-        case PayID.monthlyOff: "\(pay.price(PayID.monthlyOff))/month. Renews monthly at this price. Cancel anytime."
-        default: "\(pay.price(PayID.lifetimeOff)) once. No subscription."
+        case PayID.yearlyOff: String(localized: "\(pay.price(PayID.yearlyOff))/year. Renews yearly at this price. Cancel anytime.")
+        case PayID.monthlyOff: String(localized: "\(pay.price(PayID.monthlyOff))/month. Renews monthly at this price. Cancel anytime.")
+        default: String(localized: "\(pay.price(PayID.lifetimeOff)) once. No subscription.")
         }
     }
 }
@@ -485,7 +485,7 @@ struct DeleteFeedbackView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if sent {
-                    Mascot(lines: ["Thank you\(first.isEmpty ? "" : ", \(first)")!", "We read every single one."], size: 150)
+                    Mascot(lines: [first.isEmpty ? String(localized: "Thank you!") : String(localized: "Thank you, \(first)!"), "We read every single one."], size: 150)
                         .padding(.top, 40)
                         .transition(.scale.combined(with: .opacity))
                 } else {

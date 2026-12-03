@@ -135,8 +135,8 @@ struct FilmTab: View {
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             Text(r.title).font(F.round(16, .bold)).foregroundStyle(C.creme).lineLimit(1)
-                            Text(r.ai.map { "\(r.date.formatted(.dateTime.day().month(.abbreviated))) · AI review · \($0.fixes.count) to fix" }
-                                 ?? "\(r.date.formatted(.dateTime.day().month(.abbreviated))) · \(r.mistakes.isEmpty ? "nothing to fix" : "\(r.mistakes.count) to fix") · \(r.drills.count) drills")
+                            Text(r.ai.map { String(localized: "\(r.date.formatted(.dateTime.day().month(.abbreviated))) · AI review · \($0.fixes.count) to fix") }
+                                 ?? (r.date.formatted(.dateTime.day().month(.abbreviated)) + " · " + (r.mistakes.isEmpty ? String(localized: "nothing to fix") : String(localized: "\(r.mistakes.count) to fix")) + " · " + String(localized: "\(r.drills.count) drills")))
                                 .font(F.round(13, .semibold)).foregroundStyle(C.muted).lineLimit(1)
                         }
                         Spacer(minLength: 0)
@@ -543,7 +543,7 @@ struct FilmReviewSheet: View {
             VStack(spacing: 10) {
                 Image(systemName: found.isEmpty ? "hand.thumbsup.fill" : "checkmark.seal.fill")
                     .font(.system(size: 50, weight: .bold)).foregroundStyle(C.brand)
-                Disp(found.isEmpty ? "CLEAN CLIP" : found.count == 1 ? "1 THING TO WORK ON" : "\(found.count) THINGS TO WORK ON", size: 28)
+                Disp(found.isEmpty ? String(localized: "CLEAN CLIP") : String(localized: "\(found.count) THINGS TO WORK ON"), size: 28)
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)

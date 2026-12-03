@@ -126,7 +126,7 @@ struct StreakInfo: View {
             row("flame.fill", "Train 10 minutes to light your fire.")
             row("calendar", "Train 10 minutes at least once every 3 days to keep it burning.")
             row("clock.fill", "Miss 3 days and the streak starts again.")
-            row("trophy.fill", "Best streak: \(best) days.")
+            row("trophy.fill", String(localized: "Best streak: \(best) days."))
         }
         .padding(20)
         .frame(width: 300, alignment: .leading)
@@ -834,7 +834,7 @@ private struct DaySessions: View {
         let list = store.completions.filter { Calendar.current.isDate($0.date, inSameDayAs: date) }.sorted { $0.date < $1.date }
         VStack(spacing: 8) {
             if list.isEmpty {
-                Text(minutes > 0 ? "\(minText(minutes)) trained · no session logged" : "Rest day")
+                Text(minutes > 0 ? String(localized: "\(minText(minutes)) trained · no session logged") : String(localized: "Rest day"))
                     .font(F.round(14, .semibold)).foregroundStyle(C.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 6)
@@ -910,8 +910,8 @@ struct LevelsSheet: View {
         let left = max(0, me.need - me.into)
         let next = LevelBadge.of(me.lv + 1)
         let toGo = me.lv >= topRank
-            ? "\(left.formatted()) XP to level \(me.lv + 1)"
-            : "\(left.formatted()) XP to \(next.name)"
+            ? String(localized: "\(left.formatted()) XP to level \(me.lv + 1)")
+            : String(localized: "\(left.formatted()) XP to \(next.name)")
         return HStack(spacing: 16) {
             BadgePatch(badge: me.badge, earned: true, size: 84, fresh: me.lv > store.seenLevel)
                 .accessibilityHidden(true)
@@ -973,9 +973,9 @@ struct LevelsSheet: View {
         let done = l < me.lv && !now
         let left = max(0, me.need - me.into)
         let sub: String = {
-            if now { return "Level \(me.lv) · \(me.into.formatted()) / \(me.need.formatted()) XP" }
-            if done { return "Level \(l) · earned" }
-            return "Level \(l) · unlocks at \(start(l).formatted()) XP"
+            if now { return String(localized: "Level \(me.lv) · \(me.into.formatted()) / \(me.need.formatted()) XP") }
+            if done { return String(localized: "Level \(l) · earned") }
+            return String(localized: "Level \(l) · unlocks at \(start(l).formatted()) XP")
         }()
         let status = now ? "Your rank" : done ? "Earned" : "Locked"
         let label: String = now

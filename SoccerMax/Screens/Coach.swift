@@ -59,7 +59,7 @@ final class Coach {
 
         let history = messages.suffix(16).map { ["role": $0.role, "text": $0.text] }
         do {
-            let (code, data) = try await Team.shared.api.function("coach", ["messages": history, "context": Self.context(store)])
+            let (code, data) = try await Team.shared.api.function("coach", ["messages": history, "context": Self.context(store), "lang": Lang.englishName])
             struct Reply: Decodable { let reply: String?; let error: String?; let remaining: Int? }
             let r = try? JSONDecoder().decode(Reply.self, from: data)
             if let left = r?.remaining { remaining = left }

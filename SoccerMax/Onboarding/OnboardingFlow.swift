@@ -123,14 +123,14 @@ struct OnboardingFlow: View {
         case .welcome: Welcome(ctx: ctx)
         case .name: NameStep(ctx: ctx)
         case .position: PositionStep(ctx: ctx)
-        case .gender: PickStep(ctx: ctx, title: "Tell us about you, \(n)", options: ["Male", "Female", "Prefer not to say"], key: \.gender)
+        case .gender: PickStep(ctx: ctx, title: String(localized: "Tell us about you, \(n)"), options: ["Male", "Female", "Prefer not to say"], key: \.gender)
         case .foot: PickStep(ctx: ctx, title: "Which is your strong foot?", options: ["Right", "Left", "Both"], key: \.foot)
         case .body: BodyStep(ctx: ctx)
         case .level: PickStep(ctx: ctx, title: "What level do you play at?", sub: "So your drills start at the right level.",
                               options: ["Just for fun", "School team", "Club", "Academy", "College", "Semi-pro +"], key: \.level)
         case .routine: PickStep(ctx: ctx, title: "How often do you train?", sub: "Team practice and training on your own both count.",
                                 options: ["1-2 days", "3-4 days", "5-6 days", "Every day"], key: \.trainDays)
-        case .goal: PickStep(ctx: ctx, title: "What's your main goal, \(n)?",
+        case .goal: PickStep(ctx: ctx, title: String(localized: "What's your main goal, \(n)?"),
                              options: ["Make my team", "Become a starter", "Get scouted", "Improve my skills", "Get fitter and faster", "Play for fun"], key: \.goal)
         case .fuel: PickStep(ctx: ctx, title: "What do you want from your food?", sub: "We'll set your calories and protein around it.",
                              options: ["Build muscle", "Stay lean and fast", "More energy for games", "Just eat better"], key: \.fuelGoal)
@@ -298,7 +298,7 @@ struct Welcome: View {
                 // an invite link's code (or one typed here) waits for the end of onboarding: after the Apple account
                 // the app opens the Team page with it ready to use (ShareLinks, notes/19 "SHARE LINKS")
                 Button { entering = true } label: {
-                    Label(team.pendingCode.map { "Code \($0)" } ?? "I have a code",
+                    Label(team.pendingCode.map { String(localized: "Code \($0)") } ?? String(localized: "I have a code"),
                           systemImage: team.pendingCode == nil ? "ticket.fill" : "checkmark.circle.fill")
                 }
                 .buttonStyle(.game(team.pendingCode == nil ? .charcoal : .brand))
@@ -459,7 +459,7 @@ struct PositionStep: View {
     @Environment(AppStore.self) private var store
 
     var body: some View {
-        OBShell(ctx: ctx, title: "Where do you play, \(store.answers.firstName)?") {
+        OBShell(ctx: ctx, title: String(localized: "Where do you play, \(store.answers.firstName)?")) {
             VStack(spacing: 16) {
                 HStack(spacing: 12) {
                     Text(store.answers.position).font(.system(size: 22, weight: .bold)).foregroundStyle(C.brandHi)
@@ -531,7 +531,7 @@ struct WantsStep: View {
 
     var body: some View {
         let picked = store.answers.wants ?? []
-        OBShell(ctx: ctx, title: "What do you want most from Soccer Lab, \(store.answers.firstName)?", sub: Text("Pick all that fit."),
+        OBShell(ctx: ctx, title: String(localized: "What do you want most from Soccer Lab, \(store.answers.firstName)?"), sub: Text("Pick all that fit."),
                 canNext: !picked.isEmpty) {
             VStack(spacing: 12) {
                 ForEach(Wants.all, id: \.0) { w, sym in
@@ -585,7 +585,7 @@ struct JoinTeamStep: View {
 
     var body: some View {
         let any = where_.allowed || book.allowed || team.pendingCode != nil
-        OBShell(ctx: ctx, title: "Join a team, \(store.answers.firstName)",
+        OBShell(ctx: ctx, title: String(localized: "Join a team, \(store.answers.firstName)"),
                 sub: Text("Pick any of these. You can always do them later."),
                 cta: any ? "CONTINUE" : "SKIP FOR NOW") {
             VStack(spacing: 12) {
@@ -598,7 +598,7 @@ struct JoinTeamStep: View {
                     if book.undecided { explaining = true }
                 }
                 option("number", "I have a team code",
-                       team.pendingCode.map { "Code \($0). You'll join once you're in." } ?? "From a friend or your coach",
+                       team.pendingCode.map { String(localized: "Code \($0). You'll join once you're in.") } ?? "From a friend or your coach",
                        done: team.pendingCode != nil, off: nil) {
                     coding = true
                 }

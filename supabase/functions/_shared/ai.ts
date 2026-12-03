@@ -106,3 +106,13 @@ export function parsed<T>(content: Array<{ type: string; text?: string }>): T | 
     return null;
   }
 }
+
+/** The player's language (2026-12-04): the app sends its English name ("German"). Only the app's seven languages are
+ *  accepted; anything else is English. Returns the extra system line for a non-English reply (after the cached prompt,
+ *  so the cache still hits). */
+const LANGS = ["English", "German", "Dutch", "Portuguese", "Spanish", "French", "Italian"];
+export function language(v: unknown): { type: "text"; text: string }[] {
+  const l = typeof v === "string" && LANGS.includes(v) ? v : "English";
+  if (l === "English") return [];
+  return [{ type: "text", text: `The player uses the app in ${l}. Write every word they will read in ${l}, in a natural, friendly tone for young football players. Keep JSON keys, ids, drill_ids and any fixed values the format asks for exactly as specified, in English.` }];
+}

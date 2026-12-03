@@ -8,7 +8,7 @@
 //
 // Deploy: supabase functions deploy food-scan --no-verify-jwt   (needs the ANTHROPIC_API_KEY secret, like coach)
 import Anthropic from "npm:@anthropic-ai/sdk@1.8.0";
-import { cors, giveBack, jpeg, MODEL, parsed, player, reply, take } from "../_shared/ai.ts";
+import { cors, giveBack, language, jpeg, MODEL, parsed, player, reply, take } from "../_shared/ai.ts";
 
 const MAX_PHOTO_BYTES = 600_000;
 
@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
   const me = await player(req);
   if (!me) return reply({ error: "Sign in to scan food." }, 401);
 
-  let body: { photo?: unknown; note?: unknown };
+  let body: { photo?: unknown; note?: unknown; lang?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
       model: MODEL,
       max_tokens: 4000,
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, ...language(body.lang)],
       messages: [{
         role: "user",
         content: [

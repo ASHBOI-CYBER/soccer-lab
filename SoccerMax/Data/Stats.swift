@@ -35,7 +35,7 @@ struct LoggedDrill: Codable, Hashable {
 /// "84 min", "3 h 20"
 func minText(_ m: Double) -> String {
     let n = Int(m.rounded())
-    return n < 120 ? "\(n) min" : "\(n / 60) h \(n % 60 < 10 ? "0" : "")\(n % 60)"
+    return n < 120 ? String(localized: "\(n) min") : "\(n / 60) h \(n % 60 < 10 ? "0" : "")\(n % 60)"
 }
 
 // MARK: - the streak (AirStreak itself is in Shared/Streak.swift, so the home-screen widgets count it the same way)
@@ -142,7 +142,7 @@ struct LevelBadge: Identifiable {
     let lv: Int
     /// Tier + roman numeral (2026-11-08, user: "rename all the badges to be like silver I, gold III").
     var name: String {
-        let tier = ["Bronze", "Silver", "Gold", "Diamond"][rarity.rawValue]
+        let tier = tr(["Bronze", "Silver", "Gold", "Diamond"][rarity.rawValue])
         return "\(tier) \(["I", "II", "III", "IV", "V"][(lv - 1) % 5])"
     }
     let icon: String          // SF Symbol, or a short word when `word` is true

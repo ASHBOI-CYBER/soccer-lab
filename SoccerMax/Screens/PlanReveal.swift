@@ -68,7 +68,7 @@ struct BuildPlanStep: View {
 
     private var steps: [String] {
         let a = store.answers
-        return ["Reading your answers", "Looking at the \(a.positionName.lowercased()) role", "Picking your focus skills",
+        return ["Reading your answers", String(localized: "Looking at your position: \(lower(a.positionName))"), "Picking your focus skills",
                 "Building your drill list", "Planning your training week", "Setting the difficulty", "Locking in your plan"]
     }
 
@@ -148,7 +148,7 @@ struct PlanReadyStep: View {
         let a = store.answers
         let focus = PlanReadyStep.focus(a.position)
         let target = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
-        OBShell(ctx: ctx, title: "\(a.firstName), your plan is ready", sub: nil, cta: "See my plan",
+        OBShell(ctx: ctx, title: String(localized: "\(a.firstName), your plan is ready"), sub: nil, cta: "See my plan",
                 onNext: { ctx.finish() }) {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -160,7 +160,7 @@ struct PlanReadyStep: View {
                     row("Position", a.positionName)
                     row("Level", a.level ?? "Your level")
                     row("Main goal", a.goal ?? "Improve my skills")
-                    row("Training", "\(a.trainingDaysPerWeek) days a week · recovery on the rest")
+                    row("Training", String(localized: "\(a.trainingDaysPerWeek) days a week · recovery on the rest"))
                 }
                 .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800))
                 VStack(alignment: .leading, spacing: 12) {
@@ -174,7 +174,7 @@ struct PlanReadyStep: View {
                                 .overlay(alignment: .leading) { Capsule().fill(C.brand).frame(width: 90 * [0.9, 0.7, 0.5][i], height: 8) }
                         }
                     }
-                    Text("Picked for a \(a.positionName.lowercased()). Your daily sessions mix these with ball work everyone needs.")
+                    Text("Picked for your position (\(lower(a.positionName))). Your daily sessions mix these with ball work everyone needs.")
                         .font(F.round(13, .medium)).foregroundStyle(C.muted).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(16)

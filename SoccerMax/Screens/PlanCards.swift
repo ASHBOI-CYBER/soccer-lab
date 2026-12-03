@@ -265,10 +265,10 @@ struct WeekRow: View {
         let items = store.items(day)
         let done = store.doneSets(day), total = store.totalSets(day), min = store.minutes(day)
         let sub: String = switch state {
-        case .done: "Done · \(min) min"
-        case .today: done > 0 ? "Today · \(done) of \(total) sets" : "Today · \(min) min"
-        case .missed: done > 0 ? "\(done) of \(total) sets" : "Missed"
-        default: store.label(day).map { "\($0) · \(min) min" } ?? "\(items.count) drill\(items.count == 1 ? "" : "s") · \(min) min"
+        case .done: String(localized: "Done · \(min) min")
+        case .today: done > 0 ? String(localized: "Today · \(done) of \(total) sets") : String(localized: "Today · \(min) min")
+        case .missed: done > 0 ? String(localized: "\(done) of \(total) sets") : String(localized: "Missed")
+        default: store.label(day).map { "\($0) · " + String(localized: "\(min) min") } ?? String(localized: "\(items.count) drills") + " · " + String(localized: "\(min) min")
         }
         return HStack(spacing: 6) {
             VStack(alignment: .leading, spacing: 5) {
@@ -297,7 +297,7 @@ struct WeekRow: View {
 
     private func rest(_ today: Bool) -> some View {
         HStack(spacing: 8) {
-            Text(today ? "Today" : (FULL_DAY[day] ?? day).capitalized)
+            Text(today ? String(localized: "Today") : weekdayName(day))
                 .font(F.round(16, .semibold))
                 .foregroundStyle(today ? C.brand : C.muted)
             Text("· Rest").font(F.round(16, .semibold)).foregroundStyle(C.char600)
@@ -390,7 +390,7 @@ struct DayHero<Action: View>: View {
                                 .foregroundStyle(today || state == .done ? C.brand : C.creme2)
                                 .shadow(color: C.charInk, radius: 0, y: 2)
                         }
-                        Text("\((FULL_DAY[day] ?? day).prefix(3)) · \(shortDate(day))")
+                        Text("\(weekdayName(day).uppercased().prefix(3)) · \(shortDate(day))")
                             .font(F.round(13, .bold)).kerning(1.2)
                             .foregroundStyle(C.creme2.opacity(0.8))
                     }
@@ -433,20 +433,20 @@ struct DayHero<Action: View>: View {
         if items.isEmpty { return "REST DAY" }
         if s == .done { return "SESSION DONE" }
         if let l = store.label(day), store.raw(day).isEmpty { return l.uppercased() }
-        return "\(items.count) DRILL\(items.count == 1 ? "" : "S") · \(store.minutes(day)) MIN"
+        return String(localized: "\(items.count) DRILLS") + " · " + String(localized: "\(store.minutes(day)) MIN")
     }
 
     private func note(_ items: [PlanItem], _ s: DayState, _ total: Int) -> String {
-        let next = nextTraining.map { "Next up: \($0.capitalized)" }
+        let next = nextTraining.map { String(localized: "Next up: \(tr($0).capitalized)") }
         if items.isEmpty { return next ?? "Nothing planned this week yet" }
-        if s == .done { return "All \(total) sets done" + (next.map { " · \($0)" } ?? "") }
+        if s == .done { return String(localized: "All \(total) sets done") + (next.map { " · \($0)" } ?? "") }
         if !names {
             let done = store.doneSets(day)
-            if done > 0 { return "\(done) of \(total) sets done" }
-            return store.label(day) != nil && store.raw(day).isEmpty ? "\(items.count) drills · \(store.minutes(day)) min · \(total) sets" : "\(total) sets · tap a drill to change it"
+            if done > 0 { return String(localized: "\(done) of \(total) sets done") }
+            return store.label(day) != nil && store.raw(day).isEmpty ? String(localized: "\(items.count) drills") + " · " + String(localized: "\(store.minutes(day)) min") + " · " + String(localized: "\(total) sets") : String(localized: "\(total) sets · tap a drill to change it")
         }
         let names = items.map { Library.shared.drill($0.drill).name }.joined(separator: " · ")
-        return store.label(day) != nil && store.raw(day).isEmpty ? "\(store.minutes(day)) min · \(names)" : names
+        return store.label(day) != nil && store.raw(day).isEmpty ? String(localized: "\(store.minutes(day)) min") + " · " + names : names
     }
 
     /// The next day with drills after this one (wrapping into next week).
@@ -524,10 +524,10 @@ struct WeekBallHero<Action: View>: View {
             // Today, in one line and one button.
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("TODAY · \((FULL_DAY[day] ?? day).prefix(3)) \(shortDate(day))")
+                    Text("TODAY · \(weekdayName(day).uppercased().prefix(3)) \(shortDate(day))")
                         .font(F.round(12, .bold)).kerning(1.4)
                         .foregroundStyle(C.brand)
-                    Text(items.isEmpty ? "REST DAY" : state == .done ? "SESSION DONE" : "\(items.count) DRILL\(items.count == 1 ? "" : "S") · \(store.minutes(day)) MIN")
+                    Text(items.isEmpty ? String(localized: "REST DAY") : state == .done ? String(localized: "SESSION DONE") : String(localized: "\(items.count) DRILLS") + " · " + String(localized: "\(store.minutes(day)) MIN"))
                         .font(F.display(22))
                         .foregroundStyle(C.creme)
                         .shadow(color: C.charInk, radius: 0, y: 2)

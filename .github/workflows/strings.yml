@@ -1,0 +1,69 @@
+# Languages (2026-12-04): builds the app for the simulator (a compile check without a Mac) and exports every string
+# Xcode finds in the code, with the exact keys SwiftUI looks up ("%lld drills"), as an artifact. Used to keep
+# SoccerMax/Resources/Localizable.xcstrings complete: download the "strings" artifact and compare.
+# Runs on pushes to the `languages` branch, or by hand from the Actions tab.
+name: Strings
+
+on:
+  push:
+    branches: [languages]
+  workflow_dispatch:
+
+concurrency:
+  group: strings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  strings:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Cache packages and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/SourcePackages
+            build/Build/Intermediates.noindex
+            build/Build/Products
+          key: sim-${{ runner.os }}-${{ hashFiles('SoccerMax.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            sim-${{ runner.os }}-${{ hashFiles('SoccerMax.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project SoccerMax.xcodeproj -scheme SoccerMax -configuration Debug \
+            -sdk iphonesimulator -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation \
+            ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- build 2>&1 | tee build.log | grep -E "error:|BUILD|^\*\*" || true
+          test -d build/Build/Products/Debug-iphonesimulator/SoccerMax.app
+
+      - name: Show build errors
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -80 || tail -80 build.log
+
+      - name: Export strings
+        run: |
+          set -o pipefail
+          xcodebuild -exportLocalizations -project SoccerMax.xcodeproj -localizationPath out \
+            -exportLanguage en -exportLanguage de \
+            -sdk iphonesimulator -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation \
+            ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- 2>&1 | tail -20
+          ls -R out | head -40
+          cp build/Build/Products/Debug-iphonesimulator/SoccerMax.app/de.lproj/Localizable.strings out/built-de.strings 2>/dev/null || true
+
+      - name: Save build log
+        if: always()
+        run: mkdir -p out && cp build.log out/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strings
+          path: out

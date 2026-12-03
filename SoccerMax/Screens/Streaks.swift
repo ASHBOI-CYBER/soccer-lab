@@ -79,10 +79,10 @@ struct StreakSheet: View {
     }
 
     private func deadline(_ s: AirStreak) -> String {
-        guard s.alive, let d = s.deadline else { return "Train \(Int(AirStreak.keep)) minutes today to light it." }
-        if s.keptToday { return "Today counts. Safe until \(d.formatted(.dateTime.weekday(.wide)))." }
+        guard s.alive, let d = s.deadline else { return String(localized: "Train \(Int(AirStreak.keep)) minutes today to light it.") }
+        if s.keptToday { return String(localized: "Today counts. Safe until \(d.formatted(.dateTime.weekday(.wide))).") }
         let hours = Int(d.timeIntervalSinceNow / 3600)
-        return hours < 24 ? "Goes out in \(max(1, hours)) hours. Train today!" : "Train before \(d.formatted(.dateTime.weekday(.wide))) to keep it."
+        return hours < 24 ? String(localized: "Goes out in \(max(1, hours)) hours. Train today!") : String(localized: "Train before \(d.formatted(.dateTime.weekday(.wide))) to keep it.")
     }
 
     // today's minutes toward the 10 that count
@@ -136,7 +136,7 @@ struct StreakSheet: View {
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(FULL_DAY[d]?.capitalized ?? d)\(lit ? ", trained" : "")")
+                    .accessibilityLabel(weekdayName(d) + (lit ? ", " + String(localized: "trained") : ""))
                 }
             }
         }

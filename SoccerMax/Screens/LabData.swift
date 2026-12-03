@@ -228,9 +228,9 @@ enum LabPlan {
         }
         let top = order.sorted { (count[$0] ?? 0) > (count[$1] ?? 0) }.prefix(2).map { nice[$0] ?? $0 }
         switch top.count {
-        case 2: return "\(top[0]) & \(top[1])"
-        case 1: return top[0] == "Ball Mastery" ? "Ball Mastery" : "\(top[0]) & Ball Mastery"
-        default: return "\(group(position)) Session"
+        case 2: return "\(tr(top[0])) & \(tr(top[1]))"
+        case 1: return top[0] == "Ball Mastery" ? tr("Ball Mastery") : "\(tr(top[0])) & \(tr("Ball Mastery"))"
+        default: return String(localized: "\(tr(group(position))) Session")
         }
     }
 

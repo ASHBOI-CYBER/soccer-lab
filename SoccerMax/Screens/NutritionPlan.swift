@@ -87,8 +87,8 @@ struct NutritionPlanCard: View {
                         Text("AI").font(F.round(11, .heavy)).foregroundStyle(C.brandInk)
                             .padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(C.brandHi))
                     }
-                    Text(plans.plan == nil ? "Meals and timing built around your \(lab.targets.kcal) kcal."
-                         : stale ? "Your numbers changed. Tap to update your plan." : "\(plans.plan!.meals.count) meals for a training day, match-day timing and habits.")
+                    Text(plans.plan == nil ? String(localized: "Meals and timing built around your \(lab.targets.kcal) kcal.")
+                         : stale ? String(localized: "Your numbers changed. Tap to update your plan.") : String(localized: "\(plans.plan!.meals.count) meals for a training day, match-day timing and habits."))
                         .font(F.round(13, .semibold)).foregroundStyle(stale ? C.gold : C.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }

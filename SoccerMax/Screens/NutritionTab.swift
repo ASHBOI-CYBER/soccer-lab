@@ -202,7 +202,7 @@ struct NutritionTab: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(FULL_DAY[d]?.capitalized ?? d) \(Calendar.current.component(.day, from: when))\(today ? ", today" : "")\(logged ? ", food logged" : "")")
+                .accessibilityLabel("\(weekdayName(d)) \(Calendar.current.component(.day, from: when))\(today ? ", today" : "")\(logged ? ", food logged" : "")")
                 .accessibilityAddTraits(picked ? .isSelected : [])
             }
         }
@@ -317,7 +317,7 @@ struct NutritionTab: View {
     private func meals(_ d: FuelDay) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(isToday ? "Today's Meals" : "\(FULL_DAY[day]?.capitalized ?? day)'s Meals")
+                Text(isToday ? String(localized: "Today's Meals") : String(localized: "\(weekdayName(day))'s Meals"))
                     .font(.system(size: 20, weight: .bold)).foregroundStyle(C.creme)
                 Spacer()
                 if isToday, !d.entries.isEmpty {
@@ -409,10 +409,10 @@ struct NutritionTab: View {
             text = "You're behind on water. Have two glasses now and one with each meal."
             icon = "drop.fill"
         } else if proteinLeft > 40 {
-            text = "You're \(proteinLeft) g short on protein. A chicken breast and a yogurt would cover most of it."
+            text = String(localized: "You're \(proteinLeft) g short on protein. A chicken breast and a yogurt would cover most of it.")
             icon = "dumbbell.fill"
         } else if carbsLeft > 120 && hour < 18 {
-            text = "You have \(carbsLeft) g of carbs left. Rice, pasta or bread before training will top you up."
+            text = String(localized: "You have \(carbsLeft) g of carbs left. Rice, pasta or bread before training will top you up.")
             icon = "bolt.fill"
         }
         return HStack(alignment: .top, spacing: 12) {
@@ -522,7 +522,7 @@ struct NutritionTab: View {
                     lab.eat(plan: m)
                     Haptics.play(.goal)
                 } label: {
-                    Label(m.kcal > 0 ? "Log this plan" : "Log \(m.water) glass\(m.water == 1 ? "" : "es") of water", systemImage: "plus")
+                    Label(m.kcal > 0 ? String(localized: "Log this plan") : String(localized: "Log \(m.water) glasses of water"), systemImage: "plus")
                 }
                 .buttonStyle(.game(.charcoal, height: 42, font: 20))
             }

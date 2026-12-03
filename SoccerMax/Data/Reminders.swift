@@ -54,8 +54,8 @@ enum Reminders {
             let kind = LabPlan.kind(todayKey(day), a)
             if kind == .match {
                 if let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > now {
-                    await add("match-\(i)", at: at, title: "Match day, \(a.firstName)",
-                              body: "Eat 3 to 4 hours before kick-off, drink water, pack your kit and warm up well. Good luck!")
+                    await add("match-\(i)", at: at, title: String(localized: "Match day, \(a.firstName)"),
+                              body: String(localized: "Eat 3 to 4 hours before kick-off, drink water, pack your kit and warm up well. Good luck!"))
                 }
                 continue
             }
@@ -66,9 +66,9 @@ enum Reminders {
             let drills = LabPlan.session(a, date: day)
             let minutes = drills.reduce(0) { $0 + $1.min }
             await add("train-\(i)", at: at,
-                      title: "Today: \(LabPlan.dayTitle(a, date: day))",
-                      body: kind == .sharpen ? "\(a.firstName), match tomorrow. A light \(minutes)-minute session, \(drills.count) drills."
-                          : "\(a.firstName), your \(minutes)-minute session is ready. \(drills.count) drills.")
+                      title: String(localized: "Today: \(LabPlan.dayTitle(a, date: day))"),
+                      body: kind == .sharpen ? String(localized: "\(a.firstName), match tomorrow. A light \(minutes)-minute session, \(drills.count) drills.")
+                          : String(localized: "\(a.firstName), your \(minutes)-minute session is ready. \(drills.count) drills."))
         }
 
         // 2. the streak is about to go out
@@ -76,8 +76,8 @@ enum Reminders {
         if air.alive, !air.keptToday, let end = air.deadline {
             let warn = end.addingTimeInterval(-5 * 3600)
             if warn > now {
-                await add("streak-end", at: warn, title: "Your \(air.days)-day streak ends tonight",
-                          body: "10 minutes of training keeps it alive.")
+                await add("streak-end", at: warn, title: String(localized: "Your \(air.days)-day streak ends tonight"),
+                          body: String(localized: "10 minutes of training keeps it alive."))
             }
         }
 

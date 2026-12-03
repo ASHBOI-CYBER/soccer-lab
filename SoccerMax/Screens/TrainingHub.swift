@@ -69,7 +69,7 @@ struct TrainingDrillsPart: View {
                     tool("Live Callouts", "Voice-called moves, you react", "speaker.wave.2.fill", Color(hex: 0xFF9F43)) { voice = .moves }
                     tool("Cone Reaction", "Hands-free colour calls", "triangle.fill", Color(hex: 0x2BB673)) { voice = .cones }
                     NavigationLink(value: LabRoute.drills) {
-                        toolFace("Drill Library", "Every drill, \(lib.drills.count) of them", "square.grid.2x2.fill", C.brand)
+                        toolFace("Drill Library", String(localized: "Every drill, \(lib.drills.count) of them"), "square.grid.2x2.fill", C.brand)
                     }
                     .buttonStyle(.plain)
                     tool("Ask Socco", "Ask anything", "sparkles", Color(hex: 0xA78BFA)) { Nav.shared.coach = true }
@@ -347,7 +347,7 @@ struct VoiceDrill: View {
                 LabKicker("HOW LONG")
                 HStack(spacing: 8) {
                     ForEach([2, 4, 6], id: \.self) { m in
-                        labChip("\(m) min", on: minutes == m) { minutes = m }
+                        labChip(String(localized: "\(m) min"), on: minutes == m) { minutes = m }
                     }
                 }
             }

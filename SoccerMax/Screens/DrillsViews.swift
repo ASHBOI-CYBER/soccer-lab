@@ -31,7 +31,7 @@ struct DrillPicker: View {
         ScrollView {
             VStack(spacing: 14) {
                 Segments(options: ["Skills", "Fitness"], pick: $side)
-                SearchField(text: $query, prompt: "Search \(sided.count) \(side == "Skills" ? "skill" : "fitness") drills")
+                SearchField(text: $query, prompt: side == "Skills" ? String(localized: "Search \(sided.count) skill drills") : String(localized: "Search \(sided.count) fitness drills"))
                 Segments(options: ["All", "Solo", "Partner", "Group"], pick: $who)
             }
             .padding(.horizontal, 16)
@@ -89,7 +89,7 @@ struct DrillPicker: View {
         .screenTitle(title)
         .page()
         .dock {
-            Button(picked.isEmpty ? "DONE" : "DONE · \(picked.count) DRILL\(picked.count == 1 ? "" : "S")") { dismiss() }
+            Button(picked.isEmpty ? String(localized: "DONE") : String(localized: "DONE · \(picked.count) DRILLS")) { dismiss() }
                 .buttonStyle(.gameLarge)
         }
     }
@@ -643,7 +643,7 @@ struct DrillTimer: View {
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char850))
             Spacer(minLength: 0)
             if let onNext {
-                Button(nextName.map { "Next: \($0)" } ?? "Finish session") { onNext(e) }
+                Button(nextName.map { String(localized: "Next: \($0)") } ?? String(localized: "Finish session")) { onNext(e) }
                     .buttonStyle(.gameLarge(.brand, feel: .kick))
                 if nextName != nil {
                     Button("End session") { dismiss() }.font(F.round(15, .bold)).foregroundStyle(C.muted).frame(minHeight: 44)

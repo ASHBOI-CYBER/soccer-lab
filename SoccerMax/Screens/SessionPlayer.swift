@@ -132,7 +132,7 @@ struct SessionPlayer: View {
             }
             Button("Discard session", role: .destructive) { close() }
             if let id = req.session, let s = store.session(id) {
-                Button(s.pro != nil ? "Remove from My sessions" : "Delete \(s.name)", role: .destructive) {
+                Button(s.pro != nil ? String(localized: "Remove from My sessions") : String(localized: "Delete \(s.name)"), role: .destructive) {
                     close()
                     store.deleteSession(id)
                 }

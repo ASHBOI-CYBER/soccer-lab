@@ -529,7 +529,7 @@ struct FreeSession: View {
     private func save() {
         let kept = parts.filter { $0.minutes > 0 }
         guard total >= 1, let top = kept.max(by: { $0.seconds < $1.seconds }) else { return }
-        let name = kept.count <= 2 ? kept.map(\.name).joined(separator: " + ") : "\(kept[0].name) + \(kept.count - 1) more"
+        let name = kept.count <= 2 ? kept.map(\.name).joined(separator: " + ") : String(localized: "\(kept[0].name) + \(kept.count - 1) more")
         let secs = kept.reduce(0) { $0 + $1.minutes * 60 }
         let k = dateKey(Date())
         store.trained[k] = (store.trained[k] ?? 0) + Double(secs) / 60

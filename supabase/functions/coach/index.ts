@@ -16,6 +16,16 @@
 import Anthropic from "npm:@anthropic-ai/sdk@1.8.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
+/** The player's language (2026-12-04): the app sends its English name ("German"). Only the app's seven languages are
+ *  accepted; anything else is English. Returns the extra system line for a non-English reply (after the cached prompt,
+ *  so the cache still hits). Same as language() in functions/_shared/ai.ts. */
+const LANGS = ["English", "German", "Dutch", "Portuguese", "Spanish", "French", "Italian"];
+function language(v: unknown): { type: "text"; text: string }[] {
+  const l = typeof v === "string" && LANGS.includes(v) ? v : "English";
+  if (l === "English") return [];
+  return [{ type: "text", text: `The player uses the app in ${l}. Write every word they will read in ${l}, in a natural, friendly tone for young football players. Keep JSON keys, ids, drill_ids and any fixed values the format asks for exactly as specified, in English.` }];
+}
+
 const MODEL = "claude-haiku-5-5";
 const PAID_LIMIT = 40;   // was 80; 40 keeps a yearly subscriber who maxes it out profitable (2026-11-15)
 const ENTITLEMENT = "soccer_lab_pro";
@@ -111,7 +121,7 @@ Deno.serve(async (req) => {
   const { data: who, error: whoErr } = await db.auth.getUser(auth.slice(7));
   if (whoErr || !who?.user) return reply({ error: "Sign in to talk to Socco." }, 401);
 
-  let body: { messages?: unknown; context?: unknown };
+  let body: { messages?: unknown; context?: unknown; lang?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -142,6 +152,7 @@ Deno.serve(async (req) => {
       system: [
         { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
         { type: "text", text: `<player_data>\n${context || "No data yet."}\n</player_data>` },
+        ...language(body.lang),
       ],
       messages: turns.map((t) => ({ role: t.role, content: t.text })),
     });

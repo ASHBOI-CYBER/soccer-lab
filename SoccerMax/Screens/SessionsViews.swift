@@ -354,7 +354,7 @@ struct SessionDetail: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint("Rename")
-                        Text(s.items.isEmpty ? "Add drills to build it" : "\(s.summary) · \(s.items.reduce(0) { $0 + $1.sets }) sets")
+                        Text(s.items.isEmpty ? String(localized: "Add drills to build it") : s.summary + " · " + String(localized: "\(s.items.reduce(0) { $0 + $1.sets }) sets"))
                             .font(F.round(15, .semibold)).foregroundStyle(C.muted)
                             .contentTransition(.numericText())
                         if s.items.count > 1 {
@@ -470,7 +470,7 @@ struct EditRow: View {
                             .shadow(color: C.charInk, radius: 0, y: 2)
                             .lineLimit(1)
                             .minimumScaleFactor(0.65)
-                        Text(item.reps == nil ? item.dose : "\(item.dose) · \(item.min) min")
+                        Text(item.reps == nil ? item.dose : item.dose + " · " + String(localized: "\(item.min) min"))
                             .font(F.round(13, .semibold))
                             .foregroundStyle(C.muted)
                             .lineLimit(1)
@@ -622,7 +622,7 @@ struct SessionPicker: View {
     let id: String
     @Environment(AppStore.self) private var store
     var body: some View {
-        DrillPicker(title: "ADD TO \((store.session(id)?.name ?? "SESSION").uppercased())",
+        DrillPicker(title: String(localized: "ADD TO \((store.session(id)?.name ?? tr("SESSION")).uppercased())"),
                     fitness: store.session(id)?.isFitness ?? false,
                     picked: Set(store.session(id)?.items.map(\.drill) ?? [])) { store.toggleDrill($0, in: id) }
     }

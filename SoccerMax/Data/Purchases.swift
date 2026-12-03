@@ -174,7 +174,7 @@ final class Purchases {
             apply(result.customerInfo)
             guard let e = result.customerInfo.entitlements[PayID.entitlement], e.isActive else {
                 // paid, but the product isn't attached to soccer_max_pro in the RevenueCat dashboard
-                error = "Your purchase went through but didn't unlock yet. Tap Restore, or email \(Legal.supportEmail)."
+                error = String(localized: "Your purchase went through but didn't unlock yet. Tap Restore, or email \(Legal.supportEmail).")
                 PostHogExportLogger.info("purchase without entitlement", attributes: ["product_id": id])
                 return false
             }

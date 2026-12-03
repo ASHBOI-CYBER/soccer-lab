@@ -52,7 +52,7 @@ struct LoggedSessions: View {
 /// The time it really took ("12:40"), or the rounded minutes for older logs.
 private func took(_ c: Completion) -> String {
     if c.area != nil { return minText(Double(c.minutes)) }   // free sessions: the time they set ("47 min", "1 h 30")
-    return c.seconds.map { clock($0) } ?? "\(c.minutes) min"
+    return c.seconds.map { clock($0) } ?? String(localized: "\(c.minutes) min")
 }
 
 struct LoggedRow: View {
@@ -67,8 +67,8 @@ struct LoggedRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(c.name.uppercased()).font(F.display(19)).foregroundStyle(C.creme).lineLimit(1).minimumScaleFactor(0.7)
                 Text([c.date.formatted(date: .omitted, time: .shortened),
-                      c.drills.flatMap { $0.isEmpty ? nil : "\($0.count) drill\($0.count == 1 ? "" : "s")" },
-                      c.media.map { "\($0.count) attached" }]
+                      c.drills.flatMap { $0.isEmpty ? nil : String(localized: "\($0.count) drills") },
+                      c.media.map { String(localized: "\($0.count) attached") }]
                         .compactMap { $0 }.joined(separator: " · "))
                     .font(F.round(14, .semibold)).foregroundStyle(C.muted)
             }
@@ -155,7 +155,7 @@ struct LoggedDetail: View {
                 } else if !plan.isEmpty {
                     section("DRILLS") {
                         ForEach(Array(plan.enumerated()), id: \.offset) { i, p in
-                            drillRow(p.drill, title: p.drill.name, sub: p.dose, right: "\(p.min) min", last: i == plan.count - 1)
+                            drillRow(p.drill, title: p.drill.name, sub: p.dose, right: String(localized: "\(p.min) min"), last: i == plan.count - 1)
                         }
                     }
                 } else if let area {
@@ -185,7 +185,7 @@ struct LoggedDetail: View {
         guard let s = store.sessions.first(where: { $0.name == c.name }) else { return [] }
         return s.items.filter { Library.shared.has($0.drill) }.map { it in
             let d = Library.shared.drill(it.drill)
-            let reps = it.reps.map { "\(it.sets) × \($0)\((it.unit ?? "").isEmpty ? "" : " \(it.unit!)")" } ?? "\(it.sets) sets"
+            let reps = it.repText.map { "\(it.sets) × \($0)" } ?? String(localized: "\(it.sets) sets")
             return (d, d.skill, reps, it.min)
         }
     }

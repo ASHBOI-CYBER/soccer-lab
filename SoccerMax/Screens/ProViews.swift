@@ -22,7 +22,7 @@ struct PremadeShelves: View {
             SideMark(title: "Skills", icon: "soccerball", line: "Ball work")
                 .id("shelves")
             VStack(alignment: .leading, spacing: 26) {
-                Shelf(title: "Train like the pros", note: "\(levelName) level") {
+                Shelf(title: "Train like the pros", note: String(localized: "\(levelName) level")) {
                     ForEach(lib.pros(for: store.answers.position)) { p in poster(p, level) }
                 }
                 Shelf(title: "Technique", note: nil) {
@@ -35,7 +35,7 @@ struct PremadeShelves: View {
                 .padding(.top, 38)
                 .id("fitness")
             VStack(alignment: .leading, spacing: 26) {
-                Shelf(title: "Get fit like the pros", note: "\(levelName) level") {
+                Shelf(title: "Get fit like the pros", note: String(localized: "\(levelName) level")) {
                     ForEach(lib.fitness(for: store.answers.position)) { p in poster(p, level) }
                 }
                 Shelf(title: "Workouts", note: nil) {
@@ -48,7 +48,7 @@ struct PremadeShelves: View {
             SideMark(title: "Soccer + Fitness", icon: "bolt.fill", line: "Ball work and runs, back to back")
                 .padding(.top, 38)
                 .id("hybrid")
-            Shelf(title: "Both in one", note: "\(levelName) level") {
+            Shelf(title: "Both in one", note: String(localized: "\(levelName) level")) {
                 ForEach(lib.hybrid) { p in tile(p, level) }
             }
             .padding(.top, 16)

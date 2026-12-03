@@ -417,7 +417,7 @@ struct LeaderboardView: View {
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(C.char700.opacity(0.7)))
             InitialDot(name: r.name, size: 50)
             VStack(alignment: .leading, spacing: 5) {
-                Text(r.me ? "\(r.name) (you)" : r.name).font(F.round(17, .heavy)).foregroundStyle(C.creme).lineLimit(1)
+                Text(r.me ? String(localized: "\(r.name) (you)") : r.name).font(F.round(17, .heavy)).foregroundStyle(C.creme).lineLimit(1)
                 if let p = r.pos, !p.isEmpty {
                     Text(Library.shared.positions[p] ?? p).font(F.round(12, .heavy)).foregroundStyle(C.creme2)
                         .padding(.horizontal, 10).padding(.vertical, 3)
@@ -467,7 +467,7 @@ struct LeaderboardView: View {
     private func standingLine(_ m: Ranks.Row) -> String {
         if m.place == 1 { return scope == .total ? "Top of the table. Keep training to stay there." : "You're top. Keep it going." }
         if let up = rows.last(where: { !$0.me && $0.xp > m.xp }) {
-            return "\(compactXP(up.xp - m.xp + 1)) XP to pass \(firstName(up.name))."
+            return String(localized: "\(compactXP(up.xp - m.xp + 1)) XP to pass \(firstName(up.name)).")
         }
         return "One drill can move you up."
     }
