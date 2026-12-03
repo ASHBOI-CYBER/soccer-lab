@@ -47,10 +47,16 @@ jobs:
         if: failure()
         run: grep -E "error:" build.log | sort -u | head -80 || tail -80 build.log
 
+      - name: Collect stringsdata
+        run: |
+          mkdir -p out/stringsdata
+          find build/Build/Intermediates.noindex -name '*.stringsdata' -path '*SoccerMax*' -exec cp {} out/stringsdata/ \; || true
+          ls out/stringsdata | wc -l
+
       - name: Export strings
         run: |
           set -o pipefail
-          xcodebuild -exportLocalizations -project SoccerMax.xcodeproj -localizationPath out \
+          xcodebuild -exportLocalizations -project SoccerMax.xcodeproj -scheme SoccerMax -localizationPath out \
             -exportLanguage en -exportLanguage de \
             -sdk iphonesimulator -derivedDataPath build \
             -skipPackagePluginValidation -skipMacroValidation \
