@@ -10,7 +10,8 @@ struct HomeTab: View {
     // test builds: `-route tab:home:streak` opens the streak screen
     @State private var streak = DebugRoute.parts.contains("streak")
 
-    private var plan: [Drill] { LabPlan.today(position: store.answers.position) }
+    /// Today's drills: the session (light the day before a match), or the warm-up and cool-down on match day.
+    private var plan: [Drill] { LabPlan.planned(store.answers) }
 
     var body: some View {
         NavigationStack {
@@ -89,23 +90,36 @@ struct HomeTab: View {
         let done = list.filter { lab.isDone($0.id) }.count
         let minutes = list.reduce(0) { $0 + $1.min }
         let finished = !list.isEmpty && done == list.count
-        // a recovery day (LabPlan.restDays) until they train anyway
-        let rest = done == 0 && LabPlan.isRest(todayKey(), training: store.answers.trainingDaysPerWeek)
+        // what today is around the player's own match (LabPlan.kind)
+        let kind = LabPlan.kind(todayKey(), store.answers)
+        let match = kind == .match
+        let light = kind == .sharpen
+        // a recovery day (a rest day, or the day after a match) until they train anyway; the home stretches don't count
+        let easy = Set(LabPlan.recovery().map(\.id))
+        let trainedAnyway = list.contains { lab.isDone($0.id) && !easy.contains($0.id) }
+        let rest = !trainedAnyway && (kind == .rest || kind == .afterMatch)
+        let afterMatch = rest && kind == .afterMatch
+        let line: String
+        if match { line = finished ? "Warm-up and cool-down done. Rest up and drink plenty of water." : "Warm up well, eat 3 to 4 hours before kick-off and drink water. Good luck!" }
+        else if afterMatch { line = "You played yesterday. Today: easy stretches at home, water and sleep." }
+        else if rest { line = "You train \(store.answers.trainingDaysPerWeek) days a week, so today is for rest: easy stretches at home, water and sleep." }
+        else if finished { line = light ? "Done. Rest tonight and get ready for tomorrow's match." : "All \(list.count) drills done. Recover well and come back tomorrow." }
+        else if light { line = "Match tomorrow. \(list.count) light drills, about \(minutes) minutes. Save your legs." }
+        else { line = "\(list.count) drills built for a \(store.answers.positionName.lowercased()), about \(minutes) minutes." }
+        let action = match ? "See match-day plan" : rest ? "See recovery plan" : finished ? "See this week's plan" : done == 0 ? "Start training" : "Keep going"
         return VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("TODAY'S SESSION").font(F.round(12, .bold)).kerning(1.6).foregroundStyle(.white.opacity(0.85))
+                Text(match ? "MATCH DAY" : "TODAY'S SESSION").font(F.round(12, .bold)).kerning(1.6).foregroundStyle(.white.opacity(0.85))
                 Spacer()
-                Text(rest ? "REST" : finished ? "DONE" : "\(done) OF \(list.count)")
+                Text(match ? (finished ? "DONE" : "MATCH") : rest ? "REST" : finished ? "DONE" : "\(done) OF \(list.count)")
                     .font(F.round(11, .bold)).kerning(1).foregroundStyle(.white)
                     .padding(.horizontal, 10).frame(height: 24)
                     .background(Capsule().fill(.white.opacity(0.2)))
             }
             VStack(alignment: .leading, spacing: 5) {
-                Text(rest ? "Recovery day" : LabPlan.title(position: store.answers.position))
+                Text(match ? "Match day" : rest ? "Recovery day" : LabPlan.dayTitle(store.answers))
                     .font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
-                Text(rest ? "You train \(store.answers.trainingDaysPerWeek) days a week, so today is for rest: stretch, drink water and sleep well."
-                     : finished ? "All \(list.count) drills done. Recover well and come back tomorrow."
-                     : "\(list.count) drills built for a \(store.answers.positionName.lowercased()), about \(minutes) minutes.")
+                Text(line)
                     .font(F.round(14, .medium)).foregroundStyle(.white.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -120,7 +134,7 @@ struct HomeTab: View {
             .accessibilityHidden(true)
             Button { Nav.shared.tab = .training } label: {
                 HStack(spacing: 6) {
-                    Text(rest ? "See recovery tips" : finished ? "See this week's plan" : done == 0 ? "Start training" : "Keep going")
+                    Text(action)
                     Image(systemName: "chevron.right").font(.system(size: 13, weight: .heavy))
                 }
                 .font(F.round(15, .semibold)).foregroundStyle(C.brandLip)

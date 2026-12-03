@@ -1,6 +1,9 @@
 // TRAINING tab (SOCCER LAB, 2026-11-12; three parts since 2026-11-15).
 //   PLAN     this week's calendar, the session for the picked day (built from onboarding: a warm-up, ball work every
 //            player does, and drills for the player's position, LabPlan), the Fix List from Film.
+//            2026-12-03: the player's own match day (Answers.matchDay, set under the calendar) reshapes the week:
+//            match-day routine, a light session the day before, a home recovery day the day after (LabPlan.kind).
+//            Test builds: `-route tab:training:matchday` / `:matchbefore` / `:matchafter`, `:rest` a recovery day.
 //   DRILLS   tools (voice drills, library, Coach), ready-made sessions, quick drills by skill (TrainingHub.swift).
 //   FITNESS  the live GPS run, workouts, fitness drills and the free session logger (TrainingHub.swift).
 import SwiftUI
@@ -28,9 +31,19 @@ struct TrainingTab: View {
 
     private var date: Date { dateOf(day) }
     private var isToday: Bool { day == todayKey() }
-    private var plan: [Drill] { LabPlan.today(position: store.answers.position, date: date) }
-    /// A recovery day for this player's training days (LabPlan.restDays).
-    private func isRest(_ d: String) -> Bool { LabPlan.isRest(d, training: store.answers.trainingDaysPerWeek) }
+    /// The picked day's session: the light one the day before a match, the full one otherwise (LabPlan.session).
+    private var plan: [Drill] { LabPlan.session(store.answers, date: date) }
+    /// What a day is for this player: training, rest, or a day around their match (LabPlan.kind).
+    private func kind(_ d: String) -> LabPlan.DayKind { LabPlan.kind(d, store.answers) }
+    /// A recovery day: one of the player's rest days (LabPlan.restDays) or the day after their match.
+    private func isRest(_ d: String) -> Bool { let k = kind(d); return k == .rest || k == .afterMatch }
+    /// Ticked a drill of the day's real session (not one of the recovery stretches it shares), so show the session.
+    private var trainedToday: Bool {
+        let easy = Set(LabPlan.recovery(date: date).map(\.id))
+        return isToday && plan.contains { lab.isDone($0.id) && !easy.contains($0.id) }
+    }
+    /// Pre-match checklist ticks, "2026-12-03:eat,2026-12-03:kit" (only today's count).
+    @AppStorage("lab.mymatch.ready") private var readyRaw = ""
     /// Today's session, drill after drill (SessionRun). Test builds: `-route tab:training:named:sessionrun`.
     @State private var sessionRun = DebugRoute.parts.contains("sessionrun")
     /// Days the player chose "Train anyway" on (this visit only).
@@ -47,7 +60,9 @@ struct TrainingTab: View {
                     switch part {
                     case .plan:
                         week
-                        if isRest(day) && !trainAnyway.contains(day) && !(isToday && plan.contains { lab.isDone($0.id) }) {
+                        if kind(day) == .match {
+                            matchRoutine
+                        } else if isRest(day) && !trainAnyway.contains(day) && !trainedToday {
                             recovery
                         } else {
                             session
@@ -73,7 +88,9 @@ struct TrainingTab: View {
         }
         .fullScreenCover(isPresented: $running) { RunView().duoColumn() }
         .fullScreenCover(isPresented: $sessionRun) {
-            SessionRun(drills: LabPlan.today(position: store.answers.position).filter { !lab.isDone($0.id) })
+            // match day runs the warm-up; other days the day's session (light before a match)
+            SessionRun(drills: (kind(todayKey()) == .match ? LabPlan.matchWarmup() : LabPlan.session(store.answers))
+                .filter { !lab.isDone($0.id) })
         }
     }
 
@@ -90,7 +107,48 @@ struct TrainingTab: View {
             HStack(spacing: 6) {
                 ForEach(DAYS, id: \.self) { d in dayPill(d) }
             }
+            matchPicker
         }
+    }
+
+    /// "Match day: Saturday · Change": the player's own weekly match (not the Matchday films). The plan works around
+    /// it: match-day routine, a light session the day before, recovery the day after.
+    private var matchPicker: some View {
+        let m = LabPlan.matchDay(store.answers)
+        return Menu {
+            Picker("Match day", selection: Binding(get: { m ?? "" }, set: { setMatch($0.isEmpty ? nil : $0) })) {
+                Text("No match").tag("")
+                ForEach(DAYS, id: \.self) { d in Text(FULL_DAY[d]?.capitalized ?? d).tag(d) }
+            }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "soccerball").font(.system(size: 16, weight: .bold)).foregroundStyle(m == nil ? C.muted : C.gold)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill((m == nil ? C.muted : C.gold).opacity(0.16)))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(m.map { "Match day: \(FULL_DAY[$0]?.capitalized ?? $0)" } ?? "Got a match this week?")
+                        .font(F.round(15, .bold)).foregroundStyle(C.creme)
+                    Text(m == nil ? "Pick the day and your plan works around it." : "Light session the day before, rest the day after.")
+                        .font(F.round(12, .semibold)).foregroundStyle(C.muted).lineLimit(1).minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 0)
+                Text(m == nil ? "Set" : "Change").font(F.round(14, .bold)).foregroundStyle(C.brandHi)
+                Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .heavy)).foregroundStyle(C.brandHi)
+            }
+            .padding(.vertical, 8).padding(.leading, 8).padding(.trailing, 12)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(C.char800)
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(C.line, lineWidth: 1)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(m.map { "Match day, \(FULL_DAY[$0]?.capitalized ?? $0). Change" } ?? "No match day set. Set match day")
+    }
+
+    private func setMatch(_ d: String?) {
+        guard store.answers.matchDay != d else { return }
+        withAnimation(.snappy) { store.answers.matchDay = d }
+        Haptics.play(.stud)
+        // the reminders follow the plan: no training reminder on match day
+        Task { await Reminders.refresh(store) }
     }
 
     private func dayPill(_ d: String) -> some View {
@@ -99,6 +157,18 @@ struct TrainingTab: View {
         let today = d == todayKey()
         let picked = d == day
         let future = when > Date()
+        let match = kind(d) == .match
+        let rest = !trained && isRest(d)
+        let icon = match ? "soccerball" : trained ? "checkmark.circle.fill" : rest ? "moon.zzz.fill" : "circle.fill"
+        let tint: Color
+        if match { tint = picked ? Color.white : C.gold }
+        else if trained { tint = picked ? Color.white : C.brand }
+        else if rest { tint = picked ? Color.white : C.muted }
+        else { tint = today ? C.brandHi : Color.clear }
+        var spoken = "\(FULL_DAY[d]?.capitalized ?? d) \(Calendar.current.component(.day, from: when))"
+        if today { spoken += ", today" }
+        if match { spoken += ", match day" }
+        if trained { spoken += ", trained" } else if isRest(d) { spoken += ", recovery day" }
         return Button {
             day = d
             Haptics.play(.stud)
@@ -107,10 +177,9 @@ struct TrainingTab: View {
                 Text(String(d.prefix(1))).font(F.round(12, .bold)).foregroundStyle(picked ? Color.white : C.muted)
                 Text("\(Calendar.current.component(.day, from: when))")
                     .font(F.round(17, .bold)).foregroundStyle(picked ? Color.white : future ? C.muted : C.creme)
-                let rest = !trained && isRest(d)
-                Image(systemName: trained ? "checkmark.circle.fill" : rest ? "moon.zzz.fill" : "circle.fill")
-                    .font(.system(size: trained || rest ? 12 : 6, weight: .bold))
-                    .foregroundStyle(trained ? (picked ? Color.white : C.brand) : rest ? (picked ? Color.white : C.muted) : (today ? C.brandHi : Color.clear))
+                Image(systemName: icon)
+                    .font(.system(size: match || trained || rest ? 12 : 6, weight: .bold))
+                    .foregroundStyle(tint)
                     .frame(height: 14)
             }
             .frame(maxWidth: .infinity)
@@ -123,7 +192,7 @@ struct TrainingTab: View {
             )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(FULL_DAY[d]?.capitalized ?? d) \(Calendar.current.component(.day, from: when))\(today ? ", today" : "")\(trained ? ", trained" : isRest(d) ? ", recovery day" : "")")
+        .accessibilityLabel(spoken)
         .accessibilityAddTraits(picked ? .isSelected : [])
     }
 
@@ -133,8 +202,10 @@ struct TrainingTab: View {
         let list = plan
         let doneCount = isToday ? list.filter { lab.isDone($0.id) }.count : 0
         let minutes = list.reduce(0) { $0 + $1.min }
+        let light = kind(day) == .sharpen
         return VStack(alignment: .leading, spacing: 12) {
-            LabKicker(isToday ? "TODAY'S SESSION" : "\(FULL_DAY[day] ?? day)'S SESSION")
+            LabKicker(light ? (isToday ? "TODAY · MATCH TOMORROW" : "\(FULL_DAY[day] ?? day) · MATCH TOMORROW")
+                      : isToday ? "TODAY'S SESSION" : "\(FULL_DAY[day] ?? day)'S SESSION")
             LabPanel {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 14) {
@@ -144,15 +215,20 @@ struct TrainingTab: View {
                         .frame(width: 62, height: 62)
                         VStack(alignment: .leading, spacing: 4) {
                             // the day's agenda, big (2026-11-19): "Passing & First Touch", not just "Midfielder session"
-                            Text("\(LabPlan.group(store.answers.position).uppercased()) PROGRAM")
-                                .font(F.round(12, .heavy)).kerning(1.2).foregroundStyle(C.brandHi)
-                            Text(LabPlan.title(position: store.answers.position, date: date))
+                            Text(light ? "SHORT AND SHARP" : "\(LabPlan.group(store.answers.position).uppercased()) PROGRAM")
+                                .font(F.round(12, .heavy)).kerning(1.2).foregroundStyle(light ? C.gold : C.brandHi)
+                            Text(LabPlan.dayTitle(store.answers, date: date))
                                 .font(.system(size: 25, weight: .heavy)).foregroundStyle(C.creme)
                                 .lineLimit(2).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                             Label("\(minutes) min · \(list.count) drills", systemImage: "clock.fill")
                                 .font(F.round(14, .semibold)).foregroundStyle(C.muted)
                         }
                         Spacer(minLength: 0)
+                    }
+                    if light {
+                        Text("Match tomorrow, so keep it easy: a few clean touches, no hard running. Save your legs.")
+                            .font(F.round(14, .semibold)).foregroundStyle(C.creme2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if isToday, doneCount < list.count {
                         Button { sessionRun = true } label: {
@@ -177,9 +253,13 @@ struct TrainingTab: View {
 
     // MARK: recovery day
 
+    /// A recovery day, all at home (2026-12-03): a few easy things to do, and five stretches and gentle core drills
+    /// that change from one recovery day to the next (LabPlan.recovery). The day after a match is always one.
     private var recovery: some View {
         let n = store.answers.trainingDaysPerWeek
-        let light = LabPlan.recovery.filter { Library.shared.has($0) }.map { Library.shared.drill($0) }
+        let afterMatch = kind(day) == .afterMatch
+        let light = LabPlan.recovery(date: date)
+        let minutes = light.reduce(0) { $0 + $1.min }
         return VStack(alignment: .leading, spacing: 12) {
             LabKicker(isToday ? "TODAY · RECOVERY DAY" : "\(FULL_DAY[day] ?? day) · RECOVERY DAY")
             LabPanel {
@@ -189,21 +269,27 @@ struct TrainingTab: View {
                             .frame(width: 62, height: 62).background(Circle().fill(C.brand.opacity(0.16)))
                         VStack(alignment: .leading, spacing: 4) {
                             Disp("RECOVERY DAY", size: 22)
-                            Text("You train \(n) days a week. Today your body gets stronger.")
+                            Text(afterMatch ? "You played yesterday. Today your legs recover. Everything here is done at home."
+                                 : n >= 7 ? "Today your body gets stronger. Everything here is done at home."
+                                 : "You train \(n) days a week. Today your body gets stronger. Everything here is done at home.")
                                 .font(F.round(14, .semibold)).foregroundStyle(C.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)
                     }
                     VStack(alignment: .leading, spacing: 10) {
-                        ForEach([("drop.fill", "Drink plenty of water"), ("figure.flexibility", "Stretch for 10 minutes"),
-                                 ("bed.double.fill", "Sleep 8 to 10 hours"), ("fork.knife", "Eat well to refuel")], id: \.1) { t in
+                        ForEach(LabPlan.recoveryTips(date: date), id: \.1) { t in
                             Label(t.1, systemImage: t.0).font(F.round(15, .semibold)).foregroundStyle(C.creme2)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     if !light.isEmpty {
-                        Text("LIGHT MOBILITY, IF YOU FEEL LIKE IT").font(F.round(12, .bold)).kerning(1).foregroundStyle(C.muted)
-                            .padding(.top, 4)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("EASY STRETCHES AT HOME · ABOUT \(minutes) MIN").font(F.round(12, .bold)).kerning(1).foregroundStyle(C.muted)
+                            Text("No ball, no kit, no pitch. Just a bit of floor.")
+                                .font(F.round(13, .semibold)).foregroundStyle(C.muted)
+                        }
+                        .padding(.top, 4)
                         VStack(spacing: 10) {
                             ForEach(light) { d in LabDrillRow(drill: d, canTick: isToday) }
                         }
@@ -215,6 +301,120 @@ struct TrainingTab: View {
                 }
             }
         }
+    }
+
+    // MARK: match day
+
+    /// The player's own match (2026-12-03): warm up, get ready, then cool down and refuel.
+    private var matchRoutine: some View {
+        let warm = LabPlan.matchWarmup()
+        let cool = LabPlan.coolDown(date: date)
+        let warmDone = isToday ? warm.filter { lab.isDone($0.id) }.count : 0
+        return VStack(alignment: .leading, spacing: 12) {
+            LabKicker(isToday ? "TODAY · MATCH DAY" : "\(FULL_DAY[day] ?? day) · MATCH DAY")
+            LabPanel {
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "soccerball").font(.system(size: 28, weight: .bold)).foregroundStyle(C.gold)
+                            .frame(width: 62, height: 62).background(Circle().fill(C.gold.opacity(0.16)))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Disp("MATCH DAY", size: 22)
+                            Text("No training today. Warm up well, play hard, then recover.")
+                                .font(F.round(14, .semibold)).foregroundStyle(C.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                    }
+
+                    matchStep(1, "WARM-UP BEFORE KICK-OFF", "About 15 minutes. Easy, then a little faster.")
+                    VStack(spacing: 10) {
+                        ForEach(warm) { d in LabDrillRow(drill: d, canTick: isToday) }
+                    }
+                    if isToday, warmDone < warm.count {
+                        Button { sessionRun = true } label: {
+                            Label(warmDone == 0 ? "Start Warm-up" : "Continue Warm-up", systemImage: "play.fill")
+                        }
+                        .buttonStyle(.game(.brand, height: 52, font: 18, feel: .kick))
+                    }
+
+                    matchStep(2, "GET READY", isToday ? "Tick them off as you go." : "On the day, tick them off as you go.")
+                    VStack(spacing: 8) {
+                        ForEach(Self.readyList, id: \.id) { r in readyRow(r.id, r.icon, r.text) }
+                    }
+
+                    matchStep(3, "AFTER THE MATCH", "Cool down, then refuel.")
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach([("drop.fill", "Drink water straight away, and keep sipping"),
+                                 ("fork.knife", "Eat protein and carbs within 30 to 60 minutes"),
+                                 ("bed.double.fill", "Sleep 8 to 10 hours tonight")], id: \.1) { t in
+                            Label(t.1, systemImage: t.0).font(F.round(15, .semibold)).foregroundStyle(C.creme2)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    VStack(spacing: 10) {
+                        ForEach(cool) { d in LabDrillRow(drill: d, canTick: isToday) }
+                    }
+                    Button { Nav.shared.tab = .nutrition } label: {
+                        Label("What to eat today", systemImage: "fork.knife")
+                    }
+                    .buttonStyle(.game(.charcoal, height: 52, font: 18))
+                }
+            }
+        }
+    }
+
+    private func matchStep(_ n: Int, _ title: String, _ line: String) -> some View {
+        HStack(spacing: 10) {
+            Text("\(n)").font(F.round(14, .heavy)).foregroundStyle(.black)
+                .frame(width: 26, height: 26).background(Circle().fill(C.gold))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(F.round(13, .heavy)).kerning(1.1).foregroundStyle(C.creme)
+                Text(line).font(F.round(12, .semibold)).foregroundStyle(C.muted)
+            }
+        }
+        .padding(.top, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private static let readyList: [(id: String, icon: String, text: String)] = [
+        ("eat", "fork.knife", "Eat a carb meal 3 to 4 hours before"),
+        ("water", "drop.fill", "Drink water through the day"),
+        ("kit", "bag.fill", "Kit packed: boots, shin pads, water bottle"),
+        ("early", "clock.fill", "Get there early, 45 to 60 minutes before"),
+        ("picture", "sparkles", "Picture three things you will do well"),
+    ]
+
+    private func readyRow(_ id: String, _ icon: String, _ text: String) -> some View {
+        let key = "\(dateKey(Date())):\(id)"
+        let on = isToday && readyRaw.split(separator: ",").contains { $0 == key }
+        return Button {
+            guard isToday else { return }
+            // keep only today's ticks
+            var list = readyRaw.split(separator: ",").map(String.init).filter { $0.hasPrefix(dateKey(Date())) }
+            if on { list.removeAll { $0 == key } } else { list.append(key) }
+            readyRaw = list.joined(separator: ",")
+            Haptics.play(.stud)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon).font(.system(size: 15, weight: .bold)).foregroundStyle(on ? C.muted : C.gold)
+                    .frame(width: 34, height: 34).background(Circle().fill((on ? C.muted : C.gold).opacity(0.16)))
+                Text(text).font(F.round(15, .semibold)).foregroundStyle(on ? C.muted : C.creme)
+                    .strikethrough(on, color: C.muted)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if isToday {
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(on ? C.brand : C.muted)
+                }
+            }
+            .padding(.vertical, 6).padding(.horizontal, 8)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(C.char850))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     // MARK: fix list

@@ -52,8 +52,157 @@ enum LabPlan {
         return restDays(training: days).contains(day)
     }
 
-    /// Light mobility for a recovery day: optional, easy on the body.
-    static let recovery = ["walking-knee-hug", "hamstring-sweep", "glute-bridge"]
+    // MARK: recovery days, all at home (2026-12-03)
+
+    /// Stretches and mobility for a recovery day: no ball, no kit, no pitch (library.json: needs and gear empty, a mat,
+    /// a wall or 10 m of space).
+    static let recoveryStretches = ["walking-knee-hug", "hamstring-sweep", "hip-flexor-stretch", "leg-swings", "lunge-and-twist",
+                                    "open-the-gate", "quad-stretch", "calf-stretch", "butterfly-stretch"]
+    /// Gentle core work on a mat, for the same days.
+    static let recoveryCore = ["glute-bridge", "bird-dog", "dead-bug", "seated-twists", "bridge-march"]
+
+    /// A recovery day's light routine: three stretches and two gentle core drills, picked by the date, so it stays the
+    /// same all day and changes from one recovery day to the next.
+    static func recovery(date: Date = Date()) -> [Drill] {
+        let s = seed(date)
+        let ids = Array(shuffled(recoveryStretches, seed: s).prefix(3)) + Array(shuffled(recoveryCore, seed: s &+ 17).prefix(2))
+        return drills(ids)
+    }
+
+    /// Easy things to do at home on a recovery day (SF Symbol, text). Four a day, picked by the date.
+    static let recoveryTipPool: [(String, String)] = [
+        ("figure.walk", "Go for an easy 20-minute walk"),
+        ("wind", "Slow breathing for 5 minutes: in for 4, out for 6"),
+        ("hand.raised.fill", "Rub your calves and thighs with your hands for 5 minutes"),
+        ("arrow.up.to.line", "Lie with your legs up the wall for 5 to 10 minutes"),
+        ("bed.double.fill", "Sleep 8 to 10 hours tonight"),
+        ("drop.fill", "Drink water through the day, 6 to 8 glasses"),
+        ("fork.knife", "Eat a proper meal with protein and carbs"),
+        ("shower.fill", "Take a warm shower or bath to loosen up"),
+        ("iphone.slash", "Screens off 30 minutes before bed"),
+    ]
+    static func recoveryTips(date: Date = Date()) -> [(String, String)] {
+        Array(shuffled(recoveryTipPool, seed: seed(date) &+ 5).prefix(4))
+    }
+
+    // MARK: my match day (2026-12-03). The player's own weekly match, picked on the Training tab (Answers.matchDay).
+    // Not the Matchday tab (Data/Matchday.swift), which is about watching pro matches.
+
+    /// What a weekday is for this player.
+    enum DayKind: Equatable {
+        /// a normal session
+        case training
+        /// the day before the match: a short, light session
+        case sharpen
+        /// match day: warm-up, getting ready, cool-down
+        case match
+        /// the day after the match: a recovery day at home
+        case afterMatch
+        /// a recovery day from restDays(training:)
+        case rest
+    }
+
+    /// The player's match weekday ("Sat"), or nil for no match. Test builds: `-route ...:matchday` makes today match
+    /// day, `:matchbefore` tomorrow (today is the day before), `:matchafter` yesterday, `:nomatch` none.
+    static func matchDay(_ a: Answers) -> String? {
+        let p = DebugRoute.parts
+        if p.contains("matchday") { return todayKey() }
+        if p.contains("matchbefore") { return shift(todayKey(), 1) }
+        if p.contains("matchafter") { return shift(todayKey(), -1) }
+        if p.contains("nomatch") { return nil }
+        guard let d = a.matchDay, DAYS.contains(d) else { return nil }
+        return d
+    }
+
+    /// The weekday `by` days after `day` ("Sun" + 1 = "Mon").
+    static func shift(_ day: String, _ by: Int) -> String {
+        guard let i = DAYS.firstIndex(of: day) else { return day }
+        return DAYS[((i + by) % 7 + 7) % 7]
+    }
+
+    /// The match comes first: match day beats a rest day, the day after a match is always a recovery day, and the day
+    /// before is a light session (unless it is already a rest day, which is fine before a match).
+    static func kind(_ day: String, _ a: Answers) -> DayKind {
+        let rest = isRest(day, training: a.trainingDaysPerWeek)
+        if let m = matchDay(a) {
+            if day == m { return .match }
+            if day == shift(m, 1) { return .afterMatch }
+            if day == shift(m, -1), !rest { return .sharpen }
+        }
+        return rest ? .rest : .training
+    }
+
+    /// Dynamic warm-up before kick-off, then a few easy touches on the ball.
+    static let matchWarmupIds = ["walking-knee-hug", "leg-swings", "open-the-gate", "high-knee-runs", "toe-taps", "sole-rolls"]
+    static func matchWarmup() -> [Drill] { drills(matchWarmupIds) }
+
+    /// Cool-down after the match: four stretches from the recovery pool, picked by the date.
+    static func coolDown(date: Date = Date()) -> [Drill] {
+        drills(Array(shuffled(recoveryStretches, seed: seed(date) &+ 31).prefix(4)))
+    }
+
+    /// The day before a match: four drills, short and sharp, no hard fitness.
+    static func sharp(position: String, date: Date = Date()) -> [Drill] {
+        let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
+        let lib = Library.shared
+        let light = focus(group(position)).filter { id in
+            guard lib.has(id) else { return false }
+            let d = lib.drill(id)
+            return !["Runs", "Fitness", "Core"].contains(d.skill) && d.level <= 2
+        }
+        var ids = [["leg-swings", "open-the-gate", "walking-knee-hug"][day % 3]]
+        ids += pick(core, 1, from: day)
+        ids += pick(light.isEmpty ? core : light, 2, from: day)
+        return drills(ids)
+    }
+
+    /// The drills a day's session is: the light one before a match, the full one on other days.
+    static func session(_ a: Answers, date: Date = Date()) -> [Drill] {
+        kind(todayKey(date), a) == .sharpen ? sharp(position: a.position, date: date) : today(position: a.position, date: date)
+    }
+
+    /// The day's name, for the Training and Home cards and the reminders.
+    static func dayTitle(_ a: Answers, date: Date = Date()) -> String {
+        kind(todayKey(date), a) == .sharpen ? "Light Session" : title(position: a.position, date: date)
+    }
+
+    /// What finishing the day means (the full-session bonus): match day = the warm-up and cool-down.
+    static func planned(_ a: Answers, date: Date = Date()) -> [Drill] {
+        kind(todayKey(date), a) == .match ? unique(matchWarmup() + coolDown(date: date)) : session(a, date: date)
+    }
+
+    // helpers
+
+    private static func drills(_ ids: [String]) -> [Drill] {
+        var seen = Set<String>()
+        return ids.filter { Library.shared.has($0) && seen.insert($0).inserted }.map { Library.shared.drill($0) }
+    }
+    private static func unique(_ list: [Drill]) -> [Drill] {
+        var seen = Set<String>()
+        return list.filter { seen.insert($0.id).inserted }
+    }
+    /// A number for a calendar day: the same all day, different every day.
+    private static func seed(_ date: Date) -> Int {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return (c.year ?? 0) * 372 + (c.month ?? 0) * 31 + (c.day ?? 0)
+    }
+    /// The list in an order fixed by `seed` (Fisher-Yates driven by splitmix64), so a day's picks don't change on
+    /// reopening but the next day's are different.
+    private static func shuffled<T>(_ list: [T], seed: Int) -> [T] {
+        var out = list
+        guard out.count > 1 else { return out }
+        var s = UInt64(truncatingIfNeeded: seed)
+        for i in stride(from: out.count - 1, to: 0, by: -1) {
+            s = s &+ 0x9E3779B97F4A7C15
+            var z = s
+            z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+            z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+            z = z ^ (z >> 31)
+            let j = Int(z % UInt64(i + 1))
+            out.swapAt(i, j)
+        }
+        return out
+    }
 
     /// Today's six drills. The day of the year turns the lists, so tomorrow is different and the week covers them all.
     static func today(position: String, date: Date = Date()) -> [Drill] {
@@ -655,7 +804,7 @@ final class Lab {
         if !isDone(drill.id) {
             done[today, default: []].append(drill.id)
             // the whole of today's session done: a bonus, once a day
-            let plan = LabPlan.today(position: store.answers.position)
+            let plan = LabPlan.planned(store.answers)   // the light session before a match, the warm-up and cool-down on match day
             if sessionBonusDay != today, !plan.isEmpty, plan.allSatisfy({ isDone($0.id) }) {
                 sessionBonusDay = today
                 got.session = Self.xpSession

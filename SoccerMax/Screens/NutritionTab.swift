@@ -5,6 +5,7 @@
 import SwiftUI
 
 struct NutritionTab: View {
+    @Environment(AppStore.self) private var store
     @State private var lab = Lab.shared
     // test builds: `-route tab:nutrition:addfood` / `:scan` open those sheets
     @State private var adding = DebugRoute.parts.contains("addfood")
@@ -25,6 +26,7 @@ struct NutritionTab: View {
         let d = log
         let goal = lab.targets
         NavigationStack {
+          ScrollViewReader { scroller in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     TabHeader(title: "Nutrition") {
@@ -39,11 +41,19 @@ struct NutritionTab: View {
                     Text("Eat enough to train hard and recover well.")
                         .font(F.round(14, .medium)).foregroundStyle(C.muted).padding(.top, -14).padding(.horizontal, 4)
                     week
+                    // the player's own match (Training tab, Answers.matchDay): what to eat around it
+                    let k = LabPlan.kind(day, store.answers)
+                    if k == .match || k == .sharpen {
+                        matchFuel(matchDay: k == .match) { c in
+                            withAnimation(.snappy) { openPlans = c }
+                            withAnimation(.snappy) { scroller.scrollTo("mealPlans", anchor: .top) }
+                        }
+                    }
                     if !lab.body.isSet { personalise }
                     calories(d, goal)
                     macros(d, goal)
                     meals(d)
-                    mealPlans
+                    mealPlans.id("mealPlans")
                     water(d, goal)
                     NutritionPlanCard()
                     Text("A general guide for active players, not medical advice. If you have a health condition, follow your doctor.")
@@ -70,12 +80,76 @@ struct NutritionTab: View {
             }
             // test builds: `-route tab:nutrition:bottom` opens scrolled to the end, for screenshots of the lower half
             .defaultScrollAnchor(DebugRoute.parts.contains("bottom") ? .bottom : .top)
+          }
             .tabRoot("Nutrition")
             .page()
         }
         .sheet(isPresented: $adding) { FoodSheet() }
         .sheet(isPresented: $scanning) { FoodScanSheet() }
         .sheet(isPresented: $editingBody) { FuelBodySheet() }
+    }
+
+    /// Match day (and the day before): what to eat around the player's own match, plain and practical, with links to
+    /// the Pre-match and Recovery meal plans below (2026-12-03).
+    private func matchFuel(matchDay: Bool, open: @escaping (String) -> Void) -> some View {
+        let before: [(String, String)] = matchDay ? [
+            ("fork.knife", "3 to 4 hours before: a big carb meal with some lean protein, like pasta, rice or potatoes with chicken or fish"),
+            ("timer", "1 hour before: a small carb snack, like a banana"),
+            ("drop.fill", "Water through the day, then small sips in the last hour"),
+        ] : [
+            ("fork.knife", "Dinner tonight: plenty of carbs, like pasta, rice or potatoes, with some protein"),
+            ("drop.fill", "Drink water all day, 6 to 8 glasses"),
+            ("checkmark.seal.fill", "Eat foods you know. Nothing new before a match"),
+            ("bed.double.fill", "Get to bed early"),
+        ]
+        let after: [(String, String)] = [
+            ("clock.fill", "Within 30 to 60 minutes: protein and carbs, like chocolate milk and a banana"),
+            ("fork.knife", "Then a proper meal, like chicken and rice with vegetables"),
+            ("drop.fill", "Keep drinking water for the next few hours"),
+        ]
+        let tint = MealPlan.tint("Pre-match")
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "soccerball").font(.system(size: 22, weight: .bold)).foregroundStyle(C.gold)
+                    .frame(width: 46, height: 46).background(Circle().fill(C.gold.opacity(0.16)))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(matchDay ? "Match day fuel" : "Match tomorrow").font(.system(size: 20, weight: .bold)).foregroundStyle(C.creme)
+                    Text(matchDay ? "What to eat before and after your match." : "Fill up today so your legs are ready.")
+                        .font(F.round(13, .medium)).foregroundStyle(C.muted)
+                }
+                Spacer(minLength: 0)
+            }
+            fuelList(matchDay ? "BEFORE THE MATCH" : "TODAY", before, tint)
+            if matchDay { fuelList("AFTER THE MATCH", after, MealPlan.tint("Recovery")) }
+            HStack(spacing: 10) {
+                Button { open("Pre-match") } label: { Label("Pre-match meals", systemImage: "bolt.fill") }
+                    .buttonStyle(.game(.charcoal, height: 44, font: 16))
+                if matchDay {
+                    Button { open("Recovery") } label: { Label("Recovery meals", systemImage: "arrow.triangle.2.circlepath") }
+                        .buttonStyle(.game(.charcoal, height: 44, font: 16))
+                }
+            }
+        }
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(LinearGradient(colors: [C.gold.opacity(0.12), C.char800], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(C.gold.opacity(0.4), lineWidth: 1))
+        )
+    }
+
+    private func fuelList(_ title: String, _ rows: [(String, String)], _ tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(F.round(12, .bold)).kerning(1.2).foregroundStyle(C.muted)
+            ForEach(rows, id: \.1) { r in
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: r.0).font(.system(size: 14, weight: .bold)).foregroundStyle(tint)
+                        .frame(width: 22)
+                    Text(r.1).font(F.round(14, .semibold)).foregroundStyle(C.creme2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
     }
 
     /// Players from before onboarding asked for height and weight (2026-11-17) still see the general 2,400 kcal.

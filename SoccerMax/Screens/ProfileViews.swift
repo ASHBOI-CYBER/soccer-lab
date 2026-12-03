@@ -20,6 +20,7 @@ struct ProfileTab: View {
         switch r[1] {
         case "settings": p.append(CardRoute.settings)
         case "stat": p.append(CardRoute.stat(r[safe: 2] ?? "passing"))
+        case "skill": p.append(SkillRoute.attribute(r[safe: 2] ?? "passing"))   // test builds: `-route profile:skill:pace`
         default: break
         }
         return p
@@ -64,6 +65,11 @@ struct ProfileTab: View {
                 switch r {
                 case .stat(let k): StatDetail(key: k)
                 case .settings: SettingsView()
+                }
+            }
+            .navigationDestination(for: SkillRoute.self) { r in
+                switch r {
+                case .attribute(let k): SkillDetail(key: k)
                 }
             }
             .navigationDestination(for: Drill.self) { DrillDetail(drill: $0) }

@@ -2,17 +2,19 @@
 // Asked for once in onboarding (NotifyStep) and switched on/off in Settings → Streak reminders.
 //   1. TRAINING DAYS  5 PM on each of the player's training days for the next two weeks (never on a recovery day,
 //                     LabPlan.restDays), named after that day's session: "Today: Passing & First Touch".
+//                     Around the player's own match (Answers.matchDay, LabPlan.kind): none on match day or the
+//                     recovery day after it; instead a short match-day note at 9 AM (2026-12-03).
 //   2. STREAK         the evening before the streak goes out (AirStreak.deadline), if today hasn't counted yet.
 //   3. FREE TRIAL     a day before an Apple free trial turns into the first payment.
 // The list is rebuilt every time the app opens or closes (`refresh`), so it always matches the plan and the streak.
-// iOS keeps at most 64 pending notifications per app; this schedules at most 16.
+// iOS keeps at most 64 pending notifications per app; this schedules at most 30.
 import UIKit
 import UserNotifications
 
 enum Reminders {
     private static let dayCount = 14
     private static var ids: [String] {
-        (0..<dayCount).map { "train-\($0)" } + ["streak-end", "trial-end"]
+        (0..<dayCount).map { "train-\($0)" } + (0..<dayCount).map { "match-\($0)" } + ["streak-end", "trial-end"]
     }
 
     /// Asks iOS (the system prompt only ever shows once) and schedules. false = not allowed.
@@ -46,18 +48,27 @@ enum Reminders {
         let cal = Calendar.current
         let now = Date()
 
-        // 1. training days, 5 PM
+        // 1. training days, 5 PM (match day: a short note at 9 AM instead)
         for i in 0..<dayCount {
-            guard let day = cal.date(byAdding: .day, value: i, to: cal.startOfDay(for: now)),
-                  let at = cal.date(bySettingHour: 17, minute: 0, second: 0, of: day), at > now else { continue }
-            if LabPlan.restDays(training: a.trainingDaysPerWeek).contains(todayKey(day)) { continue }
+            guard let day = cal.date(byAdding: .day, value: i, to: cal.startOfDay(for: now)) else { continue }
+            let kind = LabPlan.kind(todayKey(day), a)
+            if kind == .match {
+                if let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > now {
+                    await add("match-\(i)", at: at, title: "Match day, \(a.firstName)",
+                              body: "Eat 3 to 4 hours before kick-off, drink water, pack your kit and warm up well. Good luck!")
+                }
+                continue
+            }
+            guard let at = cal.date(bySettingHour: 17, minute: 0, second: 0, of: day), at > now else { continue }
+            if kind == .rest || kind == .afterMatch { continue }
             // today's is skipped once training has started (they don't need telling)
             if i == 0, !(Lab.shared.done[Lab.shared.today] ?? []).isEmpty { continue }
-            let drills = LabPlan.today(position: a.position, date: day)
+            let drills = LabPlan.session(a, date: day)
             let minutes = drills.reduce(0) { $0 + $1.min }
             await add("train-\(i)", at: at,
-                      title: "Today: \(LabPlan.title(position: a.position, date: day))",
-                      body: "\(a.firstName), your \(minutes)-minute session is ready. \(drills.count) drills.")
+                      title: "Today: \(LabPlan.dayTitle(a, date: day))",
+                      body: kind == .sharpen ? "\(a.firstName), match tomorrow. A light \(minutes)-minute session, \(drills.count) drills."
+                          : "\(a.firstName), your \(minutes)-minute session is ready. \(drills.count) drills.")
         }
 
         // 2. the streak is about to go out

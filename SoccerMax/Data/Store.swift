@@ -43,6 +43,9 @@ struct Answers: Codable, Equatable {
     var trainDays: String?
     /// What they want from food: "Build muscle", "Stay lean and fast", "More energy for games", "Just eat better"
     var fuelGoal: String?
+    /// The weekday of the player's own match ("Sat"), picked on the Training tab; nil = no match (2026-12-03).
+    /// Optional so older saves still decode. The plan works around it (LabPlan.kind).
+    var matchDay: String?
 
     /// Training days a week from the routine answer (for the fuel targets).
     var trainingDaysPerWeek: Int {

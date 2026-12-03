@@ -169,7 +169,7 @@ struct BadgeBook: View {
         ScrollView {
             VStack(spacing: 18) {
                 Disp("MY BADGES", size: 32)
-                Text("Level up to sew on the next one. Finish a session: +50 XP, plus 10 XP for every minute you trained.")
+                Text("Level up to unlock the next rank. Finish a session: +50 XP, plus 10 XP for every minute you trained.")
                     .font(F.round(15, .semibold)).foregroundStyle(C.creme2).multilineTextAlignment(.center)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: 4), spacing: 18) {
                     ForEach(LevelBadge.all) { b in
@@ -200,74 +200,197 @@ extension Rarity {
     var tint: Color { [Color(hex: 0xE09A5C), Color(hex: 0xD3D8E0), C.gold, Color(hex: 0x9FE8FF)][rawValue] }
 }
 
-/// A badge as a sewn hexagon patch: earned = full colour (rarer every 5 levels; the last five shimmer like foil),
-/// not yet = an empty sewing pattern with a faint icon.
+/// A rank emblem (v2, 2026-12-03, team: "the existing design doesn't look very good ... cleaner and more professional").
+/// Was a sewn hexagon patch with stitching and a different SF Symbol per level. Now a polished crest in the style of
+/// competitive game ranks: a metal rim per tier (bronze, silver, gold, diamond), a dark enamel face, the division as a
+/// roman numeral, a small jewel on gold and diamond, a soft glow that grows with the tier and a slow light sweep on
+/// diamond (and on a NEW rank). Not earned yet = the same crest in grey with a lock.
+/// Same API as before: `BadgePatch(badge:earned:size:fresh:)`. Reads well from ~24 pt up to ~120 pt.
 struct BadgePatch: View {
     let badge: LevelBadge
     let earned: Bool
     var size: CGFloat = 70
     var fresh = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let shape = PanelShape()
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: !(earned && (badge.rarity == .legend || fresh)))) { tl in
+        let metal = earned ? EmblemMetal.of(badge.rarity) : EmblemMetal.locked
+        // diamond (and a NEW rank) moves; everything else is still. Reduce Motion stills it all.
+        let moving = earned && (badge.rarity == .legend || fresh) && !reduceMotion
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !moving)) { tl in
             let t = tl.date.timeIntervalSinceReferenceDate
-            ZStack {
-                shape.fill(earned ? lip : C.charInk).offset(y: size * 0.06)
-                if earned {
-                    shape.fill(face(t))
-                    shape.inset(by: size * 0.11).stroke(stitch.opacity(0.55), style: StrokeStyle(lineWidth: max(0.8, size * 0.02), dash: [2.5, 3.5]))
-                    glyph.foregroundStyle(.white).shadow(color: ink, radius: 0, y: max(1, size * 0.028))
-                    shape.fill(LinearGradient(colors: [.white.opacity(0.35), .clear], startPoint: .top, endPoint: .center))
-                        .mask(Rectangle().frame(height: size * 0.5).offset(y: -size * 0.25))
-                    shape.stroke(ink, lineWidth: max(1.2, size * 0.035))
-                } else {
-                    shape.fill(C.char850)
-                    shape.inset(by: size * 0.11).stroke(C.creme.opacity(0.16), style: StrokeStyle(lineWidth: 1.2, dash: [2.5, 3.5]))
-                    glyph.foregroundStyle(C.creme.opacity(0.18))
-                    shape.stroke(C.charInk, lineWidth: max(1.2, size * 0.035))
+            emblem(metal, t: t, sweeps: moving)
+                .overlay(alignment: .topTrailing) {
+                    if fresh { newTag(t) }
                 }
-            }
-            .overlay(alignment: .topTrailing) {
-                if fresh {
-                    Text("NEW").font(F.display(12)).foregroundStyle(.white)
-                        .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(Capsule().fill(C.brand).overlay(Capsule().stroke(C.brandInk, lineWidth: 1.5)))
-                        .scaleEffect(1 + 0.08 * sin(t * 5))
-                        .offset(x: 8, y: -4)
-                }
-            }
         }
         .frame(width: size, height: size)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(earned ? Text("\(badge.name) rank badge") : Text("\(badge.name) rank badge, locked"))
+        .accessibilityAddTraits(.isImage)
     }
 
-    private var glyph: some View {
-        Group {
-            if badge.word {
-                Text(badge.icon.uppercased()).font(F.display(size * 0.38))
-            } else {
-                Image(systemName: badge.icon).font(.system(size: size * 0.33, weight: .heavy))
+    private func emblem(_ m: EmblemMetal, t: Double, sweeps: Bool) -> some View {
+        let s = size
+        let rim = max(1.6, s * 0.075)
+        let outer = RankShield()
+        let inner = RankShield(inset: rim)
+        let pulse = (earned && badge.rarity == .legend && !reduceMotion) ? 0.8 + 0.2 * sin(t * 2.2) : 1.0
+        return ZStack {
+            // the metal rim, with the tier's glow behind it
+            outer
+                .fill(LinearGradient(colors: m.rim, startPoint: .topLeading, endPoint: .bottomTrailing))
+                .shadow(color: m.glow.opacity(m.glowAmount * pulse), radius: s * 0.13)
+            // the enamel face, set into the rim
+            inner.fill(LinearGradient(colors: m.face, startPoint: .top, endPoint: .bottom))
+            inner.stroke(Color.black.opacity(0.4), lineWidth: max(0.6, s * 0.014))
+            // facet: the right half sits in shade, like a cut stone
+            outer
+                .fill(Color.black.opacity(earned ? 0.16 : 0.10))
+                .mask { HStack(spacing: 0) { Color.clear; Color.black } }
+            // light from above
+            inner.fill(LinearGradient(colors: [Color.white.opacity(earned ? 0.16 : 0.05), Color.clear],
+                                      startPoint: .top, endPoint: .center))
+            if earned && badge.rarity.rawValue >= Rarity.epic.rawValue && s >= 30 {
+                jewel(m)
             }
+            numeral(m)
+            if !earned && s >= 40 {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: s * 0.12, weight: .bold))
+                    .foregroundStyle(C.muted)
+                    .offset(y: s * 0.27)
+            }
+            if sweeps { sheen(t) }
+            // a fine bright edge so the crest reads crisply on black
+            outer.stroke(LinearGradient(colors: [Color.white.opacity(earned ? 0.6 : 0.14), Color.white.opacity(earned ? 0.08 : 0.03)],
+                                        startPoint: .top, endPoint: .bottom),
+                         style: StrokeStyle(lineWidth: max(0.75, s * 0.012), lineJoin: .round))
+        }
+        .frame(width: s, height: s)
+    }
+
+    /// The division, I to V, in the tier's metal.
+    private func numeral(_ m: EmblemMetal) -> some View {
+        let s = size
+        return Text(roman)
+            .font(.system(size: s * (s < 40 ? 0.34 : 0.29), weight: .bold, design: .serif))
+            .foregroundStyle(LinearGradient(colors: m.mark, startPoint: .top, endPoint: .bottom))
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .frame(width: s * 0.56)
+            .shadow(color: Color.black.opacity(earned ? 0.5 : 0), radius: 0, x: 0, y: max(0.5, s * 0.014))
+            .offset(y: -s * 0.035)
+    }
+
+    private var roman: String { ["I", "II", "III", "IV", "V"][(badge.lv - 1) % 5] }
+
+    /// Gold and diamond wear a small cut jewel at the top of the crest.
+    private func jewel(_ m: EmblemMetal) -> some View {
+        let d = size * 0.085
+        return Rectangle()
+            .fill(LinearGradient(colors: m.mark, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .overlay(Rectangle().stroke(Color.black.opacity(0.35), lineWidth: max(0.5, size * 0.008)))
+            .frame(width: d, height: d)
+            .rotationEffect(.degrees(45))
+            .shadow(color: m.glow.opacity(0.8), radius: size * 0.03)
+            .offset(y: -size * 0.31)
+    }
+
+    /// A soft band of light that crosses the crest now and then.
+    private func sheen(_ t: Double) -> some View {
+        let s = size
+        let period = 3.8, sweep = 1.4
+        let ph = t.truncatingRemainder(dividingBy: period) / sweep
+        return LinearGradient(colors: [Color.clear, Color.white.opacity(0.5), Color.clear], startPoint: .leading, endPoint: .trailing)
+            .frame(width: s * 0.34, height: s * 1.6)
+            .rotationEffect(.degrees(24))
+            .offset(x: -s + 2 * s * CGFloat(min(ph, 1)))
+            .opacity(ph <= 1 ? 1 : 0)
+            .frame(width: s, height: s)
+            .mask { RankShield() }
+            .blendMode(.plusLighter)
+            .allowsHitTesting(false)
+    }
+
+    private func newTag(_ t: Double) -> some View {
+        let fs = min(12, max(8, size * 0.16))
+        return Text("NEW")
+            .font(.system(size: fs, weight: .heavy))
+            .kerning(0.4)
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, fs * 0.5)
+            .padding(.vertical, fs * 0.18)
+            .background(Capsule().fill(C.brand))
+            .overlay(Capsule().stroke(Color.white.opacity(0.35), lineWidth: 1))
+            .shadow(color: C.brand.opacity(0.6), radius: 4)
+            .scaleEffect(reduceMotion ? 1 : 1 + 0.05 * sin(t * 4))
+            .offset(x: size * 0.12, y: -size * 0.04)
+    }
+}
+
+/// The crest outline: a peaked top, straight sides, curving to a point. Fits a 0.86 : 1 box centred in the frame.
+private struct RankShield: Shape {
+    var inset: CGFloat = 0
+
+    func path(in rect: CGRect) -> Path {
+        let h = rect.height
+        let w = min(rect.width, h * 0.86)
+        let box = CGRect(x: rect.midX - w / 2, y: rect.minY, width: w, height: h)
+            .insetBy(dx: inset, dy: inset * 1.1)
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: box.minX + box.width * x, y: box.minY + box.height * y)
+        }
+        var path = Path()
+        path.move(to: p(0.5, 0))
+        path.addLine(to: p(1, 0.13))
+        path.addLine(to: p(1, 0.52))
+        path.addQuadCurve(to: p(0.5, 1), control: p(0.98, 0.84))
+        path.addQuadCurve(to: p(0, 0.52), control: p(0.02, 0.84))
+        path.addLine(to: p(0, 0.13))
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Each tier's metal: rim (light, dark, light, corner to corner), enamel face (top to bottom), numeral, glow.
+private struct EmblemMetal {
+    let rim: [Color]
+    let face: [Color]
+    let mark: [Color]
+    let glow: Color
+    let glowAmount: Double
+
+    static func of(_ r: Rarity) -> EmblemMetal {
+        switch r {
+        case .common:   // bronze
+            return EmblemMetal(rim: [Color(hex: 0xF6CDA4), Color(hex: 0xD08D55), Color(hex: 0x8C5329), Color(hex: 0xC07E48)],
+                               face: [Color(hex: 0x6A3D22), Color(hex: 0x2B170B)],
+                               mark: [Color(hex: 0xFFE6CC), Color(hex: 0xE0A06A)],
+                               glow: Color(hex: 0xE09A5C), glowAmount: 0)
+        case .rare:     // silver
+            return EmblemMetal(rim: [Color(hex: 0xFFFFFF), Color(hex: 0xC9D0DA), Color(hex: 0x737D8A), Color(hex: 0xB3BBC6)],
+                               face: [Color(hex: 0x434B59), Color(hex: 0x181C24)],
+                               mark: [Color(hex: 0xFFFFFF), Color(hex: 0xB8C1CD)],
+                               glow: Color(hex: 0xD3D8E0), glowAmount: 0.18)
+        case .epic:     // gold
+            return EmblemMetal(rim: [C.goldHi, C.gold, Color(hex: 0xA86E06), C.goldMid],
+                               face: [Color(hex: 0x664407), Color(hex: 0x2A1B02)],
+                               mark: [Color(hex: 0xFFF3C4), C.gold],
+                               glow: C.gold, glowAmount: 0.45)
+        case .legend:   // diamond
+            return EmblemMetal(rim: [Color(hex: 0xEFFCFF), Color(hex: 0x9FE8FF), Color(hex: 0x3E9CC9), Color(hex: 0x8FDDF7)],
+                               face: [Color(hex: 0x1F5574), Color(hex: 0x0A1C2B)],
+                               mark: [Color(hex: 0xFFFFFF), Color(hex: 0xBFF2FF)],
+                               glow: Color(hex: 0x7FD6F5), glowAmount: 0.6)
         }
     }
 
-    // bronze · silver · gold · diamond
-    private var lip: Color { [Color(hex: 0x7A4A22), Color(hex: 0x6F7680), C.goldLip, Color(hex: 0x3E7C95)][badge.rarity.rawValue] }
-    private var ink: Color { [Color(hex: 0x3D2410), Color(hex: 0x2E333A), C.goldInk, Color(hex: 0x163B4A)][badge.rarity.rawValue] }
-    private var stitch: Color { .white }
-
-    private func face(_ t: Double) -> AnyShapeStyle {
-        switch badge.rarity {
-        case .common: return AnyShapeStyle(LinearGradient(colors: [Color(hex: 0xEBB27E), Color(hex: 0xCF8A4E), Color(hex: 0xA5652F)], startPoint: .top, endPoint: .bottom))
-        case .rare: return AnyShapeStyle(LinearGradient(colors: [Color(hex: 0xF4F6F9), Color(hex: 0xC9CED6), Color(hex: 0x9AA1AC)], startPoint: .top, endPoint: .bottom))
-        case .epic: return AnyShapeStyle(LinearGradient(colors: [C.goldHi, C.gold, C.goldMid], startPoint: .top, endPoint: .bottom))
-        case .legend:
-            // diamond: icy blue-white sheen sweeping round
-            return AnyShapeStyle(AngularGradient(colors: [Color(hex: 0x7FD6F5), .white, Color(hex: 0xC7B8FF), Color(hex: 0x9FE8FF),
-                                                          Color(hex: 0xE6FAFF), Color(hex: 0x5BC2EA), Color(hex: 0x7FD6F5)],
-                                                 center: .center, angle: .degrees(t * 60)))
-        }
-    }
+    /// Not earned yet: the crest in plain grey.
+    static let locked = EmblemMetal(rim: [Color(hex: 0x3A3F4B), C.char600, Color(hex: 0x1A1D25), C.char600],
+                                    face: [C.char800, C.char850],
+                                    mark: [C.muted.opacity(0.75), C.muted.opacity(0.5)],
+                                    glow: Color.clear, glowAmount: 0)
 }
 
 // MARK: - this week (VS. LAST WEEK just swaps the bars to last week; "+X MIN" shows only when you're ahead)
@@ -737,49 +860,190 @@ private struct DaySessions: View {
     }
 }
 
-/// Every level there is (levels go on forever; the list shows well past yours).
+/// Every rank, grouped by tier (v2, 2026-12-03): your rank on top with the XP to the next one, then Bronze, Silver,
+/// Gold and Diamond, five divisions each. Earned ranks in colour with a tick, yours highlighted, the rest locked.
+/// Levels go on forever; past Diamond V you keep that rank and the level number keeps climbing.
 struct LevelsSheet: View {
     @Environment(AppStore.self) private var store
+    /// The last rank (Diamond V).
+    private let topRank = LevelBadge.all.count
+
     var body: some View {
         let me = store.level
-        let last = max(30, me.lv + 10)
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 24) {
                     Disp("ALL RANKS", size: 32).frame(maxWidth: .infinity)
-                    Text("Earn XP by training drills with the timer (harder drills earn more per minute), finishing today's session (+50), film reviews (+40), runs and logging food.")
-                        .font(F.round(15, .semibold)).foregroundStyle(C.creme2).multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity).padding(.bottom, 8)
-                    ForEach(1...last, id: \.self) { l in
-                        let done = l < me.lv, now = l == me.lv
-                        HStack(spacing: 14) {
-                            ZStack {
-                                Circle().fill(done ? C.brand : now ? C.gold : C.char800)
-                                if done { Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy)).foregroundStyle(C.brandInk) }
-                                else { Text("\(l)").font(F.display(15)).foregroundStyle(now ? C.goldInk : C.muted) }
-                            }
-                            .frame(width: 34, height: 34)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(LevelBadge.of(l).name.uppercased()).font(F.display(19))
-                                    .foregroundStyle(done || now ? (LevelBadge.of(l).rarity == .common ? C.creme : LevelBadge.of(l).rarity.tint) : C.muted)
-                                if now { XPBar(progress: me.progress, height: 10) }
-                            }
-                            Spacer(minLength: 8)
-                            Text(now ? "\(me.into.formatted()) / \(me.need.formatted()) XP" : "\(start(l).formatted()) XP")
-                                .font(F.round(13, .bold)).monospacedDigit().foregroundStyle(now ? C.gold : C.muted)
-                        }
-                        .padding(.vertical, 8)
-                        .id(l)
+                    hero(me)
+                    ForEach(Rarity.allCases, id: \.self) { tier in
+                        section(tier, me)
                     }
+                    howTo
                 }
-                .padding(22)
+                .padding(.horizontal, 18)
+                .padding(.top, 22)
+                .padding(.bottom, 30)
             }
-            .onAppear { proxy.scrollTo(max(1, me.lv - 2), anchor: .top) }
+            .onAppear {
+                // past the first tier, open on your rank
+                let mine = min(me.lv, topRank)
+                if mine > 5 {
+                    DispatchQueue.main.async { proxy.scrollTo(mine, anchor: .center) }
+                }
+            }
         }
         .background(AppBackground())
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
     }
+
+    // MARK: your rank
+
+    private func hero(_ me: Level) -> some View {
+        let left = max(0, me.need - me.into)
+        let next = LevelBadge.of(me.lv + 1)
+        let toGo = me.lv >= topRank
+            ? "\(left.formatted()) XP to level \(me.lv + 1)"
+            : "\(left.formatted()) XP to \(next.name)"
+        return HStack(spacing: 16) {
+            BadgePatch(badge: me.badge, earned: true, size: 84, fresh: me.lv > store.seenLevel)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 5) {
+                Text("YOUR RANK").font(F.round(11, .heavy)).kerning(1.2).foregroundStyle(C.muted)
+                Text(me.badge.name).font(F.round(24, .heavy)).foregroundStyle(nameColor(me.badge))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text("Level \(me.lv) · \(total(me).formatted()) XP earned")
+                    .font(F.round(13, .semibold)).monospacedDigit().foregroundStyle(C.creme2)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                XPBar(progress: me.progress, height: 8).padding(.top, 5)
+                Text(toGo).font(F.round(12, .semibold)).monospacedDigit().foregroundStyle(C.muted)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+            }
+            Spacer(minLength: 0)
+        }
+        .gameCard(padding: 16, radius: 20)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Your rank: \(me.badge.name), level \(me.lv). \(toGo).")
+    }
+
+    // MARK: one tier
+
+    private func section(_ tier: Rarity, _ me: Level) -> some View {
+        let first = tier.rawValue * 5 + 1
+        let levels = Array(first...(first + 4))
+        let got = levels.filter { $0 <= me.lv }.count
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 8) {
+                Circle().fill(tier.tint).frame(width: 8, height: 8)
+                Text(tier.name.capitalized).font(F.round(17, .bold)).foregroundStyle(C.creme)
+                Text("Levels \(first)–\(first + 4)").font(F.round(13, .semibold)).foregroundStyle(C.muted)
+                Spacer(minLength: 8)
+                Text("\(got) of 5").font(F.round(13, .bold)).monospacedDigit()
+                    .foregroundStyle(got == 5 ? tier.tint : C.muted)
+            }
+            .padding(.horizontal, 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                ForEach(levels, id: \.self) { l in
+                    row(l, me)
+                    if l != levels.last {
+                        Rectangle().fill(C.line).frame(height: 1).padding(.leading, 70)
+                    }
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .gameCard(padding: 0, radius: 18)
+        }
+    }
+
+    // MARK: one rank
+
+    private func row(_ l: Int, _ me: Level) -> some View {
+        let b = LevelBadge.of(l)
+        // past Diamond V you stay on Diamond V
+        let now = l == me.lv || (l == topRank && me.lv > topRank)
+        let done = l < me.lv && !now
+        let left = max(0, me.need - me.into)
+        let sub: String = {
+            if now { return "Level \(me.lv) · \(me.into.formatted()) / \(me.need.formatted()) XP" }
+            if done { return "Level \(l) · earned" }
+            return "Level \(l) · unlocks at \(start(l).formatted()) XP"
+        }()
+        let status = now ? "Your rank" : done ? "Earned" : "Locked"
+        let label: String = now
+            ? "\(b.name), level \(me.lv). \(status). \(left.formatted()) XP to the next level."
+            : "\(b.name), level \(l). \(status)."
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 14) {
+                BadgePatch(badge: b, earned: done || now, size: 42)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(b.name).font(F.round(17, .bold))
+                        .foregroundStyle(now ? nameColor(b) : done ? C.creme : C.muted)
+                    Text(sub).font(F.round(13, .semibold)).monospacedDigit().foregroundStyle(C.muted)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 8)
+                if now {
+                    Text("YOU").font(F.round(11, .heavy)).kerning(1).foregroundStyle(Color.white)
+                        .padding(.horizontal, 9).frame(height: 22)
+                        .background(Capsule().fill(C.brand))
+                } else if done {
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(C.brand)
+                } else {
+                    Image(systemName: "lock.fill").font(.system(size: 13, weight: .bold)).foregroundStyle(C.muted.opacity(0.7))
+                }
+            }
+            if now {
+                XPBar(progress: me.progress, height: 6).padding(.leading, 56)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background {
+            if now {
+                ZStack(alignment: .leading) {
+                    C.brand.opacity(0.10)
+                    Rectangle().fill(C.brand).frame(width: 3)
+                }
+            }
+        }
+        .id(l)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+    }
+
+    // MARK: how XP works
+
+    private var howTo: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("How to earn XP").font(F.round(17, .bold)).foregroundStyle(C.creme)
+            tip("timer", "Train drills with the timer. Harder drills earn more per minute.")
+            tip("checkmark.circle.fill", "Finish today's session: +50 XP.")
+            tip("film.fill", "Review a film: +40 XP.")
+            tip("figure.run", "Log runs and food for a little extra.")
+            Text("After Diamond V you keep that rank, and your level keeps going up.")
+                .font(F.round(13, .semibold)).foregroundStyle(C.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .gameCard(padding: 16, radius: 18)
+    }
+
+    private func tip(_ icon: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(C.brand).frame(width: 20)
+            Text(text).font(F.round(15, .semibold)).foregroundStyle(C.creme2).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Bronze reads best in white; the other tiers in their own colour.
+    private func nameColor(_ b: LevelBadge) -> Color { b.rarity == .common ? C.creme : b.rarity.tint }
+    /// Total XP earned so far.
+    private func total(_ me: Level) -> Int { start(me.lv) + me.into }
     /// Total XP it takes to reach level l.
     private func start(_ l: Int) -> Int { (1..<max(1, l)).reduce(0) { $0 + Level.need($1) } }
 }
