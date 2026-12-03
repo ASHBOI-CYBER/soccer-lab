@@ -290,7 +290,7 @@ struct CoachView: View {
             if !m.isUser { Spacer(minLength: 24) }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(m.isUser ? "You" : "Socco"): \(m.text)")
+        .accessibilityLabel("\(m.isUser ? String(localized: "You") : "Socco"): \(m.text)")
     }
 
     private var thinkingBubble: some View {

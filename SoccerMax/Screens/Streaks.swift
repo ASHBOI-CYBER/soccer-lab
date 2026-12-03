@@ -218,7 +218,7 @@ struct StreakSheet: View {
                     .frame(maxWidth: .infinity).padding(.vertical, 10)
                     .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(got ? orange.opacity(0.14) : C.char800))
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(m) day streak, \(got ? "reached" : "not yet")")
+                    .accessibilityLabel("\(m) day streak, \(got ? String(localized: "reached") : String(localized: "not yet"))")
                 }
             }
         }

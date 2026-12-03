@@ -202,7 +202,7 @@ struct NutritionTab: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(weekdayName(d)) \(Calendar.current.component(.day, from: when))\(today ? ", today" : "")\(logged ? ", food logged" : "")")
+                .accessibilityLabel("\(weekdayName(d)) \(Calendar.current.component(.day, from: when))\(today ? String(localized: ", today") : "")\(logged ? String(localized: ", food logged") : "")")
                 .accessibilityAddTraits(picked ? .isSelected : [])
             }
         }
@@ -251,9 +251,10 @@ struct NutritionTab: View {
 
     private func macro(_ name: String, _ value: Double, _ goal: Int, _ icon: String, _ tint: Color) -> some View {
         let left = max(0, goal - Int(value.rounded()))
+        let label: String = tr(name)
         return VStack(spacing: 8) {
             Text("\(left)g").font(.system(size: 20, weight: .bold)).foregroundStyle(C.creme)
-            Text("\(name) left").font(F.round(12, .semibold)).foregroundStyle(C.muted)
+            Text("\(label) left").font(F.round(12, .semibold)).foregroundStyle(C.muted)
             LabRing(value: value, goal: Double(goal), color: tint, width: 6) {
                 Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(tint)
             }
@@ -268,7 +269,7 @@ struct NutritionTab: View {
                 .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line, lineWidth: 1))
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name): \(Int(value.rounded())) of \(goal) grams")
+        .accessibilityLabel("\(label): \(Int(value.rounded())) of \(goal) grams")
     }
 
     // MARK: water

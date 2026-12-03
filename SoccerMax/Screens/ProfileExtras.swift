@@ -615,6 +615,13 @@ struct AchievementsCard: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(a.name). \(a.how). \(a.earned ? "Earned" : "\(Int((a.progress * 100).rounded())) percent")")
+        .accessibilityLabel(spoken(a))
+    }
+
+    /// "Century. Finish 100 sets. 40 percent", in the app's language. Split out so the compiler can type-check it.
+    private func spoken(_ a: Achievement) -> String {
+        let pct: Int = Int((a.progress * 100).rounded())
+        let state: String = a.earned ? String(localized: "Earned") : String(localized: "\(pct) percent")
+        return tr(a.name) + ". " + tr(a.how) + ". " + state
     }
 }
