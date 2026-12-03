@@ -119,6 +119,19 @@ struct FilmTab: View {
         .padding(.vertical, 30)
     }
 
+    /// "4 Dec · AI review · 3 to fix", or "4 Dec · 2 to fix · 5 drills". Split out so the compiler can type-check it.
+    private func reviewLine(_ r: FilmReview) -> String {
+        let day: String = r.date.formatted(.dateTime.day().month(.abbreviated))
+        if let ai = r.ai {
+            let fixes: Int = ai.fixes.count
+            return String(localized: "\(day) · AI review · \(fixes) to fix")
+        }
+        let mistakes: Int = r.mistakes.count
+        let drills: Int = r.drills.count
+        let fix: String = mistakes == 0 ? String(localized: "nothing to fix") : String(localized: "\(mistakes) to fix")
+        return day + " · " + fix + " · " + String(localized: "\(drills) drills")
+    }
+
     private var history: some View {
         VStack(alignment: .leading, spacing: 12) {
             LabKicker("YOUR REVIEWS")
@@ -135,8 +148,7 @@ struct FilmTab: View {
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             Text(r.title).font(F.round(16, .bold)).foregroundStyle(C.creme).lineLimit(1)
-                            Text(r.ai.map { String(localized: "\(r.date.formatted(.dateTime.day().month(.abbreviated))) · AI review · \($0.fixes.count) to fix") }
-                                 ?? (r.date.formatted(.dateTime.day().month(.abbreviated)) + " · " + (r.mistakes.isEmpty ? String(localized: "nothing to fix") : String(localized: "\(r.mistakes.count) to fix")) + " · " + String(localized: "\(r.drills.count) drills")))
+                            Text(reviewLine(r))
                                 .font(F.round(13, .semibold)).foregroundStyle(C.muted).lineLimit(1)
                         }
                         Spacer(minLength: 0)
