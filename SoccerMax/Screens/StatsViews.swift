@@ -314,18 +314,25 @@ struct BadgePatch: View {
     }
 
     private func newTag(_ t: Double) -> some View {
-        let fs = min(12, max(8, size * 0.16))
-        return Text("NEW")
+        let fs: CGFloat = min(12, max(8, size * 0.16))
+        let padH: CGFloat = fs * 0.5
+        let padV: CGFloat = fs * 0.18
+        let pulse: CGFloat = reduceMotion ? 1 : 1 + 0.05 * CGFloat(sin(t * 4))
+        let dx: CGFloat = size * 0.12
+        let dy: CGFloat = -size * 0.04
+        let label = Text("NEW")
             .font(.system(size: fs, weight: .heavy))
             .kerning(0.4)
             .foregroundStyle(Color.white)
-            .padding(.horizontal, fs * 0.5)
-            .padding(.vertical, fs * 0.18)
+        let pill = label
+            .padding(.horizontal, padH)
+            .padding(.vertical, padV)
             .background(Capsule().fill(C.brand))
             .overlay(Capsule().stroke(Color.white.opacity(0.35), lineWidth: 1))
+        return pill
             .shadow(color: C.brand.opacity(0.6), radius: 4)
-            .scaleEffect(reduceMotion ? 1 : 1 + 0.05 * sin(t * 4))
-            .offset(x: size * 0.12, y: -size * 0.04)
+            .scaleEffect(pulse)
+            .offset(x: dx, y: dy)
     }
 }
 
