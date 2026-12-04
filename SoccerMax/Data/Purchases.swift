@@ -115,6 +115,15 @@ final class Purchases {
         RC.logLevel = .warn
         #endif
         RC.configure(with: Configuration.Builder(withAPIKey: key).build())
+        RC.shared.overridePreferredUILocale(Lang.code)   // RevenueCat's paywall in the app's language, not the phone's
+    }
+
+    /// The language picked on the first onboarding page (Lang.use): RevenueCat's paywall shows its copy in it (when
+    /// that language is added to the paywall in the RevenueCat dashboard).
+    func language(_ code: String) {
+        guard RC.isConfigured else { return }
+        RC.shared.overridePreferredUILocale(code)
+        Task { await load() }   // the offering again, with its paywall in the new language
     }
 
     private func apply(_ i: CustomerInfo) {

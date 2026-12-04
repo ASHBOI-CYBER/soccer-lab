@@ -34243,6 +34243,46 @@
         }
       }
     },
+    "Choose your language": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle deine Sprache"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies je taal"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha seu idioma"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige tu idioma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis ta langue"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli la tua lingua"
+          }
+        }
+      }
+    },
     "Chop your steps as you arrive.": {
       "localizations": {
         "de": {
@@ -148945,6 +148985,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fai troppi tocchi. Decidi presto e giocala in uno o due."
+          }
+        }
+      }
+    },
+    "You can change it any time in your iPhone's Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst sie jederzeit in den Einstellungen deines iPhones ändern."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt dit altijd wijzigen in de Instellingen van je iPhone."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode mudar a qualquer momento nos Ajustes do seu iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiarlo cuando quieras en los Ajustes de tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu peux le changer à tout moment dans les Réglages de ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi cambiarla in qualsiasi momento nelle Impostazioni del tuo iPhone."
           }
         }
       }

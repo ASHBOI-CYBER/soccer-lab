@@ -13,17 +13,18 @@ import SwiftUI
 import UserNotifications
 
 enum OBStep: String, CaseIterable {
-    case welcome, agree, name, position, gender, foot, body, level, routine, goal, fuel, wants, source, team, notify, account, build, ready
+    case language, welcome, agree, name, position, gender, foot, body, level, routine, goal, fuel, wants, source, team, notify, account, build, ready
 
     /// The steps in order; "Join a team" only while teams are on (Nav.teamsOn).
     static var allCases: [OBStep] {
-        [.welcome, .agree, .name, .position, .gender, .foot, .body, .level, .routine, .goal, .fuel, .wants, .source, .team, .notify, .account, .build, .ready]
+        [.language, .welcome, .agree, .name, .position, .gender, .foot, .body, .level, .routine, .goal, .fuel, .wants, .source, .team, .notify, .account, .build, .ready]
             .filter { $0 != .team || TEAMS_ON }
     }
 
     /// Name shown in Settings ? Test onboarding.
     var label: String {
         switch self {
+        case .language: return "Language"
         case .foot: return "Strong foot"
         case .body: return "Age, height, weight"
         case .level: return "Experience"
@@ -56,7 +57,7 @@ struct OnboardingFlow: View {
         // Paid but quit before making the account ? straight back to the account step, not the whole flow again.
         _step = State(initialValue: start
             ?? OBStep(rawValue: DebugRoute.parts.first == "ob" ? DebugRoute.parts[safe: 1] ?? "" : "")
-            ?? (!Purchases.freeForNow && Purchases.shared.hasAccess ? .account : .welcome))
+            ?? (!Purchases.freeForNow && Purchases.shared.hasAccess ? .account : .language))
     }
 
     var body: some View {
@@ -120,6 +121,7 @@ struct OnboardingFlow: View {
         let ctx = OBContext(step: step, next: next, back: back, go: go, finish: finish, testing: exitTest != nil)
         let n = store.answers.firstName
         switch step {
+        case .language: LanguageStep(ctx: ctx)
         case .welcome: Welcome(ctx: ctx)
         case .name: NameStep(ctx: ctx)
         case .position: PositionStep(ctx: ctx)
@@ -163,6 +165,8 @@ struct OBContext {
 struct OBShell<Content: View>: View {
     let ctx: OBContext
     let title: String
+    /// The first page has nowhere to go back to.
+    var showsBack = true
     var sub: Text? = nil
     var cta: String? = "Continue"
     var canNext = true
@@ -173,7 +177,7 @@ struct OBShell<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {   // back, and how far through the questions you are (2026-11-13)
-                SlowBack(action: ctx.back)
+                if showsBack { SlowBack(action: ctx.back) }
                 ProgressBar(value: progress)
                     .padding(.trailing, 8)
                     .accessibilityLabel("Step \((OBStep.allCases.firstIndex(of: ctx.step) ?? 0)) of \(OBStep.allCases.count - 1)")
@@ -238,6 +242,36 @@ struct PickStep: View {
 }
 
 // MARK: - act 1
+
+/// The first page (2026-12-04): the player picks the app's language before anything else, so the questions and the
+/// paywall after them are in it. The phone's language is ticked to start with; a tap switches the whole app at once
+/// (this page too) and it stays that way on every launch (Theme.swift `Lang.use`).
+struct LanguageStep: View {
+    let ctx: OBContext
+    @State private var lang = LangState.shared
+
+    var body: some View {
+        OBShell(ctx: ctx, title: "Choose your language", showsBack: false, sub: Text("You can change it any time in your iPhone's Settings.")) {
+            Options(options: Lang.all.map(\.name), value: Lang.all.first { $0.code == lang.code }?.name,
+                    icon: { name in AnyView(Text(verbatim: flag(name)).font(.system(size: 26))) }) { name in
+                guard let c = Lang.all.first(where: { $0.name == name })?.code else { return }
+                Lang.use(c)
+            }
+        }
+    }
+
+    private func flag(_ name: String) -> String {
+        switch name {
+        case "Deutsch": return "🇩🇪"
+        case "Nederlands": return "🇳🇱"
+        case "Português": return "🇧🇷"
+        case "Español": return "🇪🇸"
+        case "Français": return "🇫🇷"
+        case "Italiano": return "🇮🇹"
+        default: return "🇬🇧"
+        }
+    }
+}
 
 /// The welcome page's mown pitch. Also drawn edge to edge behind the onboarding column on the iPhone Duo inner display.
 struct MownPitch: View {

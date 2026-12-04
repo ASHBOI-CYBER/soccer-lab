@@ -223,11 +223,16 @@ struct Axis: Codable, Hashable { let key: String; let label: String; let builds:
 struct SamplePlayer: Codable { let name: String; let level: Int; let xp: Int; let xpMax: Int; let streak: Int; let position: String; let foot: String }
 
 final class Library: Decodable {
-    static let shared: Library = {
+    private(set) static var shared: Library = make()
+
+    private static func make() -> Library {
         let url = Bundle.main.url(forResource: "library", withExtension: "json")!
         let data = try! Data(contentsOf: url)
         return try! JSONDecoder().decode(Library.self, from: Lang.isEnglish ? data : translated(data))
-    }()
+    }
+
+    /// A language was picked in the app (Lang.use): the library again, in that language.
+    static func reload() { shared = make() }
 
     /// The library's words in the app's language (2026-12-04, Theme.swift `Lang`): every text a player reads is looked
     /// up in Localizable.xcstrings before decoding. Ids and the words the app matches on (skill, gear, fixes, tags,

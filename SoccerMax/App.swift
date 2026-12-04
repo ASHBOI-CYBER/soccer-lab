@@ -18,6 +18,8 @@ struct SoccerMaxApp: App {
     @Environment(\.scenePhase) private var phase
     @State private var purchases = Purchases.shared
     @State private var quick = QuickActions.shared
+    /// The app's language: picking one on the first onboarding page redraws everything in it (Theme.swift `Lang`).
+    @State private var lang = LangState.shared
     @State private var store: AppStore = {
         let s = AppStore()
         if let r = DebugRoute.parts.first, !r.isEmpty { s.onboarded = r != "ob" }
@@ -111,6 +113,7 @@ struct SoccerMaxApp: App {
                         .transition(.opacity)
                 }
             }
+            .environment(\.locale, lang.locale)
             .animation(.easeInOut(duration: 0.35), value: store.onboarded)
             .animation(.easeInOut(duration: 0.35), value: purchases.hasAccess)
             // the opening animation, once per launch, over whatever screen opens (2026-11-17); skipped for test routes

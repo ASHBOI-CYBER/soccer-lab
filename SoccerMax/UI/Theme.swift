@@ -358,29 +358,85 @@ extension View {
 //   - The drill library is translated as it loads (Library.shared), so search works in the player's language.
 
 enum Lang {
-    /// The language the app is showing: "en", "de", "nl", "pt", "es", "fr" or "it".
-    static let code: String = {
-        let c = Bundle.main.preferredLocalizations.first ?? "en"
-        return String(c.prefix(2)).lowercased()
+    /// The app's languages, each in its own words, in the order the first onboarding page lists them.
+    static let all: [(code: String, name: String)] = [
+        ("en", "English"), ("de", "Deutsch"), ("nl", "Nederlands"), ("pt", "Português"),
+        ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
+    ]
+    /// The language the app is showing: "en", "de", "nl", "pt", "es", "fr" or "it". Set at launch from the phone (or
+    /// the app's own language in Settings); `use` changes it while the app runs.
+    private(set) static var code: String = {
+        let c = String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2)).lowercased()
+        return all.contains { $0.code == c } ? c : "en"
     }()
     static var isEnglish: Bool { code == "en" }
     /// Its name in English ("German"), for the AI functions: they answer in this language.
     static var englishName: String { Locale(identifier: "en_US").localizedString(forLanguageCode: code) ?? "English" }
-    /// The compiled catalog for this language (<code>.lproj/Localizable.strings), read once.
-    static let table: [String: String] = {
-        guard !isEnglish,
-              let path = Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: code),
+    /// The compiled catalog for this language (<code>.lproj/Localizable.strings).
+    private(set) static var table: [String: String] = load(code)
+    /// The same, keyed by the English in capitals.
+    private(set) static var upper: [String: String] = capitals(table)
+    /// For dates and month names in the app's language (with the phone's region).
+    static var locale: Locale {
+        guard picked else { return .current }
+        return Locale(identifier: code + (Locale.current.region.map { "_" + $0.identifier } ?? ""))
+    }
+    /// True once the player picked a language in the app this launch (the first onboarding page).
+    private(set) static var picked = false
+    /// The picked language's folder, for text looked up through Bundle.main (`LangBundle`); nil = as launched.
+    fileprivate static var bundle: Bundle?
+
+    /// The player picked a language on the first onboarding page (2026-12-04): everything switches now, without a
+    /// restart, and the app opens in it from now on (AppleLanguages is the same setting as Settings > Soccer Lab >
+    /// Language). The drill library is translated again; RevenueCat's paywall follows (Purchases.language);
+    /// the AI answers in it.
+    @MainActor static func use(_ c: String) {
+        guard c != code, all.contains(where: { $0.code == c }) else { return }
+        code = c
+        picked = true
+        table = load(c)
+        upper = capitals(table)
+        bundle = Bundle.main.path(forResource: c, ofType: "lproj").flatMap(Bundle.init(path:))
+        LangBundle.install()
+        UserDefaults.standard.set([c], forKey: "AppleLanguages")
+        Library.reload()
+        Purchases.shared.language(c)
+        LangState.shared.code = c
+    }
+
+    private static func load(_ c: String) -> [String: String] {
+        guard c != "en",
+              let path = Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: c),
               let d = NSDictionary(contentsOfFile: path) as? [String: String] else { return [:] }
         return d
-    }()
-    /// The same, keyed by the English in capitals.
-    static let upper: [String: String] = {
+    }
+    private static func capitals(_ t: [String: String]) -> [String: String] {
         var u: [String: String] = [:]
-        for (k, v) in table where k != k.uppercased() { u[k.uppercased()] = v.uppercased(with: locale) }
+        for (k, v) in t where k != k.uppercased() { u[k.uppercased()] = v.uppercased(with: locale) }
         return u
-    }()
-    /// For dates and month names in the app's language (with the phone's region).
-    static var locale: Locale { .current }
+    }
+}
+
+/// The language for SwiftUI to watch: the app's root sets its locale from it, so every Text redraws in the new
+/// language the moment one is picked.
+@Observable final class LangState {
+    static let shared = LangState()
+    var code = Lang.code
+    /// The locale for the views: the phone's own until a language is picked in the app.
+    var locale: Locale { _ = code; return Lang.locale }
+}
+
+/// Bundle.main, answering text lookups (String(localized:), NSLocalizedString) in the language picked in the app
+/// rather than the one it launched in. Installed only when a language is picked.
+private final class LangBundle: Bundle, @unchecked Sendable {
+    static func install() {
+        if !(Bundle.main is LangBundle) { object_setClass(Bundle.main, LangBundle.self) }
+    }
+    override func localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
+        if let b = Lang.bundle { return b.localizedString(forKey: key, value: value, table: tableName) }
+        if Lang.picked && Lang.isEnglish { return (value?.isEmpty == false ? value! : key) }   // no en folder: the key is the English
+        return super.localizedString(forKey: key, value: value, table: tableName)
+    }
 }
 
 /// The text in the app's language, if the catalog has it; else the text as it is. Text shown in capitals
