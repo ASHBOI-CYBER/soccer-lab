@@ -118,7 +118,7 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 enum class OBStep(val raw: String) {
-    language("language"), welcome("welcome"), agree("agree"), name("name"), position("position"), gender("gender"),
+    language("language"), welcome("welcome"), agree("agree"), nameStep("name"), position("position"), gender("gender"),
     foot("foot"), body("body"), level("level"), routine("routine"), goal("goal"), fuel("fuel"), wants("wants"),
     source("source"), team("team"), notify("notify"), account("account"), build("build"), ready("ready");
 
@@ -144,7 +144,7 @@ enum class OBStep(val raw: String) {
 
     companion object {
         /** The steps in order; "Join a team" only while teams are on (TEAMS_ON is false). */
-        val allCases: List<OBStep> = listOf(language, welcome, agree, name, position, gender, foot, body, level, routine, goal, fuel, wants, source, notify, account, build, ready)
+        val allCases: List<OBStep> = listOf(language, welcome, agree, nameStep, position, gender, foot, body, level, routine, goal, fuel, wants, source, notify, account, build, ready)
     }
 }
 
@@ -200,7 +200,7 @@ fun OnboardingFlow(start: OBStep? = null, exitTest: (() -> Unit)? = null, onFini
                 when (s) {
                     OBStep.language -> LanguageStep(ctx)
                     OBStep.welcome -> Welcome(ctx)
-                    OBStep.name -> NameStep(ctx)
+                    OBStep.nameStep -> NameStep(ctx)
                     OBStep.position -> PositionStep(ctx)
                     OBStep.gender -> PickStep(ctx, trf("Tell us about you, %s", n), null, listOf("Male", "Female", "Prefer not to say"), { it.gender }, { a, v -> a.copy(gender = v) })
                     OBStep.foot -> PickStep(ctx, "Which is your strong foot?", null, listOf("Right", "Left", "Both"), { it.foot }, { a, v -> a.copy(foot = v) })
@@ -381,8 +381,8 @@ fun Welcome(ctx: OBContext) {
             }
         }
     }
-    if (entering) InviteCodeSheet(done = { ctx.go(OBStep.name) }, onDismiss = { entering = false })
-    if (signingIn) SignBackInSheet(back = { signingIn = false; ctx.finish() }, none = { signingIn = false; ctx.go(OBStep.name) }, onDismiss = { signingIn = false })
+    if (entering) InviteCodeSheet(done = { ctx.go(OBStep.nameStep) }, onDismiss = { entering = false })
+    if (signingIn) SignBackInSheet(back = { signingIn = false; ctx.finish() }, none = { signingIn = false; ctx.go(OBStep.nameStep) }, onDismiss = { signingIn = false })
 }
 
 /** One line of what the app does, on the welcome screen. */
