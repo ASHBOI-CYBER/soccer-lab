@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
@@ -275,7 +276,7 @@ private fun pressState(): Pair<MutableInteractionSource, Boolean> {
     return src to pressed
 }
 
-private fun Modifier.composedPress(feel: Haptic, onClick: () -> Unit): Modifier = androidx.compose.ui.composed {
+private fun Modifier.composedPress(feel: Haptic, onClick: () -> Unit): Modifier = composed {
     val (src, pressed) = pressState()
     val scale by animateFloatAsState(if (pressed) 0.97f else 1f, spring(dampingRatio = 0.6f, stiffness = 700f), label = "press")
     LaunchedEffect(pressed) { if (pressed) Haptics.play(Haptic.press) }
