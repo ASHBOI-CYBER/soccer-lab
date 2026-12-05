@@ -9,3 +9,6 @@
 # Ktor / OkHttp warnings
 -dontwarn org.slf4j.**
 -dontwarn io.ktor.**
+# The paywall checks Offering's getPaywall* getters by name (onboarding/Paywall.kt): keep them unrenamed
+-keepnames class com.revenuecat.purchases.Offering
+-keepclassmembernames class com.revenuecat.purchases.Offering { public *** getPaywall*(); }

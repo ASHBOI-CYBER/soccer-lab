@@ -72,6 +72,10 @@ Android has no Sign in with Apple button, so the app offers **Continue with Goog
 - **Data safety:**
   - Collected: name, email (account), photos/videos (sent for AI review, not stored), health and fitness (training, food),
     app activity (PostHog analytics), purchase history (RevenueCat).
+  - Location: precise location is used **only on the phone** while a run is being tracked (Training → Run), and is
+    not sent anywhere. Declare it as "collected: no" unless that changes. It is foreground only, so no background
+    location declaration is needed.
+  - Camera: used for food photos and film clips the player picks.
   - Encrypted in transit: yes.
   - Account deletion: yes, in the app (Settings → Delete account) plus a web link if Play asks.
 - **Content rating questionnaire.**
