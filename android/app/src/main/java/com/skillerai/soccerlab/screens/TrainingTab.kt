@@ -53,7 +53,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.skillerai.soccerlab.MainActivity
 import com.skillerai.soccerlab.core.Lang
+import com.skillerai.soccerlab.core.Reminders
+import com.skillerai.soccerlab.core.refreshFromPlan
 import com.skillerai.soccerlab.core.Prefs
 import com.skillerai.soccerlab.core.plural
 import com.skillerai.soccerlab.core.tr
@@ -219,7 +222,7 @@ private fun MatchPicker(store: AppStore) {
         if (store.answers.matchDay == d) return
         store.answers = store.answers.copy(matchDay = d)
         Haptics.play(Haptic.stud)
-        // TODO(port): Reminders.refresh(store): the reminders follow the plan (no training reminder on match day)
+        MainActivity.current?.let { Reminders.refreshFromPlan(it) }   // reminders follow the plan
     }
     val shape = RoundedCornerShape(16.dp)
     Box {

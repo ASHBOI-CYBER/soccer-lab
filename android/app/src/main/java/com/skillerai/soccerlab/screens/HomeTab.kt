@@ -63,6 +63,7 @@ import com.skillerai.soccerlab.data.air
 import com.skillerai.soccerlab.data.dateKey
 import com.skillerai.soccerlab.data.dateOf
 import com.skillerai.soccerlab.data.todayKey
+import com.skillerai.soccerlab.ui.FullScreen
 import com.skillerai.soccerlab.ui.C
 import com.skillerai.soccerlab.ui.F
 import com.skillerai.soccerlab.ui.Haptic
@@ -108,10 +109,7 @@ private fun HomeRoot() {
             if (lab.fixList.isNotEmpty()) HomeFixes(lab.fixList.size)
         }
     }
-    if (running) {
-        // TODO(port): FullScreen(onDismiss = { running = false }) { RunView(...) } once the Training screens (RunTracker.swift) are merged
-        running = false
-    }
+    if (running) FullScreen(onDismiss = { running = false }) { RunView(onClose = { running = false }) }
     if (streak) StreakSheet { streak = false }
     CoachCover()
 }

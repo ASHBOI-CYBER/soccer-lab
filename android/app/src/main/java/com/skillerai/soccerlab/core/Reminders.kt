@@ -199,3 +199,38 @@ class ReminderReceiver : BroadcastReceiver() {
         Reminders.post(context, intent.getStringExtra("id").orEmpty(), intent.getStringExtra("title").orEmpty(), intent.getStringExtra("body").orEmpty())
     }
 }
+
+/**
+ * Swift `Reminders.refresh(store)`: builds the next 14 days from LabPlan and the streak from AppStore, then reschedules.
+ * Called at launch, when the app goes to the background, and when the plan or the reminders switch changes.
+ */
+fun Reminders.refreshFromPlan(context: android.content.Context) {
+    val store = com.skillerai.soccerlab.data.AppStore.shared
+    val a = store.answers
+    val lab = com.skillerai.soccerlab.data.Lab.shared
+    val start = java.time.LocalDate.now()
+    val days = (0 until 14).map { i ->
+        val date = start.plusDays(i.toLong())
+        val kind = when (com.skillerai.soccerlab.data.LabPlan.kind(com.skillerai.soccerlab.data.todayKey(date), a)) {
+            com.skillerai.soccerlab.data.LabPlan.DayKind.training -> Reminders.Kind.train
+            com.skillerai.soccerlab.data.LabPlan.DayKind.sharpen -> Reminders.Kind.sharpen
+            com.skillerai.soccerlab.data.LabPlan.DayKind.match -> Reminders.Kind.match
+            com.skillerai.soccerlab.data.LabPlan.DayKind.afterMatch -> Reminders.Kind.afterMatch
+            com.skillerai.soccerlab.data.LabPlan.DayKind.rest -> Reminders.Kind.rest
+        }
+        val drills = com.skillerai.soccerlab.data.LabPlan.session(a, date)
+        Reminders.Day(i, kind, com.skillerai.soccerlab.data.LabPlan.dayTitle(a, date), drills.sumOf { it.min }, drills.size)
+    }
+    val air = com.skillerai.soccerlab.data.AirStreak.compute(store.trained)
+    refresh(
+        context = context,
+        enabled = a.notify == true,
+        firstName = a.firstName,
+        days = days,
+        trainedToday = !(lab.done[lab.today] ?: emptyList()).isEmpty(),
+        streakDays = air.days,
+        streakAlive = air.alive,
+        keptToday = air.keptToday,
+        streakDeadlineMillis = air.deadline,
+    )
+}

@@ -897,11 +897,11 @@ private fun FilmVideo(file: File) {
 /** A drill in a list (Swift: LabDrillRow, canTick = false). */
 @Composable
 private fun FilmDrillRow(drill: Drill) {
+    val pages = LocalPages.current
     val tint = labSkillColor(drill.skill)
     Row(
         Modifier.fillMaxWidth().background(C.char850, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
-            // TODO(port): open DrillDetail(drill) once the Training screens are on android
-            .tap { }
+            .tap { pages.push { DrillDetail(drill) } }
             .padding(vertical = 6.dp, horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
