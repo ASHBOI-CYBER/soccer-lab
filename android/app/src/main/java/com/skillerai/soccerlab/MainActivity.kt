@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
+import com.skillerai.soccerlab.core.Account
 import com.skillerai.soccerlab.core.Supabase
 import com.skillerai.soccerlab.ui.SoccerLabTheme
 import kotlinx.coroutines.launch
@@ -31,7 +32,9 @@ class MainActivity : ComponentActivity() {
     private fun handle(i: Intent?) {
         val uri = i?.data ?: return
         if (uri.scheme == "soccerlab" && uri.host == "login") {
-            lifecycleScope.launch { runCatching { Supabase.finishBrowserSignIn(uri) } }
+            lifecycleScope.launch {
+                try { if (Supabase.finishBrowserSignIn(uri)) Account.afterSignIn() } catch (e: Exception) { Account.error = Account.say(e) }
+            }
         }
     }
 

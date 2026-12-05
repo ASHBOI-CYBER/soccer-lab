@@ -1,8 +1,10 @@
 package com.skillerai.soccerlab
 
 import android.app.Application
+import com.skillerai.soccerlab.core.Analytics
 import com.skillerai.soccerlab.core.Lang
 import com.skillerai.soccerlab.core.Prefs
+import com.skillerai.soccerlab.core.Purchases
 import com.skillerai.soccerlab.core.Supabase
 import com.skillerai.soccerlab.ui.Haptics
 
@@ -15,6 +17,8 @@ class SoccerLabApp : Application() {
         Lang.start(this)
         Supabase.start()
         Haptics.start(this)
+        Startup.add { Analytics.start(it) }
+        Startup.add { Purchases.start(it) }
         Startup.run(this)
     }
 
