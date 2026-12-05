@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="char950">#060B19</color>
+    <color name="brand">#1668E8</color>
+    <style name="Theme.SoccerLab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/char950</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.SoccerLab.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/char950</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.SoccerLab</item>
+    </style>
+</resources>
