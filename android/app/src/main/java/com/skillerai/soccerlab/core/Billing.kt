@@ -239,7 +239,7 @@ object Purchases {
             when (e.code) {
                 PurchasesErrorCode.PurchaseCancelledError -> {}
                 PurchasesErrorCode.PaymentPendingError -> error = tr("Waiting for approval.")
-                PurchasesErrorCode.NetworkError, PurchasesErrorCode.OfflineConnectionError -> error = tr("No connection. Try again in a moment.")
+                PurchasesErrorCode.NetworkError -> error = tr("No connection. Try again in a moment.")
                 PurchasesErrorCode.ProductAlreadyPurchasedError -> refresh()
                 else -> error = e.message
             }
