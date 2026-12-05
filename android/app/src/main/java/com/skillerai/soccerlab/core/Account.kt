@@ -62,7 +62,7 @@ object Account {
     var pendingCode by mutableStateOf(Prefs.string("sm.team.pending"))
         private set
 
-    fun setPendingCode(code: String?) {
+    fun putPending(code: String?) {
         pendingCode = code
         Prefs.set("sm.team.pending", code)
         // it may be a creator's code: tag the RevenueCat customer now, so a purchase made before signing in still counts
@@ -87,14 +87,14 @@ object Account {
 
     init { Purchases.trialAccess = onTrial }
 
-    private fun setTrialUntil(v: Long?) {
+    private fun putTrialUntil(v: Long?) {
         trialUntil = v
         if (v == null) Prefs.remove("sm.team.trial") else Prefs.set("sm.team.trial", v)
         Purchases.trialAccess = onTrial
     }
-    private fun setTrialUsed(v: Boolean) { trialUsed = v; Prefs.set("sm.team.trialused", v) }
-    private fun setFreeForLife(v: Boolean) { freeForLife = v; Prefs.set("sm.team.freelife", v) }
-    private fun setCreatorName(v: String?) { creatorName = v; Prefs.set("sm.creator.name", v) }
+    private fun putTrialUsed(v: Boolean) { trialUsed = v; Prefs.set("sm.team.trialused", v) }
+    private fun putFreeForLife(v: Boolean) { freeForLife = v; Prefs.set("sm.team.freelife", v) }
+    private fun putCreatorName(v: String?) { creatorName = v; Prefs.set("sm.creator.name", v) }
 
     // ---- sign in -----------------------------------------------------------------------------------------------
 
@@ -245,15 +245,15 @@ object Account {
         if (Prefs.bool("sm.trial.used") && !trialUsed) markTrialUsed()
         val rows = runCatching { Supabase.get("profiles?select=trial_until,trial_used,free_for_life&id=eq.$uid") }.getOrNull() as? JsonArray
         val r = rows?.firstOrNull()?.jsonObject ?: return
-        r["trial_until"]?.let { (it as? JsonPrimitive)?.contentOrNull }?.let { s -> parseTime(s)?.let { setTrialUntil(it) } }
-        (r["trial_used"] as? JsonPrimitive)?.booleanOrNull?.let { setTrialUsed(it) }
-        (r["free_for_life"] as? JsonPrimitive)?.booleanOrNull?.let { setFreeForLife(it) }
+        r["trial_until"]?.let { (it as? JsonPrimitive)?.contentOrNull }?.let { s -> parseTime(s)?.let { putTrialUntil(it) } }
+        (r["trial_used"] as? JsonPrimitive)?.booleanOrNull?.let { putTrialUsed(it) }
+        (r["free_for_life"] as? JsonPrimitive)?.booleanOrNull?.let { putFreeForLife(it) }
     }
 
     suspend fun markTrialUsed() {
         if (!Supabase.hasAccount) return
         runCatching { Supabase.rpc("mark_trial_used", JsonObject(emptyMap())) }
-        setTrialUsed(true)
+        putTrialUsed(true)
     }
 
     // ---- codes -------------------------------------------------------------------------------------------------
@@ -275,7 +275,7 @@ object Account {
         Supabase.userId()
         profile?.let { pushProfile(it) }
         val r = Supabase.rpc("redeem_gift", buildJsonObject { put("p_code", code) }).jsonObject
-        setPendingCode(null)
+        putPending(null)
         refreshTrial()
         error = null
         r["trial_granted"].flag() ?: false
@@ -292,9 +292,9 @@ object Account {
         if (r["lifetime"].flag() != true) {
             error = r["error"].str()?.let { tr(it) } ?: tr("That code doesn't work."); null
         } else {
-            setPendingCode(null)
-            setFreeForLife(true)
-            setTrialUntil(32_503_680_000_000L)   // 2999 until the server answers
+            putPending(null)
+            putFreeForLife(true)
+            putTrialUntil(32_503_680_000_000L)   // 2999 until the server answers
             refreshTrial()
             Analytics.capture("lifetime_code_redeemed", mapOf("code" to code))
             error = null
@@ -316,8 +316,8 @@ object Account {
             if (!quiet) error = r["error"].str()?.let { tr(it) } ?: tr("That code doesn't work.")
             false
         } else {
-            if (pendingCode == code) setPendingCode(null)
-            r["name"].str()?.let { setCreatorName(it) }
+            if (pendingCode == code) putPending(null)
+            r["name"].str()?.let { putCreatorName(it) }
             Purchases.tagCreator(code)
             Analytics.capture("creator_code_used", mapOf("code" to code, "from_link" to quiet))
             if (!quiet) error = null
@@ -344,7 +344,7 @@ object Account {
         if (r["ok"].flag() != true) {
             error = r["error"].str()?.let { tr(it) } ?: tr("That code doesn't work."); null
         } else {
-            setPendingCode(null)
+            putPending(null)
             Analytics.capture("off40_code_redeemed")
             error = null
             true
