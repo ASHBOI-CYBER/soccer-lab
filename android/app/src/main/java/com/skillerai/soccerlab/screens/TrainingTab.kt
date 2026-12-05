@@ -65,6 +65,7 @@ import com.skillerai.soccerlab.data.Lab
 import com.skillerai.soccerlab.data.LabPlan
 import com.skillerai.soccerlab.data.Library
 import com.skillerai.soccerlab.data.ProSession
+import com.skillerai.soccerlab.data.appleToDate
 import com.skillerai.soccerlab.data.dateKey
 import com.skillerai.soccerlab.data.dateOf
 import com.skillerai.soccerlab.data.todayKey
@@ -518,7 +519,7 @@ private fun FixList(fixes: List<Drill>) {
 @Composable
 private fun RunCard(onRun: () -> Unit) {
     val lab = Lab.shared
-    val weekStart = com.skillerai.soccerlab.data.run { dateOf("Mon") }
+    val weekStart = dateOf("Mon")
     val mine = lab.runs.filter { it.date.appleToDate() >= weekStart }
     val km = mine.sumOf { it.km }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
