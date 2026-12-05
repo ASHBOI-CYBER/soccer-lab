@@ -1,5 +1,6 @@
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -13,7 +14,7 @@ fun secret(name: String): String {
     System.getenv(name)?.takeIf { it.isNotBlank() }?.let { return it }
     val f = rootProject.file("local.properties")
     if (f.exists()) {
-        val p = java.util.Properties().apply { f.inputStream().use { load(it) } }
+        val p = Properties().apply { f.inputStream().use { load(it) } }
         p.getProperty(name)?.let { return it }
     }
     return ""
@@ -155,12 +156,8 @@ dependencies {
     implementation("com.google.mlkit:pose-detection:18.0.0-beta5")
 
     // backend: Supabase (auth, database, edge functions), RevenueCat (Google Play billing), PostHog
-    implementation(platform("io.github.jan-tennert.supabase:bom:3.2.0"))
-    implementation("io.github.jan-tennert.supabase:auth-kt")
-    implementation("io.github.jan-tennert.supabase:postgrest-kt")
-    implementation("io.github.jan-tennert.supabase:functions-kt")
-    implementation("io.github.jan-tennert.supabase:storage-kt")
-    implementation("io.ktor:ktor-client-okhttp:3.2.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.browser:browser:1.8.0")
     implementation("androidx.credentials:credentials:1.5.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
