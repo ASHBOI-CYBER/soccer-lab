@@ -16,6 +16,267 @@
     "it": "Accedi con lo stesso account. Le tue sessioni, la tua serie e le tue statistiche tornano subito."
   },
   "Play Store": {
-    "de": "Play Store", "nl": "Play Store", "pt": "Play Store", "es": "Play Store", "fr": "Play Store", "it": "Play Store"
+    "de": "Play Store",
+    "nl": "Play Store",
+    "pt": "Play Store",
+    "es": "Play Store",
+    "fr": "Play Store",
+    "it": "Play Store"
+  },
+  "%d of %d": {
+    "de": "%d von %d",
+    "nl": "%d van %d",
+    "pt": "%d de %d",
+    "es": "%d de %d",
+    "fr": "%d sur %d",
+    "it": "%d di %d"
+  },
+  "%s in total": {
+    "de": "%s insgesamt",
+    "nl": "%s in totaal",
+    "pt": "%s no total",
+    "es": "%s en total",
+    "fr": "%s au total",
+    "it": "%s in totale"
+  },
+  "ANYTHING ELSE? (OPTIONAL)": {
+    "de": "NOCH ETWAS? (OPTIONAL)",
+    "nl": "NOG IETS? (OPTIONEEL)",
+    "pt": "MAIS ALGUMA COISA? (OPCIONAL)",
+    "es": "¿ALGO MÁS? (OPCIONAL)",
+    "fr": "AUTRE CHOSE ? (FACULTATIF)",
+    "it": "ALTRO? (FACOLTATIVO)"
+  },
+  "ANYTHING TO ADD? (OPTIONAL)": {
+    "de": "NOCH ETWAS HINZUFÜGEN? (OPTIONAL)",
+    "nl": "NOG IETS TOE TE VOEGEN? (OPTIONEEL)",
+    "pt": "ALGO A ACRESCENTAR? (OPCIONAL)",
+    "es": "¿ALGO QUE AÑADIR? (OPCIONAL)",
+    "fr": "QUELQUE CHOSE À AJOUTER ? (FACULTATIF)",
+    "it": "QUALCOSA DA AGGIUNGERE? (FACOLTATIVO)"
+  },
+  "APP": {
+    "de": "APP",
+    "nl": "APP",
+    "pt": "APP",
+    "es": "APP",
+    "fr": "APPLI",
+    "it": "APP"
+  },
+  "HELP": {
+    "de": "HILFE",
+    "nl": "HULP",
+    "pt": "AJUDA",
+    "es": "AYUDA",
+    "fr": "AIDE",
+    "it": "AIUTO"
+  },
+  "CREATOR CODE": {
+    "de": "CREATOR-CODE",
+    "nl": "CREATORCODE",
+    "pt": "CÓDIGO DE CRIADOR",
+    "es": "CÓDIGO DE CREADOR",
+    "fr": "CODE CRÉATEUR",
+    "it": "CODICE CREATOR"
+  },
+  "%s'S CODE": {
+    "de": "CODE VON %s",
+    "nl": "CODE VAN %s",
+    "pt": "CÓDIGO DE %s",
+    "es": "CÓDIGO DE %s",
+    "fr": "CODE DE %s",
+    "it": "CODICE DI %s"
+  },
+  "You're supporting this creator": {
+    "de": "Du unterstützt diesen Creator",
+    "nl": "Je steunt deze creator",
+    "pt": "Estás a apoiar este criador",
+    "es": "Estás apoyando a este creador",
+    "fr": "Tu soutiens ce créateur",
+    "it": "Stai supportando questo creator"
+  },
+  "That isn't a creator code. Check the 6 digits and try again.": {
+    "de": "Das ist kein Creator-Code. Prüfe die 6 Ziffern und versuch es noch mal.",
+    "nl": "Dat is geen creatorcode. Controleer de 6 cijfers en probeer het opnieuw.",
+    "pt": "Isso não é um código de criador. Verifica os 6 dígitos e tenta outra vez.",
+    "es": "Eso no es un código de creador. Revisa los 6 dígitos e inténtalo de nuevo.",
+    "fr": "Ce n'est pas un code créateur. Vérifie les 6 chiffres et réessaie.",
+    "it": "Non è un codice creator. Controlla le 6 cifre e riprova."
+  },
+  "Can't reach Google Play. Try again in a moment.": {
+    "de": "Google Play ist nicht erreichbar. Versuch es gleich noch mal.",
+    "nl": "Google Play is niet bereikbaar. Probeer het zo opnieuw.",
+    "pt": "Não foi possível ligar ao Google Play. Tenta daqui a pouco.",
+    "es": "No se puede conectar con Google Play. Inténtalo en un momento.",
+    "fr": "Impossible de joindre Google Play. Réessaie dans un instant.",
+    "it": "Impossibile raggiungere Google Play. Riprova tra poco."
+  },
+  "Cancel on Google Play": {
+    "de": "Bei Google Play kündigen",
+    "nl": "Opzeggen via Google Play",
+    "pt": "Cancelar no Google Play",
+    "es": "Cancelar en Google Play",
+    "fr": "Résilier sur Google Play",
+    "it": "Annulla su Google Play"
+  },
+  "Clear": {
+    "de": "Löschen",
+    "nl": "Wissen",
+    "pt": "Limpar",
+    "es": "Borrar",
+    "fr": "Effacer",
+    "it": "Cancella"
+  },
+  "Couldn't sign in (%d). Try again.": {
+    "de": "Anmeldung fehlgeschlagen (%d). Versuch es noch mal.",
+    "nl": "Inloggen mislukt (%d). Probeer het opnieuw.",
+    "pt": "Não foi possível iniciar sessão (%d). Tenta outra vez.",
+    "es": "No se pudo iniciar sesión (%d). Inténtalo de nuevo.",
+    "fr": "Connexion impossible (%d). Réessaie.",
+    "it": "Accesso non riuscito (%d). Riprova."
+  },
+  "Couldn't sign in with Google (no token). Try again.": {
+    "de": "Anmeldung mit Google fehlgeschlagen (kein Token). Versuch es noch mal.",
+    "nl": "Inloggen met Google mislukt (geen token). Probeer het opnieuw.",
+    "pt": "Não foi possível iniciar sessão com o Google (sem token). Tenta outra vez.",
+    "es": "No se pudo iniciar sesión con Google (sin token). Inténtalo de nuevo.",
+    "fr": "Connexion avec Google impossible (pas de jeton). Réessaie.",
+    "it": "Accesso con Google non riuscito (nessun token). Riprova."
+  },
+  "Couldn't sign in with Google. Try again.": {
+    "de": "Anmeldung mit Google fehlgeschlagen. Versuch es noch mal.",
+    "nl": "Inloggen met Google mislukt. Probeer het opnieuw.",
+    "pt": "Não foi possível iniciar sessão com o Google. Tenta outra vez.",
+    "es": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
+    "fr": "Connexion avec Google impossible. Réessaie.",
+    "it": "Accesso con Google non riuscito. Riprova."
+  },
+  "No Google account on this phone. Add one in Settings, then try again.": {
+    "de": "Kein Google-Konto auf diesem Handy. Füge eins in den Einstellungen hinzu und versuch es dann noch mal.",
+    "nl": "Geen Google-account op deze telefoon. Voeg er een toe in Instellingen en probeer het opnieuw.",
+    "pt": "Não há nenhuma conta Google neste telemóvel. Adiciona uma nas Definições e tenta outra vez.",
+    "es": "No hay ninguna cuenta de Google en este móvil. Añade una en Ajustes e inténtalo de nuevo.",
+    "fr": "Aucun compte Google sur ce téléphone. Ajoutes-en un dans les Réglages, puis réessaie.",
+    "it": "Nessun account Google su questo telefono. Aggiungine uno nelle Impostazioni, poi riprova."
+  },
+  "No purchases found for this Google account.": {
+    "de": "Keine Käufe für dieses Google-Konto gefunden.",
+    "nl": "Geen aankopen gevonden voor dit Google-account.",
+    "pt": "Não foram encontradas compras para esta conta Google.",
+    "es": "No se encontraron compras para esta cuenta de Google.",
+    "fr": "Aucun achat trouvé pour ce compte Google.",
+    "it": "Nessun acquisto trovato per questo account Google."
+  },
+  "Waiting for approval.": {
+    "de": "Warte auf Freigabe.",
+    "nl": "Wacht op goedkeuring.",
+    "pt": "À espera de aprovação.",
+    "es": "Esperando aprobación.",
+    "fr": "En attente d'approbation.",
+    "it": "In attesa di approvazione."
+  },
+  "Sign in first.": {
+    "de": "Melde dich zuerst an.",
+    "nl": "Log eerst in.",
+    "pt": "Inicia sessão primeiro.",
+    "es": "Inicia sesión primero.",
+    "fr": "Connecte-toi d'abord.",
+    "it": "Prima accedi."
+  },
+  "Sign-in isn't switched on yet.": {
+    "de": "Die Anmeldung ist noch nicht aktiviert.",
+    "nl": "Inloggen is nog niet ingeschakeld.",
+    "pt": "O início de sessão ainda não está ativado.",
+    "es": "El inicio de sesión aún no está activado.",
+    "fr": "La connexion n'est pas encore activée.",
+    "it": "L'accesso non è ancora attivo."
+  },
+  "Drills: ": {
+    "de": "Übungen: ",
+    "nl": "Oefeningen: ",
+    "pt": "Exercícios: ",
+    "es": "Ejercicios: ",
+    "fr": "Exercices : ",
+    "it": "Esercizi: "
+  },
+  "Edit name": {
+    "de": "Name bearbeiten",
+    "nl": "Naam wijzigen",
+    "pt": "Editar nome",
+    "es": "Editar nombre",
+    "fr": "Modifier le nom",
+    "it": "Modifica nome"
+  },
+  "Last 8 weeks: ": {
+    "de": "Letzte 8 Wochen: ",
+    "nl": "Laatste 8 weken: ",
+    "pt": "Últimas 8 semanas: ",
+    "es": "Últimas 8 semanas: ",
+    "fr": "8 dernières semaines : ",
+    "it": "Ultime 8 settimane: "
+  },
+  "Hey %s! I'm Socco.": {
+    "de": "Hey %s! Ich bin Socco.",
+    "nl": "Hé %s! Ik ben Socco.",
+    "pt": "Olá %s! Eu sou o Socco.",
+    "es": "¡Hola %s! Soy Socco.",
+    "fr": "Salut %s ! Moi c'est Socco.",
+    "it": "Ciao %s! Sono Socco."
+  },
+  "NOTE TO SELF (OPTIONAL)": {
+    "de": "NOTIZ FÜR MICH (OPTIONAL)",
+    "nl": "NOTITIE VOOR MEZELF (OPTIONEEL)",
+    "pt": "NOTA PARA MIM (OPCIONAL)",
+    "es": "NOTA PARA MÍ (OPCIONAL)",
+    "fr": "NOTE PERSO (FACULTATIF)",
+    "it": "NOTA PER ME (FACOLTATIVO)"
+  },
+  "PHOTOS + VIDEOS": {
+    "de": "FOTOS + VIDEOS",
+    "nl": "FOTO'S + VIDEO'S",
+    "pt": "FOTOS + VÍDEOS",
+    "es": "FOTOS + VÍDEOS",
+    "fr": "PHOTOS + VIDÉOS",
+    "it": "FOTO + VIDEO"
+  },
+  "Paste": {
+    "de": "Einfügen",
+    "nl": "Plakken",
+    "pt": "Colar",
+    "es": "Pegar",
+    "fr": "Coller",
+    "it": "Incolla"
+  },
+  "Reminders are off": {
+    "de": "Erinnerungen sind aus",
+    "nl": "Herinneringen staan uit",
+    "pt": "Os lembretes estão desligados",
+    "es": "Los recordatorios están desactivados",
+    "fr": "Les rappels sont désactivés",
+    "it": "I promemoria sono disattivati"
+  },
+  "That clip is long. Trim it to the moment you want reviewed (under 10 minutes).": {
+    "de": "Der Clip ist lang. Schneide ihn auf den Moment zu, der analysiert werden soll (unter 10 Minuten).",
+    "nl": "Die clip is lang. Knip hem bij tot het moment dat je wilt laten bekijken (onder 10 minuten).",
+    "pt": "Esse clip é longo. Corta-o até ao momento que queres analisado (menos de 10 minutos).",
+    "es": "Ese clip es largo. Recórtalo al momento que quieres que se analice (menos de 10 minutos).",
+    "fr": "Ce clip est long. Coupe-le au moment que tu veux faire analyser (moins de 10 minutes).",
+    "it": "Questa clip è lunga. Tagliala sul momento da analizzare (meno di 10 minuti)."
+  },
+  "Turn on notifications for Soccer Lab in the phone's Settings, then switch this back on.": {
+    "de": "Aktiviere Mitteilungen für Soccer Lab in den Einstellungen des Handys und schalte das hier dann wieder ein.",
+    "nl": "Zet meldingen voor Soccer Lab aan in de instellingen van je telefoon en zet dit daarna weer aan.",
+    "pt": "Ativa as notificações do Soccer Lab nas Definições do telemóvel e volta a ligar isto.",
+    "es": "Activa las notificaciones de Soccer Lab en los Ajustes del móvil y vuelve a activar esto.",
+    "fr": "Active les notifications de Soccer Lab dans les Réglages du téléphone, puis réactive ceci.",
+    "it": "Attiva le notifiche di Soccer Lab nelle Impostazioni del telefono, poi riattiva questa opzione."
+  },
+  "Your Soccer Lab plan starts then. You can manage it in Settings, under Subscriptions.": {
+    "de": "Dann startet dein Soccer-Lab-Abo. Du kannst es in den Einstellungen unter Abos verwalten.",
+    "nl": "Dan start je Soccer Lab-abonnement. Je kunt het beheren in Instellingen, onder Abonnementen.",
+    "pt": "O teu plano Soccer Lab começa nessa altura. Podes geri-lo nas Definições, em Subscrições.",
+    "es": "Tu plan de Soccer Lab empieza entonces. Puedes gestionarlo en Ajustes, en Suscripciones.",
+    "fr": "Ton abonnement Soccer Lab commence alors. Tu peux le gérer dans les Réglages, sous Abonnements.",
+    "it": "Il tuo piano Soccer Lab inizia allora. Puoi gestirlo nelle Impostazioni, alla voce Abbonamenti."
   }
 }
