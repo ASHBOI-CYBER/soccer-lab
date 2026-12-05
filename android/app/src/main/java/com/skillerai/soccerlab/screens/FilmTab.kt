@@ -156,7 +156,7 @@ private fun Modifier.tap(onClick: () -> Unit): Modifier = composed {
     clickable(remember { MutableInteractionSource() }, indication = null) { onClick() }
 }
 
-private fun skillIcon(skill: String?): ImageVector = when (skill) {
+private fun filmSkillIcon(skill: String?): ImageVector = when (skill) {
     "Dribbling" -> Icons.Filled.SportsSoccer
     "Shooting" -> Icons.Filled.GpsFixed
     "Passing" -> Icons.Filled.SwapHoriz
@@ -774,7 +774,7 @@ private fun ResultStage(r: FilmReview?, onDismiss: () -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(38.dp).background(labSkillColor(d.skill).copy(alpha = 0.18f), CircleShape), contentAlignment = Alignment.Center) {
-                            Icon(skillIcon(d.skill), null, tint = labSkillColor(d.skill), modifier = Modifier.size(20.dp))
+                            Icon(filmSkillIcon(d.skill), null, tint = labSkillColor(d.skill), modifier = Modifier.size(20.dp))
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             T(d.name, F.round(16f, W.bold), C.creme)
@@ -906,7 +906,7 @@ private fun FilmDrillRow(drill: Drill) {
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(42.dp).background(tint.copy(alpha = 0.18f), CircleShape), contentAlignment = Alignment.Center) {
-            Icon(skillIcon(drill.skill), null, tint = tint, modifier = Modifier.size(21.dp))
+            Icon(filmSkillIcon(drill.skill), null, tint = tint, modifier = Modifier.size(21.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             T(drill.name, F.round(16f, W.bold), C.creme)
