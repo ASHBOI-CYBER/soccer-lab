@@ -398,7 +398,9 @@ fun FreeSession(area: TrainingArea? = null, onClose: () -> Unit) {
     var viewing by remember { mutableStateOf<String?>(null) }
     var customs by remember { mutableStateOf(TrainingArea.custom) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    // TODO(port): Analytics.capture("session_started", ["drill_count": 0, "session_type": "free", "area": area?.id ?: "none"])
+    LaunchedEffect(Unit) {
+        com.skillerai.soccerlab.core.Analytics.capture("session_started", mapOf("drill_count" to 0, "session_type" to "free", "area" to (area?.id ?: "none")))
+    }
 
     LaunchedEffect(Unit) { while (true) { delay(250); now = System.currentTimeMillis() } }
 
@@ -446,7 +448,10 @@ fun FreeSession(area: TrainingArea? = null, onClose: () -> Unit) {
         val k = dateKey()
         store.trained = store.trained + (k to ((store.trained[k] ?: 0.0) + secs.toDouble() / 60))
         store.complete(name, minutes = total.toDouble(), seconds = secs, area = top.area, media = media.toList().ifEmpty { null }, parts = kept)
-        // TODO(port): Analytics.capture("session_completed", ...)
+        com.skillerai.soccerlab.core.Analytics.capture("session_completed", mapOf(
+            "completed_drill_count" to 0, "duration_seconds" to secs, "session_type" to "free",
+            "area" to top.area, "category_count" to kept.size, "media_count" to media.size,
+        ))
         step = Step.done
     }
 

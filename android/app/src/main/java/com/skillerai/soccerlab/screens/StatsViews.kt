@@ -890,9 +890,8 @@ private fun StatsDaySessions(date: LocalDate, minutes: Double, onOpen: (Completi
                 Modifier.fillMaxWidth().press(Haptic.pop) { onOpen(c) }.padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                // TODO(port): the icon is TrainingArea.of(c.area)?.icon (FreeSession.swift) once the Training screens are in
                 Box(Modifier.size(38.dp).background(trainingShade(c.minutes.toDouble() / 60), CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.SportsSoccer, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(TrainingArea.of(c.area)?.let { trainingIcon(it.icon) } ?: Icons.Filled.SportsSoccer, null, tint = Color.White, modifier = Modifier.size(16.dp))
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     T(c.name, F.round(16f, W.bold), C.creme, maxLines = 1, verbatim = true)

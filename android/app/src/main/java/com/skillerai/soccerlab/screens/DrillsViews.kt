@@ -677,21 +677,10 @@ private fun TimerLine(a: String, b: String) {
     }
 }
 
-/**
- * Socco, the mascot, with what it says. TODO(port): the drawn mascot (UI/Mascot.swift) once it is ported; until then
- * the ball and a speech bubble.
- */
+/** Socco, the mascot, with what it says (UI/Mascot.swift). */
 @Composable
 internal fun SoccoSays(lines: List<String>, size: Dp, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        BallGlyph(size)
-        Column(
-            Modifier.clip(RoundedCornerShape(16.dp)).background(C.char800).padding(horizontal = 16.dp, vertical = 10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            for (l in lines) T(l, F.round(16f, W.bold), C.creme, align = TextAlign.Center)
-        }
-    }
+    com.skillerai.soccerlab.ui.Mascot(lines, size, modifier)
 }
 
 // MARK: - Start Session (2026-11-19)
