@@ -95,8 +95,11 @@ val copyIosResources by tasks.registering(Sync::class) {
 
 val makeStrings by tasks.registering {
     val catalog = File(ios, "Resources/Localizable.xcstrings")
+    // strings only the Android app has (Play Store wording), with their translations
+    val extra = file("i18n-android.json")
     val out = iosAssets.map { it.dir("i18n") }
     inputs.file(catalog)
+    inputs.file(extra)
     outputs.dir(out)
     doLast {
         // iOS formats (%lld, %@, %1$@) become Java ones (%d, %s, %1$s); plurals are {"one":..,"other":..}
@@ -120,6 +123,10 @@ val makeStrings by tasks.registering {
                     unit != null -> table[java(key)] = java(unit["value"] as String)
                     plural != null -> table[java(key)] = plural.mapValues { java(it.value["stringUnit"]!!["value"] as String) }
                 }
+            }
+            @Suppress("UNCHECKED_CAST")
+            for ((key, byLang) in JsonSlurper().parse(extra) as Map<String, Map<String, String>>) {
+                table[key] = if (lang == "en") key else (byLang[lang] ?: key)
             }
             File(dir, "$lang.json").writeText(JsonOutput.toJson(table))
         }
