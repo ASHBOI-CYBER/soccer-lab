@@ -61,7 +61,11 @@ object Lang {
         if (all.none { it.first == c }) return
         Prefs.set(KEY, c)
         set(c)
+        for (h in onChange.toList()) runCatching { h() }
     }
+
+    /** Called after every language change by the player (the Library reloads in its words: `Library.reload()`). */
+    val onChange = mutableListOf<() -> Unit>()
 
     private fun set(c: String) {
         table = if (c == "en") emptyMap() else load(c)
