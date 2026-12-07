@@ -248,7 +248,7 @@ struct BodyPainter {
 
     private var floor: CGFloat { size.height - cueRoom - 10 }
     private var scale: CGFloat {
-        min((size.width - 28) / (box.x1 - box.x0), (floor - 14) / box.top)
+        min((size.width - 28) / CGFloat(box.x1 - box.x0), (floor - 14) / CGFloat(box.top))
     }
     private var originX: CGFloat { size.width / 2 - CGFloat((box.x0 + box.x1) / 2) * scale }
     private func pt(_ p: CGPoint) -> CGPoint { CGPoint(x: originX + p.x * scale, y: floor - p.y * scale) }
@@ -471,7 +471,7 @@ struct BodyPainter {
         let (a0, a1) = front ? (ang - 1.25, ang + 1.25) : back > 0 ? (ang - 1.75, ang + 0.3) : (ang - 0.3, ang + 1.75)
         var hair = Path()
         for k in 0...12 {
-            let q = a0 + (a1 - a0) * Double(k) / 12
+            let q: CGFloat = a0 + (a1 - a0) * CGFloat(k) / 12
             let p = CGPoint(x: c.x + cos(q) * r, y: c.y + sin(q) * r)
             if k == 0 { hair.move(to: p) } else { hair.addLine(to: p) }
         }
@@ -491,7 +491,7 @@ struct BodyPainter {
         inner.clip(to: e)
         for i in 0..<3 {
             let a = spin + Double(i) * 2 * .pi / 3
-            let q = CGPoint(x: c.x + cos(a) * r * 0.55, y: c.y + sin(a) * r * 0.55)
+            let q = CGPoint(x: c.x + CGFloat(cos(a)) * r * 0.55, y: c.y + CGFloat(sin(a)) * r * 0.55)
             inner.fill(Path(ellipseIn: CGRect(x: q.x - r * 0.28, y: q.y - r * 0.28, width: r * 0.56, height: r * 0.56)),
                        with: .color(Color(hex: 0x15171C)))
         }
