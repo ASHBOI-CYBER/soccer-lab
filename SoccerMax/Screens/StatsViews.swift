@@ -628,11 +628,15 @@ struct YearSheet: View {
 /// A Liquid Glass capsule (iOS 26), frosted material before that.
 struct GlassCapsule: ViewModifier {
     func body(content: Content) -> some View {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             content.glassEffect(.regular.interactive(), in: .capsule)
         } else {
             content.background(.ultraThinMaterial, in: Capsule())
         }
+        #else
+        content.background(.ultraThinMaterial, in: Capsule())
+        #endif
     }
 }
 

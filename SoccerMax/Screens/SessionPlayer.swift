@@ -355,21 +355,29 @@ struct GlassIcon: View {
 
 private struct GlassCircleBig: ViewModifier {
     func body(content: Content) -> some View {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             content.glassEffect(.regular, in: .circle)
         } else {
             content.background(.ultraThinMaterial, in: Circle())
         }
+        #else
+        content.background(.ultraThinMaterial, in: Circle())
+        #endif
     }
 }
 
 private struct GlassCircle: ViewModifier {
     func body(content: Content) -> some View {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             content.glassEffect(.regular.interactive(), in: .circle)
         } else {
             content.background(.ultraThinMaterial, in: Circle())
         }
+        #else
+        content.background(.ultraThinMaterial, in: Circle())
+        #endif
     }
 }
 
