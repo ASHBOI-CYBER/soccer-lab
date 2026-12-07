@@ -97,7 +97,14 @@ enum SessionMedia {
         if !isVideo(name) { return try? await api.uploadMedia(src, name: name, mime: "image/jpeg") }
         let out = URL.temporaryDirectory.appending(path: UUID().uuidString + ".mp4")
         guard let ex = AVAssetExportSession(asset: AVURLAsset(url: src), presetName: AVAssetExportPresetMediumQuality) else { return nil }
-        do { try await ex.export(to: out, as: .mp4) } catch { return nil }
+        if #available(iOS 18.0, *) {
+            do { try await ex.export(to: out, as: .mp4) } catch { return nil }
+        } else {
+            ex.outputURL = out
+            ex.outputFileType = .mp4
+            await ex.export()
+            guard ex.status == .completed else { return nil }
+        }
         defer { try? FileManager.default.removeItem(at: out) }
         let base = (name as NSString).deletingPathExtension + ".mp4"
         return try? await api.uploadMedia(out, name: base, mime: "video/mp4")
