@@ -68,6 +68,7 @@
 		B42DDB5B6F7A0C448433F064 /* NutritionPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2DC592ACE28D0CB42DDB5B /* NutritionPlan.swift */; };
 		4A5D7D3EE1F9B7A0313AA089 /* BodyStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB5D09C1D1E866E4A5D7D3E /* BodyStep.swift */; };
 		0667581C61A12A3E60E78104 /* Splash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C60F99ED90F14280667581C /* Splash.swift */; };
+		37163E8265F384A927692763 /* WeeklyCheckIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531514971BE576A529C4E117 /* WeeklyCheckIn.swift */; };
 		89830AABCF184F9B4BE5C6C0 /* TrainingHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = A921FA85435094AB89830AAB /* TrainingHub.swift */; };
 		AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */; };
 		AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626D713BF730237AF474E30 /* FoodList.swift */; };
@@ -103,6 +104,7 @@
 		D4146C02523FB613E47660BB /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC56035B1CD683870DA33460 /* Widgets.swift */; };
 		DA8BC6F1DF0E1284F5D537FC /* SpiderGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF1B29406288B4207DF9BF1 /* SpiderGraph.swift */; };
 		DBA8222B00EA228ACF02D2B5 /* Players in Resources */ = {isa = PBXBuildFile; fileRef = 030B35341F13A9C0584E3325 /* Players */; };
+		A3AD17D405CA1AC15F654F6D /* BodyMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9DAB59758536DBDF633C6C /* BodyMotion.swift */; };
 		DD6AF942B3AFFC763570D014 /* WeekBall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00AD45CC9512EA06DD1BF8 /* WeekBall.swift */; };
 		E1104930A3DDB3417EC88165 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03AA7D49AD76BFBE5DD20DF /* Store.swift */; };
 		E8FC999923AFC7BCA2C4D6C4 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE34E7499E731DA1EFD3285 /* App.swift */; };
@@ -147,6 +149,7 @@
 		9BB5D09C1D1E866E4A5D7D3E /* BodyStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyStep.swift; sourceTree = "<group>"; };
 		0C60F99ED90F14280667581C /* Splash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Splash.swift; sourceTree = "<group>"; };
 		A921FA85435094AB89830AAB /* TrainingHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHub.swift; sourceTree = "<group>"; };
+		531514971BE576A529C4E117 /* WeeklyCheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyCheckIn.swift; sourceTree = "<group>"; };
 		4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ranks.swift; sourceTree = "<group>"; };
 		9626D713BF730237AF474E30 /* FoodList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodList.swift; sourceTree = "<group>"; };
 		DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodScan.swift; sourceTree = "<group>"; };
@@ -169,6 +172,7 @@
 		07CBEE73F8A1EB4E5DFFC025 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		08BE223178BC6C87607A9FEF /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		0F00AD45CC9512EA06DD1BF8 /* WeekBall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekBall.swift; sourceTree = "<group>"; };
+		2C9DAB59758536DBDF633C6C /* BodyMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyMotion.swift; sourceTree = "<group>"; };
 		1051E08B27073BF75D4803DB /* Matchday */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Matchday; path = SoccerMax/Resources/Matchday; sourceTree = SOURCE_ROOT; };
 		12C7036E7018E21A68BFC388 /* WidgetSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSync.swift; sourceTree = "<group>"; };
 		1406559C09C85683FB004411 /* portrait-max.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "portrait-max.png"; sourceTree = "<group>"; };
@@ -322,6 +326,7 @@
 				F02DCE020BFB31DD44CAE21D /* Theme.swift */,
 				1CEAB360034CAFC839FE94EE /* TouchGlow.swift */,
 				0F00AD45CC9512EA06DD1BF8 /* WeekBall.swift */,
+				2C9DAB59758536DBDF633C6C /* BodyMotion.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -353,6 +358,7 @@
 				9BB5D09C1D1E866E4A5D7D3E /* BodyStep.swift */,
 				0C60F99ED90F14280667581C /* Splash.swift */,
 				A921FA85435094AB89830AAB /* TrainingHub.swift */,
+				531514971BE576A529C4E117 /* WeeklyCheckIn.swift */,
 				4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */,
 				9626D713BF730237AF474E30 /* FoodList.swift */,
 				DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */,
@@ -617,6 +623,7 @@
 				4A5D7D3EE1F9B7A0313AA089 /* BodyStep.swift in Sources */,
 				0667581C61A12A3E60E78104 /* Splash.swift in Sources */,
 				89830AABCF184F9B4BE5C6C0 /* TrainingHub.swift in Sources */,
+				37163E8265F384A927692763 /* WeeklyCheckIn.swift in Sources */,
 				AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */,
 				AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */,
 				D3DB4193051721BBD68C20B8 /* FoodScan.swift in Sources */,
@@ -663,6 +670,7 @@
 				6D6E8908DC19F08ED7EF4DF8 /* Theme.swift in Sources */,
 				8FC9D35BDA35DAB187F78BF5 /* TouchGlow.swift in Sources */,
 				DD6AF942B3AFFC763570D014 /* WeekBall.swift in Sources */,
+				A3AD17D405CA1AC15F654F6D /* BodyMotion.swift in Sources */,
 				145F0C932B5AF2C5DFD65023 /* WidgetSnapshot.swift in Sources */,
 				2D61AC0B3CFCD8EB2FD66D69 /* WidgetSync.swift in Sources */,
 			);

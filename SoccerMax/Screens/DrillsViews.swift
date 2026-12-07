@@ -149,10 +149,8 @@ struct Cover: View {
                 // a video drill: a frame of its own video (the current 3D guy in the kit), never the old Covers still
                 // every drill has a video now (2026-10-30), so no ? badge ? it sat on the feet and the ball
                 DrillFrameImage(id: drill.id) { IconBall(size: 28) }
-            } else if let board = drill.board {
-                DrillBoard(board: board)  // no video: the flat board
             } else {
-                IconBall(size: 30)
+                DrillThumb(drill: drill)  // no video: the player mid-move, or the board (2026-12-07)
             }
         }
         .clipped()
@@ -227,7 +225,7 @@ struct DrillDetail: View {
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
-                            (Text("Do it: ").foregroundColor(C.creme2) + Text(drill.reps).foregroundColor(C.brand))
+                            (Text("Do it: ").foregroundColor(C.creme2) + Text(LabPlan.reps(drill, store.answers)).foregroundColor(C.brand))
                                 .font(F.round(18, .bold))
                                 .padding(.top, 2)
                         }
@@ -395,7 +393,9 @@ struct DrillTimer: View {
     /// After Finish: the time trained, waiting for "How did it go?" (2026-11-20).
     @State private var rating: TimeInterval? = DebugRoute.parts.contains("timer") && DebugRoute.parts.contains("rate") ? 300 : nil
 
-    private var target: TimeInterval { Double(drill.min) * 60 }
+    /// The drill's time at the player's fitness level (no-ball drills get sets added or taken away, LabPlan.minutes).
+    private var target: TimeInterval { Double(LabPlan.minutes(drill, store.answers)) * 60 }
+    private var repsLine: String { LabPlan.reps(drill, store.answers) }
     /// Before the clock has ever started: the page shows how to do the drill (2026-11-20, Fasih: "show it first").
     private var ready: Bool { startedAt == nil && banked == 0 }
     private var running: Bool { startedAt != nil }
@@ -433,13 +433,13 @@ struct DrillTimer: View {
                     Spacer()
                     Button("Skip") { onNext?(nil) }.font(F.round(15, .bold)).foregroundStyle(C.muted).frame(minWidth: 44, minHeight: 44)
                 } else {
-                    Label("\(drill.min) min drill", systemImage: "clock").font(F.round(14, .bold)).foregroundStyle(C.muted)
+                    Label("\(Int(target / 60)) min drill", systemImage: "clock").font(F.round(14, .bold)).foregroundStyle(C.muted)
                 }
             }
             VStack(spacing: 6) {
                 Text(drill.name.uppercased()).font(F.display(30)).foregroundStyle(C.creme)
                     .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
-                Text(drill.reps).font(F.round(15, .semibold)).foregroundStyle(C.muted).multilineTextAlignment(.center)
+                Text(repsLine).font(F.round(15, .semibold)).foregroundStyle(C.muted).multilineTextAlignment(.center)
             }
             TimelineView(.periodic(from: .now, by: 0.25)) { tl in
                 let t = elapsed(tl.date)
@@ -467,7 +467,12 @@ struct DrillTimer: View {
                         .font(F.round(16, .heavy)).foregroundStyle(t < Lab.minDrillSeconds ? C.muted : C.brandHi)
                 }
             }
-            if let tip = drill.points.first {
+            if let motion = Library.shared.motion(for: drill) {
+                // follow along (2026-12-07): the drawn player keeps doing the drill while the clock runs
+                BodyMotionView(motion: motion, animated: running)
+                    .frame(minHeight: 110, maxHeight: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            } else if let tip = drill.points.first {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "lightbulb.fill").foregroundStyle(C.gold)
                     Text(tip).font(F.round(15, .medium)).foregroundStyle(C.creme2).fixedSize(horizontal: false, vertical: true)
@@ -535,7 +540,7 @@ struct DrillTimer: View {
                     Spacer()
                     Button("Skip") { onNext?(nil) }.font(F.round(15, .bold)).foregroundStyle(C.muted).frame(minWidth: 44, minHeight: 44)
                 } else {
-                    Label("\(drill.min) min drill", systemImage: "clock").font(F.round(14, .bold)).foregroundStyle(C.muted)
+                    Label("\(Int(target / 60)) min drill", systemImage: "clock").font(F.round(14, .bold)).foregroundStyle(C.muted)
                 }
             }
             ScrollView {
@@ -546,7 +551,7 @@ struct DrillTimer: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(drill.name.uppercased()).font(F.display(28)).foregroundStyle(C.creme)
                             .lineLimit(2).minimumScaleFactor(0.6)
-                        Text("\(drill.reps) · \(drill.min) min").font(F.round(15, .semibold)).foregroundStyle(C.muted)
+                        Text("\(repsLine) · \(Int(target / 60)) min").font(F.round(15, .semibold)).foregroundStyle(C.muted)
                     }
                     if !drill.setup.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {

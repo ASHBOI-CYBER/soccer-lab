@@ -176,6 +176,10 @@ struct TrainingFitnessPart<RunCard: View, Free: View>: View {
     @ViewBuilder var runCard: RunCard
     @ViewBuilder var free: Free
     @State private var kind = "All"
+    @Environment(AppStore.self) private var store
+    @State private var lab = Lab.shared
+    /// Today's circuit, drill after drill (SessionRun).
+    @State private var runningCircuit = false
 
     private var lib: Library { Library.shared }
     private let kinds = ["Runs", "Fitness", "Core", "Stretching"]
@@ -185,6 +189,7 @@ struct TrainingFitnessPart<RunCard: View, Free: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
+            circuit
             runCard
             if !lib.workouts.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
@@ -227,6 +232,43 @@ struct TrainingFitnessPart<RunCard: View, Free: View>: View {
             }
             free
         }
+    }
+}
+
+extension TrainingFitnessPart {
+    /// TODAY'S CIRCUIT (2026-12-07, user: "fitness exercises aren't showing, they don't make sense"): five no-ball
+    /// drills picked for the player's position and fitness level, each with its own animation, run one after another.
+    var circuit: some View {
+        let list = LabPlan.circuit(store.answers)
+        let left = list.filter { !lab.isDone($0.id) }
+        let minutes = list.reduce(0) { $0 + LabPlan.minutes($1, store.answers) }
+        return VStack(alignment: .leading, spacing: 12) {
+            LabKicker("TODAY'S FITNESS CIRCUIT")
+            LabPanel {
+                VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Built for a \(tr(store.answers.positionName))")
+                            .font(.system(size: 22, weight: .heavy)).foregroundStyle(C.creme)
+                            .lineLimit(2).minimumScaleFactor(0.7)
+                        Label("\(minutes) min · \(list.count) drills · Fitness level \(LabPlan.fitnessLevel(store.answers))", systemImage: "bolt.fill")
+                            .font(F.round(14, .semibold)).foregroundStyle(C.muted)
+                    }
+                    if !left.isEmpty {
+                        Button { runningCircuit = true } label: {
+                            Label(left.count == list.count ? "Start Circuit" : "Continue Circuit", systemImage: "play.fill")
+                        }
+                        .buttonStyle(.game(.brand, height: 56, font: 20, feel: .kick))
+                    } else {
+                        Label("Circuit done. Strong work.", systemImage: "checkmark.seal.fill")
+                            .font(F.round(15, .bold)).foregroundStyle(C.gold)
+                    }
+                    VStack(spacing: 10) {
+                        ForEach(list) { d in LabDrillRow(drill: d) }
+                    }
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $runningCircuit) { SessionRun(drills: left) }
     }
 }
 

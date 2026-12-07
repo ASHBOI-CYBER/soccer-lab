@@ -13,6 +13,9 @@ x to the right, z down the screen. The first player in a board is always "you".
 """
 import json, math, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import motions as MOTION   # the technique animation each drill plays (content/motions.py)
+
 X = "×"   # the multiplication sign the app looks for in reps ("3 x 30 s" written with this sign)
 PI = math.pi
 
@@ -1424,6 +1427,8 @@ WORKOUTS += [
 ]
 
 def build():
+    for d in DRILLS:
+        d["motion"] = MOTION.DRILL_MOTION.get(d["id"])
     ladders = {}
     for d in sorted(DRILLS, key=lambda d: d["level"]):
         ladders.setdefault(d["skill"], []).append(d["id"])
@@ -1442,6 +1447,7 @@ def build():
         "player": {"name": "Alex", "level": 3, "xp": 240, "xpMax": 500, "streak": 4, "position": "CM", "foot": "Right"},
         "positions": POSITIONS, "skills": CATEGORIES, "levels": LEVELS,
         "pros": [], "technique": TECHNIQUE, "fitness": [], "workouts": WORKOUTS, "hybrid": HYBRID,
+        "motions": MOTION.finish(),
     }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1511,6 +1517,7 @@ def check(lib):
     for m in lib["moves"]:
         if m["dur"] <= 0 or any(not 0 <= s["k"] < len(m["keyTimes"]) for s in m["steps"]): errs.append(f"move {m['id']}: bad timing")
     if not lib["moves"]: errs.append("moves must have at least one entry")
+    errs += MOTION.check(lib["motions"], lib["drills"])
     for t in lib["templates"]:
         if t["perDay"] > 0 and not t["drills"]: errs.append(f"template {t['id']}: no drills")
         errs += [f"template {t['id']}: unknown drill {i}" for i in t["drills"] if i not in by]

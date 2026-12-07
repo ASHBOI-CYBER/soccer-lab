@@ -120,6 +120,9 @@ struct Drill: Codable, Identifiable, Hashable {
     let video: Bool?
     /// No video ? the flat top-down coach's board (UI/DrillBoard.swift, 2026-10-27).
     let board: Board?
+    /// The technique animation this drill plays: a drawn player doing it, side or front view (UI/BodyMotion.swift,
+    /// content/motions.py, 2026-12-07). A key into `Library.motions`.
+    let motion: String?
 
     var hasVideo: Bool { video ?? false }
     /// Ball work = Skills; no ball (runs, core, agility, stretches) = Fitness (2026-10-24).
@@ -296,6 +299,11 @@ final class Library: Decodable {
     let workouts: [ProSession]
     /// SOCCER + FITNESS ? ball drills and runs, one after the other ("Sprint & Shoot"; 2026-10-27).
     let hybrid: [ProSession]
+    /// Technique animations by name (content/motions.py). Optional so an older library.json still loads.
+    let motions: [String: BodyMotion]?
+
+    /// The drawn player doing this drill, if it has one.
+    func motion(for d: Drill) -> BodyMotion? { d.motion.flatMap { motions?[$0] } }
 
     func pro(_ id: String) -> ProSession? {
         pros.first { $0.id == id } ?? technique.first { $0.id == id } ?? fitness.first { $0.id == id }

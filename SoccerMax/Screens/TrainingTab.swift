@@ -48,6 +48,8 @@ struct TrainingTab: View {
     @State private var sessionRun = DebugRoute.parts.contains("sessionrun")
     /// Days the player chose "Train anyway" on (this visit only).
     @State private var trainAnyway: Set<String> = []
+    /// The weekly check-in (WeeklyCheckIn.swift): asked once a week from week 2. Test builds: `-route tab:training:checkin`.
+    @State private var checkIn = DebugRoute.parts.contains("checkin")
     private var fixes: [Drill] { lab.fixList.filter { Library.shared.has($0) }.map { Library.shared.drill($0) } }
     private var sessions: [ProSession] { Library.shared.technique + Library.shared.hybrid + Library.shared.workouts }
 
@@ -87,6 +89,19 @@ struct TrainingTab: View {
             .page()
         }
         .fullScreenCover(isPresented: $running) { RunView().duoColumn() }
+        .sheet(isPresented: $checkIn) {
+            WeeklyCheckIn(week: max(1, LabPlan.week() - 1))
+                .presentationDetents([.large])
+                .presentationCornerRadius(28)
+        }
+        .task {
+            // a new week (from week 2): Socco asks how the last one felt, once
+            let w = LabPlan.week()
+            if w >= 2, (store.answers.checkedWeek ?? 0) < w {
+                try? await Task.sleep(for: .seconds(0.6))
+                checkIn = true
+            }
+        }
         .fullScreenCover(isPresented: $sessionRun) {
             // match day runs the warm-up; other days the day's session (light before a match)
             SessionRun(drills: (kind(todayKey()) == .match ? LabPlan.matchWarmup() : LabPlan.session(store.answers))
@@ -104,10 +119,14 @@ struct TrainingTab: View {
                 Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)))
                     .font(F.round(14, .semibold)).foregroundStyle(C.muted)
             }
+            // 2026-12-07: what this week leads with (it changes every week, and with the position)
+            Text("This week's focus: \(LabPlan.weekFocus(store.answers))")
+                .font(F.round(14, .bold)).foregroundStyle(C.brandHi)
             HStack(spacing: 6) {
                 ForEach(DAYS, id: \.self) { d in dayPill(d) }
             }
             matchPicker
+            if LabPlan.week() >= 2 { DifficultyCard { checkIn = true } }
         }
     }
 
@@ -201,7 +220,7 @@ struct TrainingTab: View {
     private var session: some View {
         let list = plan
         let doneCount = isToday ? list.filter { lab.isDone($0.id) }.count : 0
-        let minutes = list.reduce(0) { $0 + $1.min }
+        let minutes = list.reduce(0) { $0 + LabPlan.minutes($1, store.answers) }
         let light = kind(day) == .sharpen
         return VStack(alignment: .leading, spacing: 12) {
             LabKicker(light ? (isToday ? String(localized: "TODAY · MATCH TOMORROW") : String(localized: "\(weekdayName(day).uppercased()) · MATCH TOMORROW"))
@@ -215,7 +234,7 @@ struct TrainingTab: View {
                         .frame(width: 62, height: 62)
                         VStack(alignment: .leading, spacing: 4) {
                             // the day's agenda, big (2026-11-19): "Passing & First Touch", not just "Midfielder session"
-                            Text(light ? "SHORT AND SHARP" : "\(tr(LabPlan.group(store.answers.position)).uppercased()) PROGRAM")
+                            Text(light ? "SHORT AND SHARP" : "\(tr(store.answers.positionName).uppercased()) PROGRAM")
                                 .font(F.round(12, .heavy)).kerning(1.2).foregroundStyle(light ? C.gold : C.brandHi)
                             Text(LabPlan.dayTitle(store.answers, date: date))
                                 .font(.system(size: 25, weight: .heavy)).foregroundStyle(C.creme)
@@ -558,14 +577,17 @@ struct LabDrillRow: View {
         HStack(spacing: 10) {
             NavigationLink(value: drill) {
                 HStack(spacing: 12) {
-                    Image(systemName: skillIcon(drill.skill))
-                        .font(.system(size: 17, weight: .bold)).foregroundStyle(done ? C.muted : tint)
-                        .frame(width: 42, height: 42)
-                        .background(Circle().fill((done ? C.muted : tint).opacity(0.18)))
+                    // 2026-12-07: a still of the drill itself (each one looks different), the skill colour round it
+                    DrillThumb(drill: drill)
+                        .frame(width: 48, height: 48)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke((done ? C.muted : tint).opacity(0.7), lineWidth: 1.5))
+                        .opacity(done ? 0.5 : 1)
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(drill.name).font(F.round(16, .bold)).foregroundStyle(done ? C.muted : C.creme)
                             .strikethrough(done, color: C.muted)
-                        Text(note ?? drill.reps + " · " + String(localized: "\(drill.min) min"))
+                        Text(note ?? LabPlan.reps(drill, store.answers) + " · " + String(localized: "\(LabPlan.minutes(drill, store.answers)) min"))
                             .font(F.round(13, .semibold)).foregroundStyle(C.muted).lineLimit(1)
                     }
                     Spacer(minLength: 0)

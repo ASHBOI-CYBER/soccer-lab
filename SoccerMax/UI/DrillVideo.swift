@@ -93,14 +93,68 @@ struct DrillStageView: View {
     var interactive = false
     var fit = false
     var paused = false
+    /// Room above the Technique / Pitch switch (the drill page has its back button up there).
+    var switchTop: CGFloat = 10
+    /// false = the drawn player doing it (default); true = the coach's board from above.
+    @State private var pitch = false
 
     var body: some View {
+        let drill = Library.shared.drill(id)
         if let url = DrillVideo.url(id) {
             LoopingVideo(url: url, fit: fit, paused: paused)
-        } else if let board = Library.shared.drill(id).board {
+        } else if let motion = Library.shared.motion(for: drill) {
+            // 2026-12-07: the drawn player shows HOW to do it; the board (when it has runs or passes) shows WHERE
+            let board = drill.board.flatMap { $0.paths.isEmpty ? nil : $0 }
+            ZStack(alignment: .topTrailing) {
+                if pitch, let board {
+                    DrillBoard(board: board, animated: !paused)
+                } else {
+                    BodyMotionView(motion: motion, animated: !paused)
+                }
+                if board != nil { viewSwitch.padding(.top, switchTop).padding(.trailing, 12) }
+            }
+        } else if let board = drill.board {
             DrillBoard(board: board, animated: !paused)  // no video: the coach's board, playing the drill (2026-11-16)
         } else {
             Stage3DView(params: .setup(id: id), interactive: interactive)
+        }
+    }
+
+    private var viewSwitch: some View {
+        HStack(spacing: 2) {
+            ForEach([false, true], id: \.self) { p in
+                Button {
+                    Haptics.play(.press)
+                    withAnimation(.snappy) { pitch = p }
+                } label: {
+                    Text(p ? "Pitch" : "Technique")
+                        .font(F.round(13, .bold)).foregroundStyle(pitch == p ? Color.white : C.creme2)
+                        .padding(.horizontal, 11).padding(.vertical, 6)
+                        .background(Capsule().fill(pitch == p ? C.brand : Color.clear))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(pitch == p ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(Capsule().fill(.black.opacity(0.5)))
+    }
+}
+
+/// A still of the drill for small tiles: the drawn player mid-move when the drill has no runs to show from above,
+/// else the board (2026-12-07: 15 ball drills and 15 core drills used to share one identical picture each).
+struct DrillThumb: View {
+    let drill: Drill
+    var body: some View {
+        let board = drill.board
+        if let board, !board.paths.isEmpty {
+            DrillBoard(board: board)
+        } else if let m = Library.shared.motion(for: drill) {
+            BodyMotionView(motion: m, animated: false, cues: false)
+        } else if let board {
+            DrillBoard(board: board)
+        } else {
+            IconBall(size: 28)
         }
     }
 }

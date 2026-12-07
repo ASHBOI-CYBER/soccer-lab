@@ -158,12 +158,12 @@ enum LabPlan {
 
     /// The drills a day's session is: the light one before a match, the full one on other days.
     static func session(_ a: Answers, date: Date = Date()) -> [Drill] {
-        kind(todayKey(date), a) == .sharpen ? sharp(position: a.position, date: date) : today(position: a.position, date: date)
+        kind(todayKey(date), a) == .sharpen ? sharp(position: a.position, date: date) : today(a, date: date)
     }
 
     /// The day's name, for the Training and Home cards and the reminders.
     static func dayTitle(_ a: Answers, date: Date = Date()) -> String {
-        kind(todayKey(date), a) == .sharpen ? "Light Session" : title(position: a.position, date: date)
+        kind(todayKey(date), a) == .sharpen ? String(localized: "Light Session") : title(a, date: date)
     }
 
     /// What finishing the day means (the full-session bonus): match day = the warm-up and cool-down.
@@ -204,39 +204,166 @@ enum LabPlan {
         return out
     }
 
-    /// Today's six drills. The day of the year turns the lists, so tomorrow is different and the week covers them all.
-    static func today(position: String, date: Date = Date()) -> [Drill] {
-        let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
-        let lib = Library.shared
-        var ids: [String] = [warmups[day % warmups.count]]
-        ids += pick(core, 2, from: day)
-        ids += pick(focus(group(position)), 3, from: day)
-        var seen = Set<String>()
-        return ids.filter { lib.has($0) && seen.insert($0).inserted }.map { lib.drill($0) }
+    // MARK: the weekly plan (2026-12-07)
+    // Every position has its own sessions, and every week is different (user: "different training sessions for each
+    // week, and when we change positions our training needs to change"). A training day is:
+    //   1 warm-up move  ·  1 ball-mastery drill  ·  2 drills of the day's main skill  ·  1 of its second skill  ·
+    //   1 fitness finisher that suits the position (sprints for wingers, power for keepers, engine for midfielders).
+    // The week number turns the position's skills, so week 2 leads with a different skill than week 1, and drills are
+    // dealt from lists shuffled per week, so no drill comes back twice in one week. Levels come from the onboarding
+    // answer plus the weekly check-in (Answers.skillShift / fitnessShift).
+
+    /// The skills a position trains, in the order the weeks and days turn through them.
+    static func blocks(_ position: String) -> [String] {
+        switch position {
+        case "GK": return ["Goalkeeping", "Passing", "Goalkeeping", "First touch", "Goalkeeping"]
+        case "CB": return ["Defending", "Passing", "Defending", "First touch", "Awareness"]
+        case "LB", "RB", "LWB", "RWB": return ["Defending", "Passing", "Dribbling", "Defending", "First touch"]
+        case "CDM": return ["Defending", "Passing", "Awareness", "Passing", "First touch"]
+        case "CM": return ["Passing", "Awareness", "First touch", "Passing", "Dribbling", "Defending"]
+        case "CAM": return ["Passing", "Dribbling", "Shooting", "Awareness", "First touch"]
+        case "LM", "RM": return ["Dribbling", "Passing", "First touch", "Passing", "Shooting"]
+        case "LW", "RW": return ["Dribbling", "Shooting", "First touch", "Dribbling", "Passing"]
+        default: return ["Shooting", "First touch", "Dribbling", "Shooting", "Awareness"]   // ST and anything else
+        }
     }
 
-    /// What the day's session is about, as a name ("Passing & First Touch"): the two skills its position drills
-    /// train most (2026-11-19, Fasih: show each day's agenda, not just "Midfielder session").
-    static func title(position: String, date: Date = Date()) -> String {
-        let drills = today(position: position, date: date)
-        let nice = ["First touch": "First Touch", "Ball mastery": "Ball Mastery", "Core": "Core Strength", "Runs": "Speed",
-                    "Stretching": "Mobility"]
-        var count: [String: Int] = [:], order: [String] = []
-        for d in drills.suffix(3) where d.skill != "Stretching" {
-            if count[d.skill] == nil { order.append(d.skill) }
-            count[d.skill, default: 0] += 1
+    /// The no-ball work that suits a position, for the session's finisher.
+    static func fitnessKinds(_ position: String) -> [String] {
+        switch position {
+        case "GK": return ["Fitness", "Core"]
+        case "CB": return ["Runs", "Fitness", "Core"]
+        case "CDM", "CM", "CAM": return ["Runs", "Core"]
+        default: return ["Runs", "Fitness"]
         }
-        let top = order.sorted { (count[$0] ?? 0) > (count[$1] ?? 0) }.prefix(2).map { nice[$0] ?? $0 }
-        switch top.count {
-        case 2: return "\(tr(top[0])) & \(tr(top[1]))"
-        case 1: return top[0] == "Ball Mastery" ? tr("Ball Mastery") : "\(tr(top[0])) & \(tr("Ball Mastery"))"
-        default: return String(localized: "\(tr(group(position))) Session")
+    }
+
+    /// Dynamic moves to start a session (no static stretching before training).
+    static let warmPool = ["walking-knee-hug", "hamstring-sweep", "leg-swings", "open-the-gate", "lunge-and-twist", "high-knee-runs"]
+
+    /// How hard the skill drills are, 1...5: the onboarding level, moved by the weekly check-ins.
+    static func skillLevel(_ a: Answers) -> Int { max(1, min(5, AppStore.startLevel(a.level) + 1 + (a.skillShift ?? 0))) }
+    /// How hard the fitness work is, 1...5. It also adds or takes away sets (`reps`).
+    static func fitnessLevel(_ a: Answers) -> Int { max(1, min(5, AppStore.startLevel(a.level) + 1 + (a.fitnessShift ?? 0))) }
+
+    /// The training week a date is in: 1 for the week the player first opened Training (Lab.startDate), then 2, 3...
+    static func week(of date: Date = Date()) -> Int {
+        let start = UserDefaults.standard.object(forKey: "lab.start") as? Date ?? date
+        let a = dateOf("Mon", now: start), b = dateOf("Mon", now: date)
+        return max(1, (Calendar.current.dateComponents([.day], from: a, to: b).day ?? 0) / 7 + 1)
+    }
+
+    /// Drills of these skills at about level `lv` (one either side), widened until there are at least `n`.
+    static func pool(_ skills: [String], level lv: Int, min n: Int = 4) -> [String] {
+        let all = Library.shared.drills.filter { skills.contains($0.skill) }
+        for spread in 1...4 {
+            let got = all.filter { abs($0.level - lv) <= spread }
+            if got.count >= n || spread == 4 { return got.sorted { ($0.level, $0.id) < ($1.level, $1.id) }.map(\.id) }
         }
+        return all.map(\.id)
+    }
+
+    /// One week's sessions: drill ids and the day's two skills, by weekday.
+    struct Week { var ids: [String: [String]] = [:]; var skills: [String: (String, String)] = [:] }
+    private static var weeks: [String: Week] = [:]
+
+    static func weekPlan(_ a: Answers, week w: Int) -> Week {
+        let L = skillLevel(a), F = fitnessLevel(a)
+        let key = "\(a.position)|\(w)|\(L)|\(F)|\(a.trainingDaysPerWeek)"
+        if let hit = weeks[key] { return hit }
+        let rest = restDays(training: a.trainingDaysPerWeek)
+        // training days first, so they get the first pick; rest days still get a session ("Train anyway")
+        let order = DAYS.filter { !rest.contains($0) } + DAYS.filter { rest.contains($0) }
+        let bl = blocks(a.position)
+        let wseed = w &* 7919 &+ a.position.unicodeScalars.reduce(0) { $0 &* 31 &+ Int($1.value) }
+        var used: [String: Int] = [:]
+        var out = Week()
+        for (d, day) in order.enumerated() {
+            let A = bl[(w * 3 + d) % bl.count], B = bl[(w * 3 + d + 2) % bl.count]
+            var ids: [String] = []
+            func take(_ list: [String], _ tag: String, _ n: Int) {
+                guard !list.isEmpty else { return }
+                let deck = shuffled(list, seed: wseed &+ tag.unicodeScalars.reduce(7) { $0 &* 31 &+ Int($1.value) })
+                var got = 0, i = used[tag] ?? 0, tries = 0
+                while got < n, tries < deck.count {
+                    let id = deck[i % deck.count]
+                    i += 1; tries += 1
+                    if !ids.contains(id) { ids.append(id); got += 1 }
+                }
+                used[tag] = i
+            }
+            take(warmPool.filter { Library.shared.has($0) }, "warm", 1)
+            take(pool(["Ball mastery"], level: L), "Ball mastery", 1)
+            take(pool([A], level: L), A, 2)
+            take(pool([B], level: L), B, 1)
+            take(pool(fitnessKinds(a.position), level: F), "fit", 1)
+            out.ids[day] = ids
+            out.skills[day] = (A, B)
+        }
+        weeks[key] = out
+        return out
+    }
+
+    /// A day's session for the player's position, level and week.
+    static func today(_ a: Answers, date: Date = Date()) -> [Drill] {
+        drills(weekPlan(a, week: week(of: date)).ids[todayKey(date)] ?? [])
+    }
+
+    private static let nice = ["First touch": "First Touch", "Ball mastery": "Ball Mastery", "Core": "Core Strength", "Runs": "Speed",
+                               "Stretching": "Mobility", "Fitness": "Power"]
+
+    /// What the day's session is about, as a name ("Passing & First Touch"): its two skills (2026-11-19, Fasih: show
+    /// each day's agenda, not just "Midfielder session").
+    static func title(_ a: Answers, date: Date = Date()) -> String {
+        guard let pair = weekPlan(a, week: week(of: date)).skills[todayKey(date)] else {
+            return String(localized: "\(tr(group(a.position))) Session")
+        }
+        let (p, q) = pair
+        let x = nice[p] ?? p, y = nice[q] ?? q
+        return x == y ? tr(x) : "\(tr(x)) & \(tr(y))"
+    }
+
+    /// What this week leads with ("Shooting"): the main skill of its first training day.
+    static func weekFocus(_ a: Answers, date: Date = Date()) -> String {
+        let bl = blocks(a.position)
+        let s = bl[(week(of: date) * 3) % bl.count]
+        return tr(nice[s] ?? s)
     }
 
     private static func pick(_ list: [String], _ n: Int, from start: Int) -> [String] {
         guard !list.isEmpty else { return [] }
         return (0..<min(n, list.count)).map { list[(start + $0) % list.count] }
+    }
+
+    /// Today's fitness circuit on the Fitness part (2026-12-07): a warm-up move, three drills that suit the position,
+    /// and one core drill, at the player's fitness level. Changes every day.
+    static func circuit(_ a: Answers, date: Date = Date()) -> [Drill] {
+        let s = seed(date) &+ 99, F = fitnessLevel(a)
+        let main = shuffled(pool(fitnessKinds(a.position), level: F, min: 6), seed: s)
+        let core = shuffled(pool(["Core"], level: F, min: 4), seed: s &+ 3)
+        let warm = shuffled(warmPool, seed: s &+ 7)
+        return drills(Array(warm.prefix(1)) + Array(main.prefix(3)) + Array(core.prefix(1)))
+    }
+
+    // MARK: sets for the player's fitness level
+
+    private static let setsLine = #/^(\d+)\s*×\s*(.+)$/#
+
+    /// Extra (or fewer) sets for no-ball drills at this fitness level: level 3 = as written, each level ±1 set.
+    static func setShift(_ d: Drill, _ a: Answers) -> Int { d.usesBall ? 0 : fitnessLevel(a) - 3 }
+
+    /// The drill's "3 × 30 s" with the sets moved for the player's fitness level.
+    static func reps(_ d: Drill, _ a: Answers) -> String {
+        let k = setShift(d, a)
+        guard k != 0, let m = d.reps.firstMatch(of: setsLine), let n = Int(m.1) else { return d.reps }
+        return "\(max(1, n + k)) × \(m.2)"
+    }
+
+    /// The drill's minutes, stretched or shortened with its sets.
+    static func minutes(_ d: Drill, _ a: Answers) -> Int {
+        let k = setShift(d, a)
+        guard k != 0, let m = d.reps.firstMatch(of: setsLine), let n = Int(m.1), n > 0 else { return d.min }
+        return max(1, Int((Double(d.min) * Double(max(1, n + k)) / Double(n)).rounded()))
     }
 }
 

@@ -210,7 +210,7 @@ struct StageBox: View {
         Group {
             // a drill with a Blender video plays it (notes/25); everything else is the live stage
             if case let .setup(id, _) = params, DrillVideo.url(id) != nil || Library.shared.drill(id).board != nil {
-                DrillStageView(id: id, interactive: interactive)
+                DrillStageView(id: id, interactive: interactive, switchTop: interactive ? 58 : 10)
             } else {
                 Stage3DView(params: params, interactive: interactive, onTime: onTime)
             }

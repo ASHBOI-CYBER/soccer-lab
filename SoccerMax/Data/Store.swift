@@ -46,6 +46,11 @@ struct Answers: Codable, Equatable {
     /// The weekday of the player's own match ("Sat"), picked on the Training tab; nil = no match (2026-12-03).
     /// Optional so older saves still decode. The plan works around it (LabPlan.kind).
     var matchDay: String?
+    /// The weekly check-in (2026-12-07): how far the skill drills and the fitness work have been moved from the
+    /// onboarding level (-2...+2 each; LabPlan.skillLevel / fitnessLevel), and the last training week checked in.
+    var skillShift: Int?
+    var fitnessShift: Int?
+    var checkedWeek: Int?
 
     /// Training days a week from the routine answer (for the fuel targets).
     var trainingDaysPerWeek: Int {

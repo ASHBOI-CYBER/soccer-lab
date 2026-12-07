@@ -1,9 +1,9 @@
 // REMINDERS (v2, 2026-11-19). Local notifications only: nothing is sent from a server, and nothing leaves the phone.
 // Asked for once in onboarding (NotifyStep) and switched on/off in Settings → Streak reminders.
-//   1. TRAINING DAYS  5 PM on each of the player's training days for the next two weeks (never on a recovery day,
-//                     LabPlan.restDays), named after that day's session: "Today: Passing & First Touch".
-//                     Around the player's own match (Answers.matchDay, LabPlan.kind): none on match day or the
-//                     recovery day after it; instead a short match-day note at 9 AM (2026-12-03).
+//   1. SOCCO, ONCE A DAY  (2026-12-07) the mascot's own voice, never more than one a day, for the next two weeks:
+//                     5 PM on training days, named after that day's session; 11 AM on recovery days (rest, stretch,
+//                     sleep); 9 AM on the player's match day (2026-12-03); the first training day of a new week asks
+//                     for the weekly check-in instead. Lines rotate by date (Socco below), so they don't repeat daily.
 //   2. STREAK         the evening before the streak goes out (AirStreak.deadline), if today hasn't counted yet.
 //   3. FREE TRIAL     a day before an Apple free trial turns into the first payment.
 // The list is rebuilt every time the app opens or closes (`refresh`), so it always matches the plan and the streak.
@@ -48,27 +48,41 @@ enum Reminders {
         let cal = Calendar.current
         let now = Date()
 
-        // 1. training days, 5 PM (match day: a short note at 9 AM instead)
+        // 1. one Socco message a day (2026-12-07): the training day's session at 5 PM, a rest-day line at 11 AM, the
+        //    match-day note at 9 AM; on the first day of a new week, the check-in. Never more than one a day.
         for i in 0..<dayCount {
             guard let day = cal.date(byAdding: .day, value: i, to: cal.startOfDay(for: now)) else { continue }
             let kind = LabPlan.kind(todayKey(day), a)
+            let n = Socco.seed(day)
             if kind == .match {
                 if let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > now {
-                    await add("match-\(i)", at: at, title: String(localized: "Match day, \(a.firstName)"),
-                              body: String(localized: "Eat 3 to 4 hours before kick-off, drink water, pack your kit and warm up well. Good luck!"))
+                    let (t, b) = Socco.match(a.firstName, n)
+                    await add("match-\(i)", at: at, title: t, body: b)
                 }
                 continue
             }
+            if kind == .rest || kind == .afterMatch {
+                guard let at = cal.date(bySettingHour: 11, minute: 0, second: 0, of: day), at > now else { continue }
+                let (t, b) = Socco.rest(a.firstName, n, afterMatch: kind == .afterMatch)
+                await add("train-\(i)", at: at, title: t, body: b)
+                continue
+            }
             guard let at = cal.date(bySettingHour: 17, minute: 0, second: 0, of: day), at > now else { continue }
-            if kind == .rest || kind == .afterMatch { continue }
             // today's is skipped once training has started (they don't need telling)
             if i == 0, !(Lab.shared.done[Lab.shared.today] ?? []).isEmpty { continue }
             let drills = LabPlan.session(a, date: day)
-            let minutes = drills.reduce(0) { $0 + $1.min }
-            await add("train-\(i)", at: at,
-                      title: String(localized: "Today: \(LabPlan.dayTitle(a, date: day))"),
-                      body: kind == .sharpen ? String(localized: "\(a.firstName), match tomorrow. A light \(minutes)-minute session, \(drills.count) drills.")
-                          : String(localized: "\(a.firstName), your \(minutes)-minute session is ready. \(drills.count) drills."))
+            let minutes = drills.reduce(0) { $0 + LabPlan.minutes($1, a) }
+            let title = LabPlan.dayTitle(a, date: day)
+            let w = LabPlan.week(of: day)
+            let msg: (String, String)
+            if kind == .sharpen {
+                msg = Socco.sharpen(a.firstName, minutes, n)
+            } else if w >= 2, todayKey(day) == firstTrainingDay(a), (a.checkedWeek ?? 0) < w {
+                msg = Socco.checkIn(a.firstName, w - 1)
+            } else {
+                msg = Socco.training(a.firstName, title, minutes, drills.count, n)
+            }
+            await add("train-\(i)", at: at, title: msg.0, body: msg.1)
         }
 
         // 2. the streak is about to go out
@@ -91,6 +105,12 @@ enum Reminders {
         }
     }
 
+    /// The first weekday the player trains (the week's first session).
+    private static func firstTrainingDay(_ a: Answers) -> String {
+        let rest = LabPlan.restDays(training: a.trainingDaysPerWeek)
+        return DAYS.first { !rest.contains($0) } ?? "Mon"
+    }
+
     private static func add(_ id: String, at date: Date, title: String, body: String) async {
         let content = UNMutableNotificationContent()
         content.title = title
@@ -100,5 +120,70 @@ enum Reminders {
         try? await UNUserNotificationCenter.current().add(
             UNNotificationRequest(identifier: id, content: content,
                                   trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
+    }
+}
+
+/// Socco's voice for the reminders (2026-12-07, user: "Socco gives notifications like a personality, max one a day").
+/// Warm, a bit cheeky, always short. Each list rotates by date so the same line doesn't come two days running.
+enum Socco {
+    /// A number for the day (the same all day).
+    static func seed(_ d: Date) -> Int { Calendar.current.ordinality(of: .day, in: .era, for: d) ?? 0 }
+
+    static func training(_ name: String, _ title: String, _ minutes: Int, _ count: Int, _ n: Int) -> (String, String) {
+        let lines: [(String, String)] = [
+            (String(localized: "Socco here, \(name) 👋"),
+             String(localized: "\(title) is on today. \(minutes) minutes. I've warmed up already, have you?")),
+            (String(localized: "Boots on, \(name)!"),
+             String(localized: "Today: \(title). \(count) drills, \(minutes) minutes. Let's make the ball do what you say.")),
+            (String(localized: "I've been bouncing all day"),
+             String(localized: "Waiting for you, \(name). \(title), \(minutes) minutes. Ready when you are.")),
+            (String(localized: "Psst... training time ⚽"),
+             String(localized: "\(title) today. Do it now and tomorrow-you says thanks.")),
+            (String(localized: "Socco's whistle: PEEP!"),
+             String(localized: "\(minutes) minutes of \(title). Small steps, big player. Go!")),
+            (String(localized: "Your plan misses you"),
+             String(localized: "\(title) is ready, \(name). Just \(minutes) minutes. I'll count the touches.")),
+        ]
+        return lines[n % lines.count]
+    }
+
+    static func rest(_ name: String, _ n: Int, afterMatch: Bool) -> (String, String) {
+        if afterMatch {
+            return (String(localized: "Good game yesterday, \(name)?"),
+                    String(localized: "Today is for your legs: a walk, a stretch, lots of water. I'm resting too. Sort of."))
+        }
+        let lines: [(String, String)] = [
+            (String(localized: "Rest day, \(name) 😴"),
+             String(localized: "Even I stop bouncing sometimes. Stretch, drink water, sleep well. Tomorrow we go again.")),
+            (String(localized: "Socco's tip of the day"),
+             String(localized: "Muscles get stronger on rest days, not training days. Put your feet up.")),
+            (String(localized: "Recovery mode: ON"),
+             String(localized: "Ten minutes of stretching today keeps the hamstrings happy. Your plan has some ready.")),
+            (String(localized: "No training today"),
+             String(localized: "But nobody said you can't juggle while the kettle boils. Just saying. 😄")),
+            (String(localized: "Fuel check, \(name)"),
+             String(localized: "Rest days still need good food. Protein, carbs, fruit, water. I'll have a pizza. Joking.")),
+        ]
+        return lines[n % lines.count]
+    }
+
+    static func match(_ name: String, _ n: Int) -> (String, String) {
+        let lines: [(String, String)] = [
+            (String(localized: "Match day, \(name)! ⚽"),
+             String(localized: "Eat 3 to 4 hours before kick-off, drink water, pack your kit and warm up well. Socco believes in you!")),
+            (String(localized: "It's game day!"),
+             String(localized: "Warm up properly, play brave, have fun. Tell me how it went after. Good luck, \(name)!")),
+        ]
+        return lines[n % lines.count]
+    }
+
+    static func sharpen(_ name: String, _ minutes: Int, _ n: Int) -> (String, String) {
+        (String(localized: "Match tomorrow, \(name)"),
+         String(localized: "Just a light \(minutes)-minute session today. Sharp touches, fresh legs. Save the rest for the game."))
+    }
+
+    static func checkIn(_ name: String, _ week: Int) -> (String, String) {
+        (String(localized: "Week \(week) done! 🎉"),
+         String(localized: "How did it feel, \(name)? Tell me in Training and I'll make this week harder or easier."))
     }
 }

@@ -325,7 +325,11 @@ struct SettingsView: View {
                     }
                     line
                     pick("mappin.and.ellipse", "Position", a.position, Self.positions,
-                         label: { p in Library.shared.positions[p].map { "\(p) · \($0)" } ?? p }) { store.answers.position = $0 }
+                         label: { p in Library.shared.positions[p].map { "\(p) · \($0)" } ?? p }) {
+                        // a new position = a new plan (LabPlan.blocks); the reminders name the new sessions
+                        store.answers.position = $0
+                        Task { await Reminders.refresh(store) }
+                    }
                     line
                     pick("figure.stand", "Gender", a.gender, ["Male", "Female", "Prefer not to say"]) { store.answers.gender = $0 }
                     line

@@ -114,7 +114,7 @@ final class Coach {
         if !a.gear.isEmpty { l.append("Has: \(a.gear.joined(separator: ", "))") }
         l.append("Today: \(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)))")
 
-        let plan = LabPlan.today(position: a.position)
+        let plan = LabPlan.session(a)
         if !plan.isEmpty {
             l.append("Today's session: " + plan.map { "\($0.name) (\($0.reps))\(lab.isDone($0.id) ? " - done" : "")" }.joined(separator: "; "))
         }
