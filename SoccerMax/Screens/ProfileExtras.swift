@@ -333,6 +333,19 @@ struct SkillDetail: View {
             .background(Capsule().fill(on ? C.brand : C.char700))
     }
 
+    private func historyBar(_ x: Int, ago: Int, lo: Double, hi: Double, tint: Color) -> some View {
+        let now = ago == 0
+        let height: CGFloat = CGFloat(14.0 + 70.0 * (Double(x) - lo) / (hi - lo))
+        return VStack(spacing: 4) {
+            Text("\(x)").font(F.round(11, .bold)).foregroundStyle(now ? C.creme : C.muted)
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .fill(now ? tint : tint.opacity(0.35))
+                .frame(height: height)
+            Text(now ? "Now" : "\(ago)w").font(F.round(10, .semibold)).foregroundStyle(C.muted)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
     private func historyPanel(_ h: [Int], tint: Color) -> some View {
         let lo = Double((h.min() ?? 0) - 3)
         let hi = max(Double(h.max() ?? 0), lo + 8)
@@ -341,14 +354,7 @@ struct SkillDetail: View {
                 LabKicker("LAST 8 WEEKS")
                 HStack(alignment: .bottom, spacing: 8) {
                     ForEach(Array(h.enumerated()), id: \.offset) { i, x in
-                        VStack(spacing: 4) {
-                            Text("\(x)").font(F.round(11, .bold)).foregroundStyle(i == h.count - 1 ? C.creme : C.muted)
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(i == h.count - 1 ? tint : tint.opacity(0.35))
-                                .frame(height: CGFloat(14 + 70 * (Double(x) - lo) / (hi - lo)))
-                            Text(i == h.count - 1 ? "Now" : "\(h.count - 1 - i)w").font(F.round(10, .semibold)).foregroundStyle(C.muted)
-                        }
-                        .frame(maxWidth: .infinity)
+                        historyBar(x, ago: h.count - 1 - i, lo: lo, hi: hi, tint: tint)
                     }
                 }
                 .frame(height: 130, alignment: .bottom)

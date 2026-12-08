@@ -681,22 +681,7 @@ struct FoodSheet: View {
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(C.char950))
 
-                if query.isEmpty { ScrollView(.horizontal) {
-                    HStack(spacing: 8) {
-                        ForEach((lab.recentFoods.isEmpty ? [] : ["Recent"]) + Foods.groups + ["My own"], id: \.self) { g in
-                            let on = custom ? g == "My own" : g == group
-                            Button(g) {
-                                if g == "My own" { custom = true } else { custom = false; group = g }
-                            }
-                            .font(F.round(14, .bold))
-                            .foregroundStyle(on ? Color.white : C.creme2)
-                            .padding(.horizontal, 14).padding(.vertical, 10)
-                            .background(Capsule().fill(on ? C.brand : C.char800))
-                            .buttonStyle(.plain)
-                        }
-                    }
-                }
-                .scrollIndicators(.hidden) }
+                if query.isEmpty { groupChips }
 
                 if custom && query.isEmpty { ownEntry } else { list }
             }
@@ -707,6 +692,33 @@ struct FoodSheet: View {
         .presentationDetents([.large])
         .presentationBackground(C.char900)
         .sheet(isPresented: $scanning) { FoodScanSheet() }
+    }
+
+    /// The group names along the top: Recent (when there are any), every food group, then My own.
+    private var groupNames: [String] {
+        let recent: [String] = lab.recentFoods.isEmpty ? [] : ["Recent"]
+        return recent + Foods.groups + ["My own"]
+    }
+
+    private var groupChips: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(groupNames, id: \.self) { g in groupChip(g) }
+            }
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func groupChip(_ g: String) -> some View {
+        let on: Bool = custom ? g == "My own" : g == group
+        return Button(g) {
+            if g == "My own" { custom = true } else { custom = false; group = g }
+        }
+        .font(F.round(14, .bold))
+        .foregroundStyle(on ? Color.white : C.creme2)
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(Capsule().fill(on ? C.brand : C.char800))
+        .buttonStyle(.plain)
     }
 
     /// What the list shows: search results (every word must match), the recent foods, or one group.
