@@ -79,7 +79,15 @@ jobs:
           have = {x["id"] for x in g.get("data", [])} if isinstance(g, dict) else set()
           for b in builds:
               if b["attributes"]["processingState"] == "VALID" and b["id"] not in have:
-                  print(f"build {b['attributes']['version']} -> internal testers:", call("POST", f"/v1/betaGroups/{INTERNAL}/relationships/builds", {"data": [{"type": "builds", "id": b["id"]}]})[0])
+                  res = call("POST", f"/v1/betaGroups/{INTERNAL}/relationships/builds", {"data": [{"type": "builds", "id": b["id"]}]})
+                  print(f"build {b['attributes']['version']} -> internal testers:", res[0], "" if res[0] in (200, 201, 204) else res[1])
+          s, ig = call("GET", f"/v1/betaGroups/{INTERNAL}")
+          if isinstance(ig, dict): print("internal group:", {k: ig["data"]["attributes"].get(k) for k in ("name", "isInternalGroup", "hasAccessToAllBuilds")})
+          for b in builds[:2]:
+              s, bd = call("GET", f"/v1/builds/{b['id']}/buildBetaDetail")
+              if isinstance(bd, dict): print(f"build {b['attributes']['version']} beta detail:", {k: bd["data"]["attributes"].get(k) for k in ("internalBuildState", "externalBuildState", "autoNotifyEnabled")})
+              s, ex = call("GET", f"/v1/builds/{b['id']}?fields[builds]=usesNonExemptEncryption,expired,minOsVersion")
+              if isinstance(ex, dict): print(f"build {b['attributes']['version']}:", ex["data"]["attributes"])
           newest = builds[0]
           s, r = call("GET", f"/v1/betaAppReviewSubmissions?filter[build]={newest['id']}")
           if not in_review and not r.get("data"):
