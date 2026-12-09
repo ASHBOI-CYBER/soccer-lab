@@ -61,7 +61,7 @@ struct Hexagon: Shape {
         var p = Path()
         let pts = (0..<6).map { i -> CGPoint in
             let a = Double(i) * .pi / 3 - .pi / 2
-            return CGPoint(x: r.midX + cos(a) * r.width / 2, y: r.midY + sin(a) * r.height / 2)
+            return CGPoint(x: r.midX + CGFloat(cos(a)) * r.width / 2, y: r.midY + CGFloat(sin(a)) * r.height / 2)
         }
         p.addLines(pts)
         p.closeSubpath()

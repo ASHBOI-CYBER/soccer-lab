@@ -422,7 +422,7 @@ struct BoardPainter {
             var p = Path()
             for i in 0..<5 {
                 let a = rot + Double(i) * 2 * .pi / 5 - .pi / 2
-                let q = CGPoint(x: at.x + cos(a) * size, y: at.y + sin(a) * size)
+                let q = CGPoint(x: at.x + CGFloat(cos(a)) * size, y: at.y + CGFloat(sin(a)) * size)
                 if i == 0 { p.move(to: q) } else { p.addLine(to: q) }
             }
             p.closeSubpath()
@@ -431,7 +431,7 @@ struct BoardPainter {
         inner.fill(pentagon(c, r * 0.36, spin), with: .color(Color(hex: 0x15171C)))
         for i in 0..<5 {
             let a = spin + Double(i) * 2 * .pi / 5 - .pi / 2
-            inner.fill(pentagon(CGPoint(x: c.x + cos(a) * r * 0.95, y: c.y + sin(a) * r * 0.95), r * 0.3, spin + .pi / 5), with: .color(Color(hex: 0x15171C)))
+            inner.fill(pentagon(CGPoint(x: c.x + CGFloat(cos(a)) * r * 0.95, y: c.y + CGFloat(sin(a)) * r * 0.95), r * 0.3, spin + .pi / 5), with: .color(Color(hex: 0x15171C)))
         }
         ctx.stroke(e, with: .color(.black.opacity(0.55)), lineWidth: 0.8 * u)
     }
