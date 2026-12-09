@@ -171,6 +171,7 @@ struct MainTabs: View {
     @State private var demoDone = DebugRoute.parts == ["done", "demo"]
     /// test builds: `-route paywall` shows the paywall over the app (it is off while the app is free)
     @State private var demoPaywall = DebugRoute.parts.first == "paywall"
+    @State private var lang = LangState.shared
     @State private var tab: AppTab = {
         switch DebugRoute.parts.first {
         case "tab": return ["home": .home, "training": .training, "sessions": .training, "film": .film, "nutrition": .nutrition, "stats": .profile, "card": .profile, "profile": .profile][DebugRoute.parts[safe: 1] ?? ""] ?? .training
@@ -183,18 +184,22 @@ struct MainTabs: View {
     var body: some View {
         TabView(selection: $tab) {
             HomeTab()
+                .id(lang.code)
                 .duoColumn()
                 .tabItem { Label("Home", systemImage: "house.fill") }
                 .tag(AppTab.home)
             TrainingTab()
+                .id(lang.code)
                 .duoColumn()
                 .tabItem { Label("Training", systemImage: "figure.soccer") }
                 .tag(AppTab.training)
             FilmTab()
+                .id(lang.code)
                 .duoColumn()
                 .tabItem { Label("Film", systemImage: "play.rectangle.fill") }
                 .tag(AppTab.film)
             NutritionTab()
+                .id(lang.code)
                 .duoColumn()
                 .tabItem { Label("Nutrition", systemImage: "fork.knife") }
                 .tag(AppTab.nutrition)

@@ -251,7 +251,7 @@ struct LanguageStep: View {
     @State private var lang = LangState.shared
 
     var body: some View {
-        OBShell(ctx: ctx, title: "Choose your language", showsBack: false, sub: Text("You can change it any time in your iPhone's Settings.")) {
+        OBShell(ctx: ctx, title: "Choose your language", showsBack: false, sub: Text("You can change it any time in the app's Settings.")) {
             Options(options: Lang.all.map(\.name), value: Lang.all.first { $0.code == lang.code }?.name,
                     icon: { name in AnyView(Text(verbatim: flag(name)).font(.system(size: 26))) }) { name in
                 guard let c = Lang.all.first(where: { $0.name == name })?.code else { return }

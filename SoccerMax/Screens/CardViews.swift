@@ -295,6 +295,8 @@ struct SettingsView: View {
     @State private var remindersBlocked = false
     /// The toggle flips at once; rolled back if iOS says no.
     @State private var remindersOn = false
+    /// read here so the page redraws the moment a new language is picked below
+    @State private var lang = LangState.shared
     private let pay = Purchases.shared
 
     static let positions = ["GK", "CB", "LB", "RB", "LWB", "RWB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST"]
@@ -342,12 +344,27 @@ struct SettingsView: View {
                         }
                     }
                     line
+                    // the routine can change after onboarding: a new number of days = new rest days, a new plan,
+                    // new reminders and new fuel targets (2026-12-09, user)
+                    pick("calendar", "Training days", a.trainDays, ["1-2 days", "3-4 days", "5-6 days", "Every day"]) {
+                        store.answers.trainDays = $0
+                        Lab.shared.body.trainingDays = store.answers.trainingDaysPerWeek
+                        Task { await Reminders.refresh(store) }
+                    }
+                    line
                     SettingRow(icon: "bell.fill", title: "Training reminders") {
                         Toggle("", isOn: Binding(get: { remindersOn }, set: { on in remindersOn = on; Task { await setReminders(on) } }))
                             .labelsHidden().tint(C.brand)
                     }
                 }
                 group("APP") {
+                    // the same choice as the first onboarding page, any time (2026-12-09, user)
+                    pick("globe", "Language", Lang.all.first { $0.code == lang.code }?.name, Lang.all.map(\.name)) { name in
+                        guard let c = Lang.all.first(where: { $0.name == name })?.code else { return }
+                        Lang.use(c)
+                        Task { await Reminders.refresh(store) }   // Socco's next messages in the new language
+                    }
+                    line
                     SettingRow(icon: "iphone.radiowaves.left.and.right", title: "Haptics") {
                         Toggle("", isOn: $haptics).labelsHidden().tint(C.brand)
                     }

@@ -167,4 +167,12 @@ UI = {
         "Exercícios nível %lld · Físico nível %lld"),
     "Animation of the drill": ("Animation der Übung", "Animación del ejercicio", "Animation de l'exercice", "Animazione dell'esercizio", "Animatie van de oefening", "Animação do exercício"),
     "Pitch": ("Spielfeld", "Campo", "Terrain", "Campo", "Veld", "Campo"),
+    "Language": ("Sprache", "Idioma", "Langue", "Lingua", "Taal", "Idioma"),
+    "You can change it any time in the app's Settings.": (
+        "Du kannst sie jederzeit in den Einstellungen der App ändern.",
+        "Puedes cambiarlo cuando quieras en los Ajustes de la app.",
+        "Tu peux la changer à tout moment dans les Réglages de l'app.",
+        "Puoi cambiarla quando vuoi nelle Impostazioni dell'app.",
+        "Je kunt het altijd wijzigen in de instellingen van de app.",
+        "Você pode mudar quando quiser nos Ajustes do app."),
 }

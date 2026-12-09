@@ -34,6 +34,7 @@ struct ProfileTab: View {
     @State private var showBadges = false
     @State private var showYear = false
     @State private var showStreak = false
+    @State private var lang = LangState.shared
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -58,6 +59,7 @@ struct ProfileTab: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 30)
             }
+            .id(lang.code)   // a new language (Settings) redraws this page; the open Settings page stays open
             .defaultScrollAnchor(DebugRoute.parts.contains("bottom") ? .bottom : .top)
             .tabRoot("Profile")
             .page()
