@@ -80,6 +80,8 @@ jobs:
           for b in builds:
               if b["attributes"]["processingState"] == "VALID" and b["id"] not in have:
                   res = call("POST", f"/v1/betaGroups/{INTERNAL}/relationships/builds", {"data": [{"type": "builds", "id": b["id"]}]})
+                  if res[0] == 404:   # a fresh build can be unknown to the group endpoint for a while; add it from the build's side
+                      res = call("POST", f"/v1/builds/{b['id']}/relationships/betaGroups", {"data": [{"type": "betaGroups", "id": INTERNAL}]})
                   print(f"build {b['attributes']['version']} -> internal testers:", res[0], "" if res[0] in (200, 201, 204) else res[1])
           s, ig = call("GET", f"/v1/betaGroups/{INTERNAL}")
           if isinstance(ig, dict): print("internal group:", {k: ig["data"]["attributes"].get(k) for k in ("name", "isInternalGroup", "hasAccessToAllBuilds")})
