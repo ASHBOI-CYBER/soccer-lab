@@ -1,5 +1,5 @@
 # Fills the App Store page for version 2.0 from appstore/listing.json and appstore/screenshots (scripts/appstore_page.py).
-# mode=check only prints what is there; mode=apply writes it. It never submits for review.
+# mode=check only prints what is there; mode=apply writes it; submit=yes then sends it to App Store review.
 name: App Store page
 
 on:
@@ -17,6 +17,14 @@ on:
         description: "Upload the screenshots too (yes / no)"
         required: false
         default: "yes"
+      version:
+        description: "App Store version to fill (empty = 2.0)"
+        required: false
+        default: ""
+      submit:
+        description: "yes = send the version to App Store review after filling it (apply mode only)"
+        required: false
+        default: ""
 
 jobs:
   page:
@@ -32,6 +40,8 @@ jobs:
           MODE: ${{ inputs.mode }}
           BUILD: ${{ inputs.build }}
           SHOTS: ${{ inputs.shots }}
+          VERSION: ${{ inputs.version }}
+          SUBMIT: ${{ inputs.submit }}
         run: |
           python3 -m pip install --quiet pyjwt cryptography
           python3 scripts/appstore_page.py

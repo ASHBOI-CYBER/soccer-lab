@@ -6,13 +6,14 @@ Run by .github/workflows/appstore-page.yml. MODE=check only prints what is there
   - the review notes (no demo account: the app uses Sign in with Apple)
   - the newest processed build, attached to the version
   - the iPhone 6.9" screenshots (the old set is replaced)
-It never submits for review: a person presses Submit in App Store Connect.
+It submits for review only when SUBMIT=yes (2026-12-10: 2.1 is sent by the workflow; Apple then reviews it).
+A new version starts with the last version's screenshots; they are kept unless new ones are uploaded (SHOTS=yes).
 """
 import hashlib, json, os, sys, time, urllib.request, urllib.error
 import jwt
 
 APP = "6814847450"
-VERSION = "2.0"
+VERSION = os.environ.get("VERSION", "").strip() or "2.0"
 MODE = os.environ.get("MODE", "check")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = json.load(open(os.path.join(HERE, "appstore", "listing.json"), encoding="utf-8"))
@@ -141,8 +142,9 @@ if en:
         n = len(st.get("relationships", {}).get("appScreenshots", {}).get("data", []))
         print("  screenshot set", st["attributes"]["screenshotDisplayType"], n, "images")
     DISPLAY = "APP_IPHONE_67"
-    if editable and MODE == "apply":
-        # screenshot sets carried over from the old app (other sizes): the 6.9-inch set is used for every iPhone
+    if editable and MODE == "apply" and os.environ.get("SHOTS", "yes") == "yes":
+        # screenshot sets carried over from the old app (other sizes): the 6.9-inch set is used for every iPhone.
+        # Only when new ones go up: without SHOTS the carried-over set is the page's only screenshots.
         for old in [x for x in sets if x["attributes"]["screenshotDisplayType"] != DISPLAY]:
             say("remove the old " + old["attributes"]["screenshotDisplayType"] + " screenshots",
                 call("DELETE", f"/v1/appScreenshotSets/{old['id']}")[0])
@@ -179,4 +181,26 @@ if en:
                 s, r = call("PATCH", f"/v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
                             "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
                 say(f"upload {name}", s, r)
+
+# ---- send it to Apple (SUBMIT=yes, apply mode only)
+if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
+    s, cur = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
+    if not (s == 200 and isinstance(cur, dict) and cur.get("data")):
+        sys.exit("no build attached: not submitting")
+    s, d = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW")
+    sub = (d.get("data") or [None])[0] if s == 200 and isinstance(d, dict) else None
+    if sub is None:
+        s, r = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                    "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})
+        if not say("open a review submission", s, r):
+            sys.exit(1)
+        sub = r["data"]
+    s, r = call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
+                "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    say(f"add version {VERSION} to it", s, r)
+    s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                "attributes": {"submitted": True}}})
+    if not say(f"SUBMIT version {VERSION} for App Store review", s, r):
+        sys.exit(1)
 print("done (" + MODE + ")")
