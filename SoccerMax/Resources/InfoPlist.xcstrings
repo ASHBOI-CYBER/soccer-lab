@@ -11,6 +11,12 @@
             "value": "Mach ein Foto deiner Mahlzeit, damit der Food-Scan Kalorien und Eiweiß zählen kann. Das Foto wird nicht gespeichert."
           }
         },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a photo of your meal so the food scan can count its calories and protein. The photo isn't kept."
+          }
+        },
         "es": {
           "stringUnit": {
             "state": "translated",
@@ -51,6 +57,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Miss die Strecke, das Tempo und die Route deiner Läufe, auch bei ausgeschaltetem Bildschirm. Deine Laufroute bleibt auf deinem Handy."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure the distance, pace and route of your runs, including while the screen is off. Your run route stays on your phone."
           }
         },
         "es": {

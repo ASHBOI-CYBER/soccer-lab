@@ -164,6 +164,22 @@ jobs:
             archive 2>&1 | tee archive.log | grep -E "error:|warning: unre|ARCHIVE|^\*\*" || true
           test -d "$RUNNER_TEMP/SoccerMax.xcarchive"
 
+      # App Review rejects a build whose permission texts are only key names (2.1, 2026-12-11: InfoPlist.xcstrings had
+      # no English, so the English prompt read "NSCameraUsageDescription"). Every language's prompt is checked here.
+      - name: Check the permission texts
+        run: |
+          APP="$RUNNER_TEMP/SoccerMax.xcarchive/Products/Applications/SoccerMax.app"
+          bad=0
+          for f in "$APP/Info.plist" "$APP"/*.lproj/InfoPlist.strings; do
+            [ -f "$f" ] || continue
+            for k in NSCameraUsageDescription NSLocationWhenInUseUsageDescription NSPhotoLibraryUsageDescription NSMicrophoneUsageDescription; do
+              v=$(plutil -extract "$k" raw -o - "$f" 2>/dev/null) || continue
+              echo "$(basename "$(dirname "$f")")/$(basename "$f") $k: $v"
+              if [ "$v" = "$k" ] || [ ${#v} -lt 20 ]; then echo "::error::$f: $k is '$v'"; bad=1; fi
+            done
+          done
+          exit $bad
+
       - name: Export the .ipa
         run: |
           set -o pipefail
