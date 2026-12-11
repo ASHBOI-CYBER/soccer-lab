@@ -187,7 +187,7 @@ if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
     s, cur = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
     if not (s == 200 and isinstance(cur, dict) and cur.get("data")):
         sys.exit("no build attached: not submitting")
-    s, d = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW")
+    s, d = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES")
     sub = (d.get("data") or [None])[0] if s == 200 and isinstance(d, dict) else None
     if sub is None:
         s, r = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
@@ -198,7 +198,8 @@ if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
     s, r = call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
                 "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
                 "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
-    say(f"add version {VERSION} to it", s, r)
+    # a rejected submission (UNRESOLVED_ISSUES) already holds the version: Apple answers 409 and we resubmit it as is
+    print(("OK   " if s in (200, 201) else "NOTE ") + f"add version {VERSION} to submission ({sub['attributes'].get('state', 'new')}): {s}")
     s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
                 "attributes": {"submitted": True}}})
     if not say(f"SUBMIT version {VERSION} for App Store review", s, r):
