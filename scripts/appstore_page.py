@@ -71,9 +71,25 @@ if ver is None:
             sys.exit(1)
         ver = r["data"]
 editable = ver is not None and ver["attributes"]["appStoreState"] in (
-    "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")
+    "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY", "READY_FOR_REVIEW")
 if ver is not None and not editable:
     print("version", VERSION, "is", ver["attributes"]["appStoreState"], "- it can't be edited in this state")
+
+# ---- CANCEL=yes: pull the version back out of review (a wrong build went in), so it can be edited and sent again
+if MODE == "apply" and os.environ.get("CANCEL", "") == "yes" and ver is not None:
+    s, d = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES,READY_FOR_REVIEW")
+    for sub in (d.get("data") or []) if s == 200 and isinstance(d, dict) else []:
+        s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"canceled": True}}})
+        say(f"cancel review submission ({sub['attributes'].get('state')})", s, r)
+    for _ in range(12):   # cancelling takes Apple a moment
+        time.sleep(10)
+        s, v = call("GET", f"/v1/appStoreVersions/{ver['id']}")
+        if s == 200 and v["data"]["attributes"]["appStoreState"] not in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            ver = v["data"]
+            break
+    print("version", VERSION, "now", ver["attributes"]["appStoreState"])
+    editable = ver["attributes"]["appStoreState"] in (
+        "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY", "READY_FOR_REVIEW")
 
 # ---- name, subtitle, privacy policy (app info)
 s, d = call("GET", f"/v1/apps/{APP}/appInfos")
@@ -187,6 +203,9 @@ if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
     s, cur = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
     if not (s == 200 and isinstance(cur, dict) and cur.get("data")):
         sys.exit("no build attached: not submitting")
+    want_b = os.environ.get("BUILD", "").strip()
+    if want_b and cur["data"]["attributes"]["version"] != want_b:
+        sys.exit(f"build {cur['data']['attributes']['version']} is attached, not {want_b}: not submitting")
     s, d = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES")
     sub = (d.get("data") or [None])[0] if s == 200 and isinstance(d, dict) else None
     if sub is None:

@@ -25,6 +25,10 @@ on:
         description: "yes = send the version to App Store review after filling it (apply mode only)"
         required: false
         default: ""
+      cancel:
+        description: "yes = first pull the version out of review (apply mode only)"
+        required: false
+        default: ""
 
 jobs:
   page:
@@ -42,6 +46,7 @@ jobs:
           SHOTS: ${{ inputs.shots }}
           VERSION: ${{ inputs.version }}
           SUBMIT: ${{ inputs.submit }}
+          CANCEL: ${{ inputs.cancel }}
         run: |
           python3 -m pip install --quiet pyjwt cryptography
           python3 scripts/appstore_page.py
