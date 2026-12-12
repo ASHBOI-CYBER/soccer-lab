@@ -41,6 +41,7 @@ struct PaywallView: View {
                     .onAppear {
                         PostHogSDK.shared.capture("paywall_viewed", properties: ["paywall": "revenuecat", "offering": o.identifier])
                         QuickActions.shared.paywallSeen()
+                        Reminders.paywallSeen()
                     }
                     .onChange(of: pay.hasAccess) { _, has in if has { finish() } }
             } else {
@@ -67,6 +68,8 @@ struct SoccerMaxPaywall: View {
     @State private var joining = false
     /// Apple's own code sheet (App Store offer codes, e.g. the creators' free month; 2026-11-17)
     @State private var redeeming = false
+    /// "Have a code?" -> creator code or App Store code (2026-12-12)
+    @State private var askCode = false
     @State private var team = Team.shared
     @State private var pay = Purchases.shared
     /// The features, kept off the one-screen page ? the big shiny SEE ALL FEATURES opens them full screen (2026-10-30).
@@ -80,21 +83,28 @@ struct SoccerMaxPaywall: View {
         let a = store.answers
         // v2 (SOCCER LAB, 2026-11-14): black and blue like the rest of the app, and only what the app really has
         ScrollView {
-            VStack(spacing: 14) {
+            // 2026-12-12 (user: "payment options are really down, we have to scroll"): tighter, and the plans come
+            // straight after the graph so they're on the first screen; the timeline and rating move below them.
+            VStack(spacing: 12) {
                 headline(a)
                 outcomes(a)
                 growth(a)
-                timeline
-                rating
                 plans
-                if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays) }
                 trust
+                if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays) }
+                timeline.padding(.top, 6)
+                rating
             }
             .padding(.horizontal, 20)
-            .padding(.top, 12)
+            .padding(.top, 6)
             .padding(.bottom, 12)
         }
         .scrollIndicators(.hidden)
+        .confirmationDialog("Have a code?", isPresented: $askCode, titleVisibility: .visible) {
+            Button("Creator code") { joining = true }
+            Button("App Store code") { redeeming = true }
+            Button("Cancel", role: .cancel) {}
+        }
         .offerCodeRedemption(isPresented: $redeeming) { _ in
             Task { await pay.restore(); if pay.hasAccess { finish() } }
         }
@@ -108,25 +118,24 @@ struct SoccerMaxPaywall: View {
                 }
                 .buttonStyle(.gameLarge(.brand, feel: .kick))
                 .disabled(pay.busy)
-                HStack(spacing: 8) {
+                HStack(spacing: 7) {
                     Link("Privacy Policy", destination: Legal.privacy)
                     Text("·").foregroundStyle(C.muted)
                     Link("Terms of Service", destination: Legal.terms)
                     Text("·").foregroundStyle(C.muted)
                     Button("Restore") { Task { await pay.restore(); if pay.hasAccess { finish() } } }
-                }
-                .font(F.round(14, .semibold)).foregroundStyle(C.creme2)
-                .lineLimit(1).minimumScaleFactor(0.8)
-                // the two codes, as buttons you can see (2026-11-18): a creator's 6 digits, and Apple's own offer code
-                HStack(spacing: 8) {
-                    if let name = team.creatorName {
-                        CodeChip(icon: "checkmark.seal.fill", text: String(localized: "Supporting \(name)"), on: true) { joining = true }
-                    } else if let c = team.pendingCode {
-                        CodeChip(icon: "ticket.fill", text: String(localized: "Use code \(c)"), on: true) { joining = true }
-                    } else {
-                        CodeChip(icon: "ticket.fill", text: "Creator code", on: false) { joining = true }
+                    if team.creatorName == nil && team.pendingCode == nil {
+                        Text("·").foregroundStyle(C.muted)
+                        Button("Have a code?") { askCode = true }
                     }
-                    CodeChip(icon: "gift.fill", text: "App Store code", on: false) { redeeming = true }
+                }
+                .font(F.round(13, .semibold)).foregroundStyle(C.creme2)
+                .lineLimit(1).minimumScaleFactor(0.7)
+                // a code already in use stays in sight (2026-11-18); otherwise "Have a code?" asks which kind (2026-12-12)
+                if let name = team.creatorName {
+                    CodeChip(icon: "checkmark.seal.fill", text: String(localized: "Supporting \(name)"), on: true) { joining = true }
+                } else if let c = team.pendingCode {
+                    CodeChip(icon: "ticket.fill", text: String(localized: "Use code \(c)"), on: true) { joining = true }
                 }
                 Text(fine).font(F.round(12)).foregroundStyle(C.muted).multilineTextAlignment(.center)
             }
@@ -140,6 +149,7 @@ struct SoccerMaxPaywall: View {
             if DebugRoute.parts.contains("code") { joining = true }            // sim.sh paywall:code
             #endif
             QuickActions.shared.paywallSeen()   // from now on, holding the icon shows the 40% OFF offer
+            Reminders.paywallSeen()             // starts the plan-waiting reminders' clock (Data/Reminders.swift)
         }
         .onChange(of: pay.hasAccess) { _, has in if has { finish() } }
         .task { await pay.load(); await pay.checkTrial() }
@@ -178,16 +188,16 @@ struct SoccerMaxPaywall: View {
         let first = a.improve?.first.map { lower(tr($0)) }
         let sub = first.map { String(localized: "You said \($0) comes first, so it's in your sessions every week.") }
             ?? String(localized: "Every skill you want can be trained.")
-        return VStack(spacing: 10) {
+        return VStack(spacing: 7) {
             Label(eyebrow(a), systemImage: "bolt.fill")
                 .font(F.round(13, .heavy)).kerning(2).foregroundStyle(C.brandHi)
                 .lineLimit(1).minimumScaleFactor(0.7)
             title
-                .font(.system(size: 27, weight: .heavy))
+                .font(.system(size: 25, weight: .heavy))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: sub)
-                .font(F.round(15, .medium)).foregroundStyle(C.muted)
+                .font(F.round(14, .medium)).foregroundStyle(C.muted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -211,58 +221,30 @@ struct SoccerMaxPaywall: View {
         case "No team": fourth = String(localized: "Walk into trials ready")
         default: fourth = String(localized: "Stand out every time you play")
         }
-        let rows: [(String, Color, String)] = [
-            ("flame.fill", Color(hex: 0xFF9F43), String(localized: "Walk into every match ready")),
-            ("shield.lefthalf.filled", C.brandHi, String(localized: "Become the \(tr(role)) your team relies on")),
-            ("bolt.fill", Color(hex: 0xF5C542), third),
-            ("trophy.fill", C.gold, fourth),
+        let rows: [(String, String)] = [
+            ("🔥", String(localized: "Walk into every match ready")),
+            ("🛡️", String(localized: "Become the \(tr(role)) your team relies on")),
+            ("🚀", third),
+            ("🏆", fourth),
         ]
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 8) {
             ForEach(rows.indices, id: \.self) { i in
-                HStack(spacing: 14) {
-                    Image(systemName: rows[i].0).font(.system(size: 18, weight: .bold)).foregroundStyle(rows[i].1)
-                        .frame(width: 30)
-                    Text(rows[i].2).font(F.round(16, .semibold)).foregroundStyle(C.creme)
+                HStack(spacing: 12) {
+                    Text(verbatim: rows[i].0).font(.system(size: 21)).frame(width: 30)
+                        .accessibilityHidden(true)
+                    Text(verbatim: rows[i].1).font(F.round(16, .semibold)).foregroundStyle(C.creme)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                 }
             }
         }
-        .padding(.horizontal, 6)
+        .padding(.horizontal, 4)
     }
 
     /// A picture of training steadily with a plan vs on your own. An illustration, and it says so.
+    /// 2026-12-12: the lines draw themselves left to right when the paywall opens.
     private func growth(_ a: Answers) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            (Text("YOUR PATH · ").foregroundStyle(C.muted) + Text("NEXT 5 WEEKS").foregroundStyle(C.brandHi))
-                .font(F.round(12, .heavy)).kerning(2)
-            Canvas { ctx, size in
-                var with = Path(), without = Path()
-                for i in 0...40 {
-                    let x = Double(i) / 40
-                    let up = 0.88 - 0.72 * (x + 0.06 * sin(x * 9) * x)
-                    let flat = 0.88 - 0.22 * x
-                    let a = CGPoint(x: x * size.width, y: up * size.height), b = CGPoint(x: x * size.width, y: flat * size.height)
-                    if i == 0 { with.move(to: a); without.move(to: b) } else { with.addLine(to: a); without.addLine(to: b) }
-                }
-                ctx.stroke(without, with: .color(C.muted.opacity(0.7)), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [6, 6]))
-                ctx.stroke(with, with: .color(C.brand), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
-            }
-            .frame(height: 62)
-            HStack(spacing: 14) {
-                Label("With Soccer Lab", systemImage: "circle.fill").foregroundStyle(C.creme2)
-                Label("Training alone", systemImage: "circle.fill").foregroundStyle(C.muted)
-                Spacer(minLength: 0)
-                Text("\(a.trainingDaysPerWeek) days/week").foregroundStyle(C.muted)
-            }
-            .font(F.round(12, .semibold))
-            .labelStyle(LegendDot())
-            Text("An illustration of steady training with a plan, not a promise.")
-                .font(F.round(10, .medium)).foregroundStyle(C.char600)
-        }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(C.char800)
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line, lineWidth: 1)))
+        PaywallGrowth(days: a.trainingDaysPerWeek)
     }
 
     /// Today -> week 1 -> the end of the first block: what happens when.
@@ -878,6 +860,80 @@ enum PayGlyph {
     }
 }
 
+/// The paywall's 5-week picture: both lines draw left to right, the area under ours fills in, and a glowing dot lands
+/// on the end. Plays once each time the paywall opens.
+private struct PaywallGrowth: View {
+    let days: Int
+    @State private var drawn = false
+    @State private var landed = false
+    @State private var pulse = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            (Text("YOUR PATH · ").foregroundStyle(C.muted) + Text("NEXT 5 WEEKS").foregroundStyle(C.brandHi))
+                .font(F.round(12, .heavy)).kerning(2)
+            GeometryReader { geo in
+                let end = GrowthLine.point(steep: true, x: 1, in: CGRect(origin: .zero, size: geo.size))
+                ZStack(alignment: .topLeading) {
+                    GrowthArea()
+                        .fill(LinearGradient(colors: [C.brand.opacity(0.35), C.brand.opacity(0)], startPoint: .top, endPoint: .bottom))
+                        .mask(alignment: .leading) {
+                            Rectangle().frame(width: drawn ? geo.size.width : 0)
+                        }
+                    GrowthLine(steep: false).trim(from: 0, to: drawn ? 1 : 0)
+                        .stroke(C.muted.opacity(0.7), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [6, 6]))
+                    GrowthLine(steep: true).trim(from: 0, to: drawn ? 1 : 0)
+                        .stroke(LinearGradient(colors: [C.brand, C.brandHi], startPoint: .leading, endPoint: .trailing),
+                                style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+                        .shadow(color: C.brand.opacity(0.7), radius: 6)
+                    Circle().fill(C.brandHi.opacity(0.3)).frame(width: 22, height: 22)
+                        .scaleEffect(pulse ? 1.35 : 0.8).opacity(landed ? 1 : 0)
+                        .position(end)
+                    Circle().fill(C.brandHi).frame(width: 10, height: 10)
+                        .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                        .scaleEffect(landed ? 1 : 0.1).opacity(landed ? 1 : 0)
+                        .position(end)
+                }
+            }
+            .frame(height: 74)
+            HStack(spacing: 14) {
+                Label("With Soccer Lab", systemImage: "circle.fill").foregroundStyle(C.creme2)
+                Label("Training alone", systemImage: "circle.fill").foregroundStyle(C.muted)
+                Spacer(minLength: 0)
+                Text("\(days) days/week").foregroundStyle(C.muted)
+            }
+            .font(F.round(12, .semibold))
+            .labelStyle(LegendDot())
+            Text("An illustration of steady training with a plan, not a promise.")
+                .font(F.round(10, .medium)).foregroundStyle(C.char600)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(C.char800)
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line, lineWidth: 1)))
+        .accessibilityElement(children: .combine)
+        .onAppear {
+            drawn = false; landed = false; pulse = false
+            withAnimation(.easeInOut(duration: 1.6).delay(0.35)) { drawn = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.9) {
+                Haptics.play(.land)
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.55)) { landed = true }
+                withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { pulse = true }
+            }
+        }
+    }
+}
+
+/// The area under the steep growth line, down to the bottom of the chart.
+private struct GrowthArea: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = GrowthLine(steep: true).path(in: r)
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+        p.closeSubpath()
+        return p
+    }
+}
+
 /// A small coloured dot in front of a chart legend line.
 private struct LegendDot: LabelStyle {
     func makeBody(configuration: LabelStyleConfiguration) -> some View {
@@ -902,17 +958,17 @@ private struct DayTile: View {
 
     var body: some View {
         Button(action: pick) {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(name).font(.system(size: 20, weight: .heavy)).foregroundStyle(C.creme)
+                    Text(name).font(.system(size: 19, weight: .heavy)).foregroundStyle(C.creme)
                     Spacer(minLength: 4)
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 24, weight: .semibold)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                (Text(perDay).font(.system(size: 30, weight: .heavy)).foregroundStyle(on ? C.brandHi : C.creme)
+                (Text(perDay).font(.system(size: 28, weight: .heavy)).foregroundStyle(on ? C.brandHi : C.creme)
                  + Text(" /day").font(F.round(15, .semibold)).foregroundStyle(C.muted))
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(line).font(F.round(22, .heavy)).foregroundStyle(C.creme)
+                Text(line).font(F.round(19, .heavy)).foregroundStyle(C.creme)
                     .lineLimit(1).minimumScaleFactor(0.7)
                 if let billed {
                     (Text(billed).font(F.round(13, .semibold)).foregroundStyle(C.muted)
@@ -920,8 +976,8 @@ private struct DayTile: View {
                         .lineLimit(1).minimumScaleFactor(0.6)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 140, alignment: .topLeading)
-            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 116, alignment: .topLeading)
+            .padding(13)
             .background(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .fill(on ? AnyShapeStyle(LinearGradient(colors: [C.brand.opacity(0.22), C.char800], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(C.char800))

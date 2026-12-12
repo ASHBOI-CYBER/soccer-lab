@@ -6,6 +6,9 @@
 //                     for the weekly check-in instead. Lines rotate by date (Socco below), so they don't repeat daily.
 //   2. STREAK         the evening before the streak goes out (AirStreak.deadline), if today hasn't counted yet.
 //   3. FREE TRIAL     a day before an Apple free trial turns into the first payment.
+//   4. PLAN WAITING   (2026-12-12) finished onboarding, saw the paywall, didn't subscribe: Socco reminds them their plan
+//                     is ready, 5 times over a week after the first paywall view (2 h, then days 1, 2, 4, 7 at 17:30),
+//                     then never again. Only with the reminders they switched on in onboarding. No prices, no offers.
 // The list is rebuilt every time the app opens or closes (`refresh`), so it always matches the plan and the streak.
 // iOS keeps at most 64 pending notifications per app; this schedules at most 30.
 import UIKit
@@ -14,7 +17,14 @@ import UserNotifications
 enum Reminders {
     private static let dayCount = 14
     private static var ids: [String] {
-        (0..<dayCount).map { "train-\($0)" } + (0..<dayCount).map { "match-\($0)" } + ["streak-end", "trial-end"]
+        (0..<dayCount).map { "train-\($0)" } + (0..<dayCount).map { "match-\($0)" } + ["streak-end", "trial-end"] + (0..<waitCount).map { "plan-wait-\($0)" }
+    }
+    private static let waitCount = 5
+    private static let paywallKey = "sm.paywall.first"
+
+    /// The first time any paywall showed (the clock for the plan-waiting reminders).
+    static func paywallSeen() {
+        if UserDefaults.standard.object(forKey: paywallKey) == nil { UserDefaults.standard.set(Date(), forKey: paywallKey) }
     }
 
     /// Asks iOS (the system prompt only ever shows once) and schedules. false = not allowed.
@@ -47,6 +57,27 @@ enum Reminders {
         let a = store.answers
         let cal = Calendar.current
         let now = Date()
+
+        // 4. onboarded but never subscribed: their sessions are locked, so the plan-waiting nudges replace the rest
+        if store.onboarded, !Purchases.shared.hasAccess {
+            if let first = UserDefaults.standard.object(forKey: paywallKey) as? Date {
+                let focus = LabPlan.weekFocus(a)
+                for i in 0..<waitCount {
+                    let at: Date?
+                    if i == 0 {
+                        at = first.addingTimeInterval(2 * 3600)
+                    } else {
+                        let day = [1, 2, 4, 7][i - 1]
+                        at = cal.date(byAdding: .day, value: day, to: cal.startOfDay(for: first))
+                            .flatMap { cal.date(bySettingHour: 17, minute: 30, second: 0, of: $0) }
+                    }
+                    guard let at, at > now else { continue }
+                    let (t, b) = Socco.waiting(a.firstName, focus, i)
+                    await add("plan-wait-\(i)", at: at, title: t, body: b)
+                }
+            }
+            return
+        }
 
         // 1. one Socco message a day (2026-12-07): the training day's session at 5 PM, a rest-day line at 11 AM, the
         //    match-day note at 9 AM; on the first day of a new week, the check-in. Never more than one a day.
@@ -128,6 +159,23 @@ enum Reminders {
 enum Socco {
     /// A number for the day (the same all day).
     static func seed(_ d: Date) -> Int { Calendar.current.ordinality(of: .day, in: .era, for: d) ?? 0 }
+
+    /// The plan is built but they haven't started (onboarded, no subscription). In order, one each time.
+    static func waiting(_ name: String, _ focus: String, _ n: Int) -> (String, String) {
+        let lines: [(String, String)] = [
+            (String(localized: "Your plan is ready, \(name) ⚽"),
+             String(localized: "Day 1 is \(focus). I've set up the cones. Tap to start.")),
+            (String(localized: "Socco here, \(name) 👋"),
+             String(localized: "Your first \(focus) session is still waiting. Today's a good day to start.")),
+            (String(localized: "Your plan misses you"),
+             String(localized: "Every session is built for your position. Ready when you are, \(name).")),
+            (String(localized: "I saved your plan, \(name)"),
+             String(localized: "Your days, your space, your goals. It's all still here. Come and start it.")),
+            (String(localized: "One last nudge from me"),
+             String(localized: "Your plan is still here, \(name). After this I'll stop asking. Promise.")),
+        ]
+        return lines[min(n, lines.count - 1)]
+    }
 
     static func training(_ name: String, _ title: String, _ minutes: Int, _ count: Int, _ n: Int) -> (String, String) {
         let lines: [(String, String)] = [

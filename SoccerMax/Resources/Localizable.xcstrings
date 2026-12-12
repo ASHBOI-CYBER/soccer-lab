@@ -42413,6 +42413,46 @@
         }
       }
     },
+    "Day 1 is %@. I've set up the cones. Tap to start.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag 1 ist %@. Die Hütchen stehen schon. Tipp zum Starten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El día 1 es %@. Ya puse los conos. Toca para empezar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jour 1, c'est %@. J'ai déjà posé les plots. Touche pour commencer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il giorno 1 è %@. Ho già messo i coni. Tocca per iniziare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dag 1 is %@. De pionnen staan al klaar. Tik om te starten."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dia 1 é %@. Já coloquei os cones. Toque para começar."
+          }
+        }
+      }
+    },
     "Day streak": {
       "localizations": {
         "de": {
@@ -54489,6 +54529,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogni passaggio di prima: senza fermare il pallone."
+          }
+        }
+      }
+    },
+    "Every session is built for your position. Ready when you are, %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Einheit ist für deine Position gemacht. Bereit, wenn du es bist, %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada sesión está hecha para tu posición. Listo cuando tú lo estés, %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque séance est faite pour ton poste. Prêt quand tu l'es, %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni sessione è fatta per il tuo ruolo. Pronto quando lo sei tu, %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke training is gemaakt voor jouw positie. Klaar wanneer jij het bent, %@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada sessão é feita para a sua posição. Pronto quando você estiver, %@."
           }
         }
       }
@@ -71609,6 +71689,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le leggo tutte."
+          }
+        }
+      }
+    },
+    "I saved your plan, %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich habe deinen Plan gespeichert, %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardé tu plan, %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J'ai gardé ton plan, %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ho salvato il tuo piano, %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb je plan bewaard, %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardei seu plano, %@"
           }
         }
       }
@@ -98713,6 +98833,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un bicchiere durante il riscaldamento, a sorsi."
+          }
+        }
+      }
+    },
+    "One last nudge from me": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein letzter Schubs von mir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un último empujón de mi parte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dernier petit coup de pouce"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un'ultima spintarella da parte mia"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog één laatste duwtje van mij"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um último empurrãozinho meu"
           }
         }
       }
@@ -168413,6 +168573,46 @@
         }
       }
     },
+    "Your days, your space, your goals. It's all still here. Come and start it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Tage, dein Platz, deine Ziele. Alles ist noch da. Komm und starte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus días, tu espacio, tus metas. Todo sigue aquí. Ven y empieza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes jours, ton espace, tes objectifs. Tout est encore là. Viens commencer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi giorni, il tuo spazio, i tuoi obiettivi. È tutto ancora qui. Vieni a iniziare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw dagen, jouw plek, jouw doelen. Alles staat er nog. Kom en begin."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus dias, seu espaço, seus objetivos. Está tudo aqui. Venha começar."
+          }
+        }
+      }
+    },
     "Your drills are built around the way you actually play.": {
       "localizations": {
         "de": {
@@ -168529,6 +168729,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "I piedi si occupano del pallone mentre la testa è impegnata."
+          }
+        }
+      }
+    },
+    "Your first %@ session is still waiting. Today's a good day to start.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine erste Einheit %@ wartet noch. Heute ist ein guter Tag zum Starten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu primera sesión de %@ sigue esperando. Hoy es un buen día para empezar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta première séance %@ t'attend toujours. Aujourd'hui, c'est un bon jour pour commencer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua prima sessione di %@ ti aspetta ancora. Oggi è un buon giorno per iniziare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je eerste %@-training wacht nog. Vandaag is een goede dag om te beginnen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua primeira sessão de %@ ainda está esperando. Hoje é um bom dia para começar."
           }
         }
       }
@@ -169333,6 +169573,46 @@
         }
       }
     },
+    "Your plan is ready, %@ ⚽": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan ist fertig, %@ ⚽"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan está listo, %@ ⚽"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan est prêt, %@ ⚽"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano è pronto, %@ ⚽"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan staat klaar, %@ ⚽"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano está pronto, %@ ⚽"
+          }
+        }
+      }
+    },
     "Your plan is ready.": {
       "localizations": {
         "de": {
@@ -169369,6 +169649,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seu plano está pronto."
+          }
+        }
+      }
+    },
+    "Your plan is still here, %@. After this I'll stop asking. Promise.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan ist noch da, %@. Danach frage ich nicht mehr. Versprochen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan sigue aquí, %@. Después de esto dejo de insistir. Prometido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan est toujours là, %@. Après ça, j'arrête de demander. Promis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano è ancora qui, %@. Dopo questo smetto di chiedere. Promesso."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan staat er nog, %@. Hierna stop ik met vragen. Beloofd."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano ainda está aqui, %@. Depois disso eu paro de perguntar. Prometo."
           }
         }
       }

@@ -287,11 +287,15 @@ struct GrowthLine: Shape {
     func path(in r: CGRect) -> Path {
         var p = Path()
         for i in 0...40 {
-            let x = Double(i) / 40
-            let y: Double = steep ? 0.9 - 0.8 * (x + 0.05 * sin(x * 9) * x) : 0.9 - 0.25 * x
-            let pt = CGPoint(x: r.minX + CGFloat(x) * r.width, y: r.minY + CGFloat(min(1, max(0, y))) * r.height)
+            let pt = Self.point(steep: steep, x: Double(i) / 40, in: r)
             if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
         }
         return p
+    }
+
+    /// Where the line is at x (0...1) inside r.
+    static func point(steep: Bool, x: Double, in r: CGRect) -> CGPoint {
+        let y: Double = steep ? 0.9 - 0.8 * (x + 0.05 * sin(x * 9) * x) : 0.9 - 0.25 * x
+        return CGPoint(x: r.minX + CGFloat(x) * r.width, y: r.minY + CGFloat(min(1, max(0, y))) * r.height)
     }
 }
