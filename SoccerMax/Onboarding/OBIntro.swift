@@ -186,45 +186,79 @@ private struct DrawnPitch: View {
 /// Slide 1: today's session running, a rep counter ticking up.
 private struct SessionHUD: View {
     @State private var start = Date()
+    /// Real drills from the library (a Dribbling & Shooting day). Drill names stay in English, as in the app.
+    private let drills: [(String, String)] = [
+        ("Cone Slalom", "6 min"), ("Inside Outside", "5 min"), ("Speed Dribble", "6 min"),
+        ("Knock and Finish", "8 min"), ("Weak Foot Finishing", "7 min"),
+    ]
 
+    /// 2026-12-13 (client): no rep counter (that feature isn't in the app yet). Instead, what a training day looks like:
+    /// the week with its training days, then today's session ticking off drill by drill.
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.6)) { tl in
-            let ticks = Int(tl.date.timeIntervalSince(start) / 0.6)
-            let reps = ticks % 21
-            let drill = (ticks / 21) % 5 + 1
-            VStack {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Today").font(F.round(9, .bold)).foregroundStyle(C.brandHi)
-                        Text("Dribbling & Shooting").font(F.round(12, .heavy)).foregroundStyle(.white)
-                        Text("5 drills · 32 min").font(F.round(9, .semibold)).foregroundStyle(.white.opacity(0.7))
+        TimelineView(.periodic(from: .now, by: 1.1)) { tl in
+            let step = Int(tl.date.timeIntervalSince(start) / 1.1) % (drills.count + 3)
+            let done = min(step, drills.count)
+            VStack(spacing: 0) {
+                week.padding(.horizontal, 10).padding(.top, 34)
+                Spacer()
+                VStack(alignment: .leading, spacing: 7) {
+                    HStack(alignment: .firstTextBaseline) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Today").font(F.round(9, .bold)).foregroundStyle(C.brandHi)
+                            Text("Dribbling & Shooting").font(F.round(12, .heavy)).foregroundStyle(.white)
+                        }
+                        Spacer()
+                        Text("32 min").font(F.round(10, .bold)).foregroundStyle(.white.opacity(0.75))
                     }
-                    Spacer()
+                    ForEach(drills.indices, id: \.self) { i in
+                        HStack(spacing: 7) {
+                            Image(systemName: i < done ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(i < done ? C.brand : .white.opacity(0.45))
+                                .contentTransition(.symbolEffect(.replace))
+                            Text(verbatim: drills[i].0).font(F.round(10, .semibold))
+                                .foregroundStyle(.white.opacity(i < done ? 0.6 : 1))
+                                .strikethrough(i < done, color: .white.opacity(0.5))
+                            Spacer(minLength: 4)
+                            Text(verbatim: drills[i].1).font(F.round(9, .semibold)).foregroundStyle(.white.opacity(0.6))
+                        }
+                    }
+                    if done == drills.count {
+                        Label("Session done", systemImage: "flame.fill")
+                            .font(F.round(10, .heavy)).foregroundStyle(C.gold)
+                            .transition(.scale.combined(with: .opacity))
+                    }
                 }
                 .padding(10)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .padding(.horizontal, 10).padding(.top, 34)
-                Spacer()
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("\(reps)").font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                            .monospacedDigit().contentTransition(.numericText())
-                        Text("reps").font(F.round(11, .bold)).foregroundStyle(.white.opacity(0.75))
-                        Spacer()
-                        Text("Drill \(drill) of 5").font(F.round(10, .bold)).foregroundStyle(C.brandHi)
-                    }
-                    GeometryReader { g in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(.white.opacity(0.2))
-                            Capsule().fill(C.brand).frame(width: g.size.width * CGFloat((Double(drill - 1) + Double(reps) / 20) / 5))
-                        }
-                    }
-                    .frame(height: 5)
-                }
-                .padding(.horizontal, 14).padding(.bottom, 18)
+                .padding(.horizontal, 10).padding(.bottom, 14)
             }
-            .animation(.snappy, value: reps)
+            .animation(.snappy, value: done)
         }
+    }
+
+    /// Mon-Sun, training days lit (4 a week), today ringed.
+    private var week: some View {
+        let on: Set<Int> = [0, 1, 3, 5]
+        return HStack(spacing: 4) {
+            ForEach(0..<7, id: \.self) { i in
+                VStack(spacing: 3) {
+                    Text(verbatim: String(weekdayName(DAYS[i], short: true).prefix(1)))
+                        .font(F.round(8, .bold)).foregroundStyle(.white.opacity(0.7))
+                    Circle().fill(on.contains(i) ? C.brand : Color.white.opacity(0.18))
+                        .frame(width: 14, height: 14)
+                        .overlay(Circle().stroke(Color.white, lineWidth: i == 1 ? 2 : 0))
+                        .overlay {
+                            if on.contains(i) {
+                                Image(systemName: "figure.soccer").font(.system(size: 7, weight: .bold)).foregroundStyle(.white)
+                            }
+                        }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(.vertical, 7).padding(.horizontal, 6)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
