@@ -1,4 +1,10 @@
 // The onboarding flow, native: one screen per step, answers save as you go (AppStore.answers).
+// v5 (2026-12-12, user: "copy their format, our own style"): three intro slides with the app working on real footage
+// (OBIntro.swift), Socco introduces himself and asks every question (OBKit.swift `SoccoAsks`), new questions that change
+// the plan (play style, spot in the team, improve first, training weekdays, where you train, injuries; LabPlan), a
+// "why a plan" page, building + plan ready, then the consent page, the Apple account and the paywall at the very end.
+// A language chip sits top right on every page. "Where did you find us" and the food goal are gone (the Nutrition tab
+// asks the food goal on its first visit).
 // v3 (2026-11-08, user: "make it short but also optimize the app for the user's retention"): only name, position,
 // gender, strong foot ? WHAT DO YOU WANT MOST (several picks, social first) ? where did you find us ? notifications ?
 // Apple account ? an optional profile-photo popup ? the app, on the tab that matches what they want most.
@@ -13,41 +19,40 @@ import SwiftUI
 import UserNotifications
 
 enum OBStep: String, CaseIterable {
-    case language, welcome, agree, name, position, gender, foot, body, level, routine, goal, fuel, wants, source, team, notify, account, build, ready
-
-    /// The steps in order; "Join a team" only while teams are on (Nav.teamsOn).
-    static var allCases: [OBStep] {
-        [.language, .welcome, .agree, .name, .position, .gender, .foot, .body, .level, .routine, .goal, .fuel, .wants, .source, .team, .notify, .account, .build, .ready]
-            .filter { $0 != .team || TEAMS_ON }
-    }
+    case intro, meet, goal, position, foot, style, role, level, improve, name, proof, days, space, gender, body, injury,
+         notify, build, ready, agree, account
 
     /// Name shown in Settings ? Test onboarding.
     var label: String {
         switch self {
-        case .language: return "Language"
-        case .foot: return "Strong foot"
-        case .body: return "Age, height, weight"
-        case .level: return "Experience"
-        case .routine: return "Training routine"
+        case .intro: return "Intro slides"
+        case .meet: return "Meet Socco"
         case .goal: return "Main goal"
-        case .fuel: return "Food goal"
-        case .wants: return "What you want most"
-        case .source: return "Where did you find us"
-        case .team: return "Join a team"
+        case .foot: return "Strong foot"
+        case .style: return "Play style"
+        case .role: return "Spot in the team"
+        case .level: return "Experience"
+        case .improve: return "Improve first"
+        case .proof: return "Why a plan"
+        case .days: return "Training days"
+        case .space: return "Where you train"
+        case .body: return "Age, height, weight"
+        case .injury: return "Injuries"
         case .notify: return "Reminders"
-        case .agree: return "Before you start"
         case .build: return "Building your plan"
         case .ready: return "Your plan is ready"
+        case .agree: return "Before you start"
         default: return rawValue.prefix(1).uppercased() + rawValue.dropFirst()
         }
     }
-
 }
 
 struct OnboardingFlow: View {
     @Environment(AppStore.self) private var store
     @State private var step: OBStep
     @State private var forward = true
+    /// A new language redraws the page in it (LangChip, top right).
+    @State private var lang = LangState.shared
     /// TEST MODE (Settings ? Test onboarding): set = the flow runs over the app, a BACK TO APP pill sits on top,
     /// and finishing just closes it (never touches `onboarded`).
     private let exitTest: (() -> Void)?
@@ -57,14 +62,14 @@ struct OnboardingFlow: View {
         // Paid but quit before making the account ? straight back to the account step, not the whole flow again.
         _step = State(initialValue: start
             ?? OBStep(rawValue: DebugRoute.parts.first == "ob" ? DebugRoute.parts[safe: 1] ?? "" : "")
-            ?? (!Purchases.freeForNow && Purchases.shared.hasAccess ? .account : .language))
+            ?? (!Purchases.freeForNow && Purchases.shared.hasAccess ? .account : .intro))
     }
 
     var body: some View {
         ZStack {
             AppBackground()
-            if step == .welcome { MownPitch() }
             screen
+                .id(lang.code)   // a new language: the page again in it, without the page-turn slide
                 .id(step)
                 .duoColumn(fill: false)   // iPhone Duo inner display: pages in a centered column, the background stays full width
                 // forward = slide in from the right; BACK = a quick crossfade into the previous page (user, 2026-11-08)
@@ -121,29 +126,34 @@ struct OnboardingFlow: View {
         let ctx = OBContext(step: step, next: next, back: back, go: go, finish: finish, testing: exitTest != nil)
         let n = store.answers.firstName
         switch step {
-        case .language: LanguageStep(ctx: ctx)
-        case .welcome: Welcome(ctx: ctx)
-        case .name: NameStep(ctx: ctx)
+        case .intro: IntroSlides(ctx: ctx)
+        case .meet: MeetSocco(ctx: ctx)
+        case .goal: ChoiceStep(ctx: ctx, title: "What are you working towards?",
+                               sub: "Your goal shapes the player we build.", options: OBOptions.goal, key: \.goal)
         case .position: PositionStep(ctx: ctx)
-        case .gender: PickStep(ctx: ctx, title: String(localized: "Tell us about you, \(n)"), options: ["Male", "Female", "Prefer not to say"], key: \.gender)
-        case .foot: PickStep(ctx: ctx, title: "Which is your strong foot?", options: ["Right", "Left", "Both"], key: \.foot)
+        case .foot: ChoiceStep(ctx: ctx, title: "Which is your strong foot?", options: OBOptions.foot, key: \.foot)
+        case .style: ChoiceStep(ctx: ctx, title: "What's your play style?",
+                                sub: "Your drills are built around the way you actually play.", options: OBOptions.style, key: \.playStyle)
+        case .role: ChoiceStep(ctx: ctx, title: "What's your spot in the team?",
+                               sub: "Your plan is built to change this, or protect it.", options: OBOptions.role, key: \.teamRole,
+                               note: { OBOptions.roleNote($0) })
+        case .level: ChoiceStep(ctx: ctx, title: "What level do you play at?",
+                                sub: "So your drills start at the right level.", options: OBOptions.level, key: \.level)
+        case .improve: ImproveStep(ctx: ctx)
+        case .name: NameStep(ctx: ctx)
+        case .proof: PlanProofStep(ctx: ctx)
+        case .days: DaysStep(ctx: ctx)
+        case .space: ChoiceStep(ctx: ctx, title: String(localized: "Where will you train, \(n)?"),
+                                sub: "Every drill is matched to the space you have.", options: OBOptions.space, key: \.space,
+                                note: { _ in String(localized: "Your drills are picked to fit this space.") })
+        case .gender: ChoiceStep(ctx: ctx, title: "What's your gender?",
+                                 sub: "It sets your fuel targets and training load.", options: OBOptions.gender, key: \.gender)
         case .body: BodyStep(ctx: ctx)
-        case .level: PickStep(ctx: ctx, title: "What level do you play at?", sub: "So your drills start at the right level.",
-                              options: ["Just for fun", "School team", "Club", "Academy", "College", "Semi-pro +"], key: \.level)
-        case .routine: PickStep(ctx: ctx, title: "How often do you train?", sub: "Team practice and training on your own both count.",
-                                options: ["1-2 days", "3-4 days", "5-6 days", "Every day"], key: \.trainDays)
-        case .goal: PickStep(ctx: ctx, title: String(localized: "What's your main goal, \(n)?"),
-                             options: ["Make my team", "Become a starter", "Get scouted", "Improve my skills", "Get fitter and faster", "Play for fun"], key: \.goal)
-        case .fuel: PickStep(ctx: ctx, title: "What do you want from your food?", sub: "We'll set your calories and protein around it.",
-                             options: ["Build muscle", "Stay lean and fast", "More energy for games", "Just eat better"], key: \.fuelGoal)
-        case .wants: WantsStep(ctx: ctx)
-        case .source: PickStep(ctx: ctx, title: "Where did you find us?", options: ["TikTok", "Instagram", "YouTube", "A friend", "App Store", "Other"], key: \.source,
-                               icon: { AnyView(SourceLogo(source: $0)) })
-        case .team: JoinTeamStep(ctx: ctx)
-        case .agree: AgreeStep(ctx: ctx)
+        case .injury: InjuryStep(ctx: ctx)
         case .notify: NotifyStep(ctx: ctx)
         case .build: BuildPlanStep(ctx: ctx)
         case .ready: PlanReadyStep(ctx: ctx)
+        case .agree: AgreeStep(ctx: ctx)
         case .account: AccountStep(ctx: ctx)
         }
     }
@@ -172,6 +182,8 @@ struct OBShell<Content: View>: View {
     var canNext = true
     var onNext: (() -> Void)? = nil
     var scrolls = true
+    /// Socco asks the title in a speech bubble (questions); false = a plain headline (results, consent).
+    var socco = true
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -179,8 +191,8 @@ struct OBShell<Content: View>: View {
             HStack(spacing: 12) {   // back, and how far through the questions you are (2026-11-13)
                 if showsBack { SlowBack(action: ctx.back) }
                 ProgressBar(value: progress)
-                    .padding(.trailing, 8)
                     .accessibilityLabel("Step \((OBStep.allCases.firstIndex(of: ctx.step) ?? 0)) of \(OBStep.allCases.count - 1)")
+                LangChip()
             }
             .padding(.horizontal, 16)
             .padding(.top, 4)
@@ -208,15 +220,19 @@ struct OBShell<Content: View>: View {
 
     private var inner: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.system(size: 26, weight: .bold)).foregroundStyle(C.creme)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 18)
-                .accessibilityAddTraits(.isHeader)
-            if let sub {
-                sub.font(F.round(16, .medium)).foregroundStyle(C.muted).padding(.top, 8)
+            if socco {
+                SoccoAsks(title: title, sub: sub).padding(.top, 14)
+            } else {
+                Text(title)
+                    .font(.system(size: 26, weight: .bold)).foregroundStyle(C.creme)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 18)
+                    .accessibilityAddTraits(.isHeader)
+                if let sub {
+                    sub.font(F.round(16, .medium)).foregroundStyle(C.muted).padding(.top, 8)
+                }
             }
-            content.padding(.top, 22)
+            content.padding(.top, 20)
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
@@ -237,127 +253,6 @@ struct PickStep: View {
     var body: some View {
         OBShell(ctx: ctx, title: title, sub: sub.map { Text($0) }, canNext: store.answers[keyPath: key] != nil) {
             Options(options: options, value: store.answers[keyPath: key], icon: icon) { store.answers[keyPath: key] = $0 }
-        }
-    }
-}
-
-// MARK: - act 1
-
-/// The first page (2026-12-04): the player picks the app's language before anything else, so the questions and the
-/// paywall after them are in it. The phone's language is ticked to start with; a tap switches the whole app at once
-/// (this page too) and it stays that way on every launch (Theme.swift `Lang.use`).
-struct LanguageStep: View {
-    let ctx: OBContext
-    @State private var lang = LangState.shared
-
-    var body: some View {
-        OBShell(ctx: ctx, title: "Choose your language", showsBack: false, sub: Text("You can change it any time in the app's Settings.")) {
-            Options(options: Lang.all.map(\.name), value: Lang.all.first { $0.code == lang.code }?.name,
-                    icon: { name in AnyView(Text(verbatim: flag(name)).font(.system(size: 26))) }) { name in
-                guard let c = Lang.all.first(where: { $0.name == name })?.code else { return }
-                Lang.use(c)
-            }
-        }
-    }
-
-    private func flag(_ name: String) -> String {
-        switch name {
-        case "Deutsch": return "🇩🇪"
-        case "Nederlands": return "🇳🇱"
-        case "Português": return "🇧🇷"
-        case "Español": return "🇪🇸"
-        case "Français": return "🇫🇷"
-        case "Italiano": return "🇮🇹"
-        default: return "🇬🇧"
-        }
-    }
-}
-
-/// The welcome page's mown pitch. Also drawn edge to edge behind the onboarding column on the iPhone Duo inner display.
-struct MownPitch: View {
-    var body: some View {
-        VStack(spacing: 0) {
-            ForEach(0..<14, id: \.self) { i in
-                (i % 2 == 0 ? Color(hex: 0x1668E8) : Color(hex: 0x125CD4)).frame(maxHeight: .infinity)
-            }
-        }
-        .overlay(LinearGradient(colors: [.clear, .black.opacity(0.35)], startPoint: .center, endPoint: .bottom))
-        .ignoresSafeArea()
-    }
-}
-
-struct Welcome: View {
-    let ctx: OBContext
-    @Environment(AppStore.self) private var store
-    @State private var team = Team.shared
-    @State private var entering = false
-    @State private var signingIn = false
-
-    var body: some View {
-        ZStack {
-            AppBackground()
-            VStack(spacing: 0) {
-                Spacer(minLength: 20)
-                ZStack {
-                    Circle().fill(C.brand.opacity(0.28)).frame(width: 190, height: 190).blur(radius: 55)
-                    Image("AppBall").resizable().scaledToFit().frame(width: 150, height: 150)
-                        .shadow(color: C.brand.opacity(0.5), radius: 24)
-                        .accessibilityHidden(true)
-                }
-                HStack(spacing: 0) {
-                    Text("SOCCER ").foregroundStyle(C.creme)
-                    Text("LAB").foregroundStyle(C.brand)
-                }
-                .font(.system(size: 34, weight: .heavy)).kerning(2)
-                .padding(.top, 18)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Soccer Lab")
-                Text("Your training, built around how you play.")
-                    .font(F.round(17, .medium)).foregroundStyle(C.creme2)
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 8)
-                VStack(alignment: .leading, spacing: 14) {
-                    welcomeRow("figure.soccer", "A session every day, made for your position")
-                    welcomeRow("video.fill", "Review your clips and get the drills that fix them")
-                    welcomeRow("fork.knife", "Nutrition targets and a simple food log")
-                }
-                .padding(.top, 30)
-                .padding(.horizontal, 28)
-                Spacer(minLength: 20)
-            }
-        }
-        .dock(fade: .clear) {
-            VStack(spacing: 12) {
-                Button("Get started") { ctx.go(.agree) }.buttonStyle(.gameLarge)
-                // an invite link's code (or one typed here) waits for the end of onboarding: after the Apple account
-                // the app opens the Team page with it ready to use (ShareLinks, notes/19 "SHARE LINKS")
-                Button { entering = true } label: {
-                    Label(team.pendingCode.map { String(localized: "Code \($0)") } ?? String(localized: "I have a code"),
-                          systemImage: team.pendingCode == nil ? "ticket.fill" : "checkmark.circle.fill")
-                }
-                .buttonStyle(.game(team.pendingCode == nil ? .charcoal : .brand))
-                Button("I already have an account") { signingIn = true }
-                    .font(F.round(15, .semibold)).foregroundStyle(C.muted)
-                    .frame(minHeight: 44)
-            }
-        }
-        .sheet(isPresented: $entering) { InviteCodeSheet { ctx.go(.name) } }
-        .sheet(isPresented: $signingIn) {
-            SignBackInSheet(back: { signingIn = false; ctx.finish() }, none: { signingIn = false; ctx.go(.name) })
-        }
-    }
-}
-
-extension Welcome {
-    /// One line of what the app does, on the welcome screen.
-    func welcomeRow(_ icon: String, _ text: String) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(C.brandHi)
-                .frame(width: 40, height: 40)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(C.brand.opacity(0.18)))
-            Text(text).font(F.round(15, .semibold)).foregroundStyle(C.creme)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
         }
     }
 }
@@ -400,46 +295,6 @@ struct SignBackInSheet: View {
     }
 }
 
-/// First screen ? "I HAVE AN INVITE CODE": paste (or type) the code from a friend's link, then build your player.
-/// Joining happens at the end, on the Team tab, after Sign in with Apple.
-struct InviteCodeSheet: View {
-    let done: () -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var team = Team.shared
-    @State private var code = ""
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Disp("HAVE A CODE?", size: 32).padding(.top, 26)
-            Text(TEAMS_ON ? "Got a team code from a friend? You'll join their team as soon as you're in."
-                 : "Got a 6-digit code from a creator? Enter it and they get credit when you subscribe. Your price stays the same.")
-                .font(F.round(15, .semibold)).foregroundStyle(C.creme2).multilineTextAlignment(.center)
-            CodeEntry(code: $code)
-                .onChange(of: code) { _, v in let c = Team.clean(v); if c != v { code = c } }
-            PasteButton(payloadType: String.self) { got in
-                let digits = (got.first ?? "").filter(\.isNumber)
-                if digits.count >= 6 { code = String(digits.prefix(6)); Haptics.play(.latch) }
-            }
-            .buttonBorderShape(.capsule)
-            .tint(C.brand)
-            Spacer()
-            Button("CONTINUE") {
-                team.pendingCode = code
-                Haptics.play(.goal)
-                dismiss()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { done() }
-            }
-            .buttonStyle(.gameLarge)
-            .disabled(code.count != 6)
-        }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 10)
-        .presentationDetents([.large])
-        .presentationBackground(C.char900)
-        .onAppear { if let c = team.pendingCode { code = c } }
-    }
-}
-
 struct NameStep: View {
     let ctx: OBContext
     @Environment(AppStore.self) private var store
@@ -447,7 +302,7 @@ struct NameStep: View {
 
     var body: some View {
         @Bindable var store = store
-        OBShell(ctx: ctx, title: "What's your name?", sub: Text("So your plan feels like yours."),
+        OBShell(ctx: ctx, title: "What's your name?", sub: Text("So I know what to call you."),
                 canNext: !store.answers.first.trimmingCharacters(in: .whitespaces).isEmpty) {
             VStack(spacing: 14) {
                 // Last name back (user, 2026-11-08) but OPTIONAL: only the first name unlocks CONTINUE ? on launch night
@@ -493,7 +348,7 @@ struct PositionStep: View {
     @Environment(AppStore.self) private var store
 
     var body: some View {
-        OBShell(ctx: ctx, title: String(localized: "Where do you play, \(store.answers.firstName)?")) {
+        OBShell(ctx: ctx, title: "Where do you play?", sub: Text("Tap your spot. Every drill is built for it.")) {
             VStack(spacing: 16) {
                 HStack(spacing: 12) {
                     Text(store.answers.position).font(.system(size: 22, weight: .bold)).foregroundStyle(C.brandHi)
@@ -559,118 +414,6 @@ enum Wants {
     static func social(_ w: [String]) -> Bool { w.contains { socialPicks.contains($0) } }
 }
 
-struct WantsStep: View {
-    let ctx: OBContext
-    @Environment(AppStore.self) private var store
-
-    var body: some View {
-        let picked = store.answers.wants ?? []
-        OBShell(ctx: ctx, title: String(localized: "What do you want most from Soccer Lab, \(store.answers.firstName)?"), sub: Text("Pick all that fit."),
-                canNext: !picked.isEmpty) {
-            VStack(spacing: 12) {
-                ForEach(Wants.all, id: \.0) { w, sym in
-                    let on = picked.contains(w)
-                    Button {
-                        Haptics.play(on ? .unlatch : .pop)
-                        store.answers.wants = on ? picked.filter { $0 != w } : Wants.all.map(\.0).filter { $0 == w || picked.contains($0) }
-                    } label: {
-                        HStack(spacing: 14) {
-                            Image(systemName: sym).font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
-                                .frame(width: 40, height: 40)
-                                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? C.brand : C.char700))
-                            Text(w).font(F.round(18, .semibold)).foregroundStyle(C.creme)
-                                .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            Spacer(minLength: 6)
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(on ? C.brand : C.char950).frame(width: 28, height: 28)
-                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(on ? C.brandInk : C.char600, lineWidth: 2.5))
-                                if on { Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)).foregroundStyle(.white) }
-                            }
-                        }
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 66)
-                        .background(
-                            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .fill(on ? C.brand.opacity(0.16) : C.char800)
-                                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(on ? C.brand : C.charInk, lineWidth: 2.5))
-                                .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(on ? C.brandLip : C.charInk).offset(y: 4))
-                        )
-                    }
-                    .buttonStyle(.press(.pop))
-                }
-            }
-        }
-    }
-}
-
-// MARK: - join a team (replaced the notifications page, 2026-11-08)
-
-/// "Let's get you on a team": three ways, any or all ? teams near me (location), friends in contacts (OUR explainer
-/// first, then Apple's one prompt), a team code. Each turns green once done. None is required.
-/// (Streak reminders now live only in Settings ? Streak reminders.)
-struct JoinTeamStep: View {
-    let ctx: OBContext
-    @Environment(AppStore.self) private var store
-    @State private var where_ = Locator.shared
-    @State private var book = FriendsBook.shared
-    @State private var team = Team.shared
-    @State private var explaining = false
-    @State private var coding = false
-
-    var body: some View {
-        let any = where_.allowed || book.allowed || team.pendingCode != nil
-        OBShell(ctx: ctx, title: String(localized: "Join a team, \(store.answers.firstName)"),
-                sub: Text("Pick any of these. You can always do them later."),
-                cta: any ? "CONTINUE" : "SKIP FOR NOW") {
-            VStack(spacing: 12) {
-                option("location.fill", "Find teams near me", "See local teams and ask to join",
-                       done: where_.allowed, off: where_.denied ? "Location is off. You can turn it on in Settings." : nil) {
-                    where_.ask()
-                }
-                option("person.2.fill", "Find friends in contacts", "Invite your friends to train with you",
-                       done: book.allowed, off: book.denied ? "Contacts are off. You can turn them on later." : nil) {
-                    if book.undecided { explaining = true }
-                }
-                option("number", "I have a team code",
-                       team.pendingCode.map { String(localized: "Code \($0). You'll join once you're in.") } ?? "From a friend or your coach",
-                       done: team.pendingCode != nil, off: nil) {
-                    coding = true
-                }
-            }
-        }
-        .sheet(isPresented: $explaining) { ContactsExplainer() }
-        .sheet(isPresented: $coding) { InviteCodeSheet {} }
-        .onAppear { book.recheck() }
-    }
-
-    private func option(_ icon: String, _ title: String, _ sub: String, done: Bool, off: String?, tap: @escaping () -> Void) -> some View {
-        Button { Haptics.play(.pop); tap() } label: {
-            HStack(spacing: 14) {
-                GlowIcon(symbol: icon, size: 48)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(F.round(18, .bold)).foregroundStyle(C.creme)
-                    Text(off ?? sub).font(F.round(14, .semibold)).foregroundStyle(off == nil ? C.muted : C.gold)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 6)
-                ZStack {
-                    Circle().fill(done ? C.brand : C.char700).frame(width: 30, height: 30)
-                    Image(systemName: done ? "checkmark" : "chevron.right").font(.system(size: 13, weight: .heavy))
-                        .foregroundStyle(done ? .white : C.muted)
-                }
-            }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(done ? AnyShapeStyle(C.brand.opacity(0.14))
-                           : AnyShapeStyle(LinearGradient(colors: [C.char800, C.char850], startPoint: .top, endPoint: .bottom))))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.press(.pop))
-        .disabled(done && icon != "number")
-        .animation(.snappy, value: done)
-    }
-}
-
 struct PaywallStep: View {
     let ctx: OBContext
     var body: some View { PaywallView(done: ctx.next) }   // paid ? make the account (AccountStep), then the app
@@ -703,7 +446,7 @@ struct AccountStep: View {
         done = true
         Haptics.play(.goal)
         withAnimation(.snappy) { phase = .scored }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { ctx.next() }   // then: building your plan → ready → paywall
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { ctx.finish() }   // the last step: then the paywall (PaywallGate)
     }
 
     var body: some View {
@@ -716,7 +459,7 @@ struct AccountStep: View {
                 .multilineTextAlignment(.center)
                 .contentTransition(.opacity)
                 .padding(.top, 8)
-            Text(phase == .working ? "Creating your account…" : "Save your training and your progress.")
+            Text(phase == .working ? "Creating your account…" : "Save your plan, your training and your progress.")
                 .font(F.round(16, .semibold)).foregroundStyle(C.muted)
                 .contentTransition(.opacity)
                 .padding(.top, 8)
@@ -864,13 +607,17 @@ struct PhotoAsk: View {
 enum OBTrack {
     static func answer(_ s: OBStep, _ a: Answers) -> Any? {
         switch s {
+        case .goal: a.goal
         case .position: a.position
-        case .gender: a.gender
         case .foot: a.foot
-        case .wants: a.wants?.joined(separator: ", ")
-        case .source: a.source
-        case .team: [Locator.shared.allowed ? "location" : nil, FriendsBook.shared.allowed ? "contacts" : nil,
-                     Team.shared.pendingCode != nil ? "code" : nil].compactMap { $0 }.joined(separator: ", ")
+        case .style: a.playStyle
+        case .role: a.teamRole
+        case .level: a.level
+        case .improve: a.improve?.joined(separator: ", ")
+        case .days: a.trainWeekdays?.joined(separator: ", ")
+        case .space: a.space
+        case .gender: a.gender
+        case .injury: a.injuries.map { $0.isEmpty ? "None" : $0.joined(separator: ", ") }
         default: nil
         }
     }
@@ -879,17 +626,14 @@ enum OBTrack {
         var p: [String: Any] = ["step": s.rawValue, "step_index": OBStep.allCases.firstIndex(of: s) ?? 0]
         if let v = answer(s, a) { p["answer"] = v }
         PostHogSDK.shared.capture("onboarding_step", properties: p)
-        if s == .source, let src = a.source {
-            PostHogSDK.shared.capture("found_us", properties: ["source": src], userProperties: ["found_us": src])
-        }
     }
 
     static func all(_ a: Answers) -> [String: Any] {
-        var p: [String: Any] = ["position": a.position, "onboarding_version": 3]
-        for (k, v) in [("found_us", a.source), ("foot", a.foot), ("gender", a.gender)] { if let v { p[k] = v } }
-        if let w = a.wants { p["wants"] = w }
-        p["team_location"] = Locator.shared.allowed
-        p["team_contacts"] = FriendsBook.shared.allowed
+        var p: [String: Any] = ["position": a.position, "onboarding_version": 5, "training_days": a.trainingDaysPerWeek]
+        for (k, v) in [("goal", a.goal), ("foot", a.foot), ("gender", a.gender), ("play_style", a.playStyle), ("team_role", a.teamRole),
+                       ("level", a.level), ("space", a.space)] { if let v { p[k] = v } }
+        if let i = a.improve { p["improve"] = i }
+        if let i = a.injuries { p["injuries"] = i }
         p["team_code"] = Team.shared.pendingCode != nil
         return p
     }
@@ -947,34 +691,61 @@ struct NotifyStep: View {
     let ctx: OBContext
     @Environment(AppStore.self) private var store
     @State private var busy = false
+    @State private var shown = false
 
     var body: some View {
-        OBShell(ctx: ctx, title: "Want a nudge on your training days?",
-                sub: Text("Players who get reminders train more often. You can turn them off any time in Settings."),
+        OBShell(ctx: ctx, title: "Never miss a session",
+                sub: Text("I'll give you a nudge when it's time to train. One a day at most, never on a rest day."),
                 cta: busy ? "One sec…" : "Turn on reminders", canNext: !busy,
                 onNext: {
                     busy = true
                     Task { _ = await Reminders.turnOn(store); busy = false; ctx.next() }
                 }) {
-            VStack(alignment: .leading, spacing: 14) {
-                ForEach([("figure.soccer", "Your session, on your training days", "Never on a recovery day."),
-                         ("flame.fill", "Before your streak goes out", "One reminder, the evening before."),
-                         ("bell.badge.fill", "Before a free trial ends", "So a payment never surprises you.")], id: \.1) { r in
-                    HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: r.0).font(.system(size: 18, weight: .bold)).foregroundStyle(C.brandHi)
-                            .frame(width: 44, height: 44).background(Circle().fill(C.brand.opacity(0.16)))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(r.1).font(F.round(17, .bold)).foregroundStyle(C.creme)
-                            Text(r.2).font(F.round(14, .medium)).foregroundStyle(C.muted)
-                        }
-                        Spacer(minLength: 0)
-                    }
-                }
+            VStack(spacing: 14) {
+                lockScreen
                 Button("Not now") { store.answers.notify = false; ctx.next() }
                     .font(F.round(16, .bold)).foregroundStyle(C.muted)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .padding(.top, 8)
             }
         }
+        .onAppear { withAnimation(.spring(response: 0.55, dampingFraction: 0.7).delay(0.5)) { shown = true } }
+    }
+
+    /// A lock screen with Socco's reminder sliding in: what they'll really get.
+    private var lockScreen: some View {
+        let a = store.answers
+        return VStack(spacing: 4) {
+            Text(Date().formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Lang.locale)))
+                .font(F.round(13, .semibold)).foregroundStyle(C.creme2)
+            Text(verbatim: "17:30").font(.system(size: 64, weight: .bold, design: .rounded)).foregroundStyle(C.creme)
+            HStack(alignment: .top, spacing: 10) {
+                Image("AppBall").resizable().scaledToFit().frame(width: 34, height: 34)
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(C.char800))
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(verbatim: "Soccer Lab").font(F.round(13, .bold)).foregroundStyle(C.creme)
+                        Spacer()
+                        Text("now").font(F.round(12, .medium)).foregroundStyle(C.muted)
+                    }
+                    Text(String(localized: "\(a.firstName), your \(LabPlan.weekFocus(a)) session is waiting. Boots on!"))
+                        .font(F.round(13, .medium)).foregroundStyle(C.creme2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(12)
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.top, 10)
+            .offset(y: shown ? 0 : -30)
+            .opacity(shown ? 1 : 0)
+        }
+        .padding(16)
+        .padding(.bottom, 6)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(LinearGradient(colors: [C.brandMid.opacity(0.55), C.brandInk.opacity(0.9), C.char850], startPoint: .top, endPoint: .bottom))
+                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(C.line, lineWidth: 1))
+        )
+        .accessibilityElement(children: .combine)
     }
 }

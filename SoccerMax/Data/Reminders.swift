@@ -107,7 +107,7 @@ enum Reminders {
 
     /// The first weekday the player trains (the week's first session).
     private static func firstTrainingDay(_ a: Answers) -> String {
-        let rest = LabPlan.restDays(training: a.trainingDaysPerWeek)
+        let rest = LabPlan.restDays(a)
         return DAYS.first { !rest.contains($0) } ?? "Mon"
     }
 

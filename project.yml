@@ -47,6 +47,9 @@ targets:
       - path: SoccerMax/Resources/Mascot
         type: folder
         buildPhase: resources
+      - path: SoccerMax/Resources/Intro
+        type: folder
+        buildPhase: resources
       - path: SoccerMax/Resources/library.json
         buildPhase: resources
       # the app in 7 languages (2026-12-04): en, de, nl, pt, es, fr, it

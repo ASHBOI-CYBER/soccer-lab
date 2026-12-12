@@ -346,10 +346,22 @@ struct SettingsView: View {
                     line
                     // the routine can change after onboarding: a new number of days = new rest days, a new plan,
                     // new reminders and new fuel targets (2026-12-09, user)
-                    pick("calendar", "Training days", a.trainDays, ["1-2 days", "3-4 days", "5-6 days", "Every day"]) {
-                        store.answers.trainDays = $0
-                        Lab.shared.body.trainingDays = store.answers.trainingDaysPerWeek
-                        Task { await Reminders.refresh(store) }
+                    // onboarding v5 (2026-12-12): the exact weekdays, where they train and any injuries, all changeable
+                    NavigationLink { TrainingDaysPage() } label: {
+                        SettingRow(icon: "calendar", title: "Training days") {
+                            Text(TrainingDaysPage.summary(a)).foregroundStyle(C.muted).lineLimit(1); Chevron()
+                        }
+                    }
+                    line
+                    pick("sportscourt.fill", "Where you train", a.space, OBOptions.space.map(\.title),
+                         label: { tr($0) }) { store.answers.space = $0 }
+                    line
+                    NavigationLink { InjuriesPage() } label: {
+                        SettingRow(icon: "bandage.fill", title: "Injuries") {
+                            Text(a.injuries?.isEmpty == false ? a.injuries!.map { tr($0) }.joined(separator: ", ") : String(localized: "None"))
+                                .foregroundStyle(C.muted).lineLimit(1)
+                            Chevron()
+                        }
                     }
                     line
                     SettingRow(icon: "bell.fill", title: "Training reminders") {

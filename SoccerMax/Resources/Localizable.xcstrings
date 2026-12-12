@@ -2161,6 +2161,46 @@
         }
       }
     },
+    "%@, your %@ session is waiting. Boots on!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, dein %@-Training wartet. Schuhe an!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, tu sesión de %@ te espera. ¡Botas puestas!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, ta séance de %@ t'attend. Chausse tes crampons !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, la tua sessione di %@ ti aspetta. Scarpini ai piedi!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, je %@-training wacht. Schoenen aan!"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, seu treino de %@ está esperando. Chuteira no pé!"
+          }
+        }
+      }
+    },
     "%@, your %lld-minute session is ready. %lld drills.": {
       "localizations": {
         "de": {
@@ -3287,6 +3327,46 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld days a week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage pro Woche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días a la semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours par semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giorni a settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dagen per week"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dias por semana"
           }
         }
       }
@@ -4891,6 +4971,46 @@
         }
       }
     },
+    "%lld of %lld picked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld gewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld elegidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sur %lld choisis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld di %lld scelti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van %lld gekozen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld escolhidos"
+          }
+        }
+      }
+    },
     "%lld of %lld sets": {
       "localizations": {
         "de": {
@@ -5047,6 +5167,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld per cento"
+          }
+        }
+      }
+    },
+    "%lld rest days to recover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Ruhetage zur Erholung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días de descanso para recuperar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours de repos pour récupérer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giorni di riposo per recuperare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld rustdagen om te herstellen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dias de descanso para se recuperar"
           }
         }
       }
@@ -8211,6 +8371,46 @@
         }
       }
     },
+    "1 day a week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag pro Woche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día a la semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour par semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 giorno a settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dag per week"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dia por semana"
+          }
+        }
+      }
+    },
     "1 dosa": {
       "localizations": {
         "de": {
@@ -10247,6 +10447,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 normale, 500 ml"
+          }
+        }
+      }
+    },
+    "1 rest day to recover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Ruhetag zur Erholung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día de descanso para recuperar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour de repos pour récupérer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 giorno di riposo per recuperare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 rustdag om te herstellen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dia de descanso para se recuperar"
           }
         }
       }
@@ -12687,6 +12927,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "2 tazze, 300 g"
+          }
+        }
+      }
+    },
+    "2 drills added to your plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 Übungen zu deinem Plan hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 ejercicios añadidos a tu plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 exercices ajoutés à ton plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 esercizi aggiunti al tuo piano"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 oefeningen aan je plan toegevoegd"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 exercícios adicionados ao seu plano"
           }
         }
       }
@@ -17531,6 +17811,46 @@
         }
       }
     },
+    "5 drills · 32 min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Übungen · 32 Min."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 ejercicios · 32 min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 exercices · 32 min"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 esercizi · 32 min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 oefeningen · 32 min"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 exercícios · 32 min"
+          }
+        }
+      }
+    },
     "5 m": {
       "localizations": {
         "de": {
@@ -18651,6 +18971,46 @@
         }
       }
     },
+    "A club team, every week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Vereinsteam, jede Woche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un equipo de club, cada semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une équipe de club, chaque semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una squadra di club, ogni settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een clubteam, elke week"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um time de clube, toda semana"
+          }
+        }
+      }
+    },
     "A few mouthfuls at every break.": {
       "localizations": {
         "de": {
@@ -18691,6 +19051,46 @@
         }
       }
     },
+    "A few quick questions about how you play, and I'll make a plan that fits your position, your days and your goals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein paar kurze Fragen dazu, wie du spielst, und ich mache dir einen Plan für deine Position, deine Tage und deine Ziele."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unas preguntas rápidas sobre cómo juegas y haré un plan para tu posición, tus días y tus metas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelques questions rapides sur ta façon de jouer, et je fais un plan adapté à ton poste, tes jours et tes objectifs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualche domanda veloce su come giochi e creerò un piano per il tuo ruolo, i tuoi giorni e i tuoi obiettivi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een paar korte vragen over hoe je speelt, en ik maak een plan voor je positie, je dagen en je doelen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algumas perguntas rápidas sobre como você joga, e eu faço um plano para sua posição, seus dias e seus objetivos."
+          }
+        }
+      }
+    },
     "A flat, fast ball is easier for your teammate than a looping one.": {
       "localizations": {
         "de": {
@@ -18727,6 +19127,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un pallone teso e veloce è più facile per il compagno di uno a campanile."
+          }
+        }
+      }
+    },
+    "A focus every day, made for your position": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden Tag ein Schwerpunkt, gemacht für deine Position"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un objetivo cada día, hecho para tu posición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un objectif chaque jour, fait pour ton poste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un obiettivo ogni giorno, fatto per il tuo ruolo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke dag een focus, gemaakt voor jouw positie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um foco por dia, feito para a sua posição"
           }
         }
       }
@@ -18847,6 +19287,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un campo intero"
+          }
+        }
+      }
+    },
+    "A garden, a driveway or a yard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Garten, eine Einfahrt oder ein Hof"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un jardín, una entrada o un patio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un jardin, une allée ou une cour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un giardino, un vialetto o un cortile"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een tuin, een oprit of een plaatsje"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um jardim, uma garagem aberta ou um quintal"
           }
         }
       }
@@ -19211,6 +19691,46 @@
         }
       }
     },
+    "A new session every training day, built around how you play.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden Trainingstag eine neue Einheit, passend zu deinem Spiel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una sesión nueva cada día de entreno, según cómo juegas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une nouvelle séance à chaque jour d'entraînement, construite autour de ton jeu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una nuova sessione ogni giorno di allenamento, costruita su come giochi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke trainingsdag een nieuwe training, gebouwd rond hoe jij speelt."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um treino novo a cada dia de treino, montado em volta do seu jogo."
+          }
+        }
+      }
+    },
     "A pitch or a park": {
       "localizations": {
         "de": {
@@ -19251,6 +19771,86 @@
         }
       }
     },
+    "A plan for your position": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Plan für deine Position"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un plan para tu posición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un plan pour ton poste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un piano per il tuo ruolo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een plan voor jouw positie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um plano para sua posição"
+          }
+        }
+      }
+    },
+    "A pro club's academy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Nachwuchsleistungszentrum eines Profivereins"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cantera de un club profesional"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le centre de formation d'un club pro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il settore giovanile di un club professionistico"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De jeugdopleiding van een profclub"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A base de um clube profissional"
+          }
+        }
+      }
+    },
     "A proper session a few times a week.": {
       "localizations": {
         "de": {
@@ -19287,6 +19887,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una vera sessione qualche volta a settimana."
+          }
+        }
+      }
+    },
+    "A room, a hall or a garage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Zimmer, eine Halle oder eine Garage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una habitación, un pabellón o un garaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une pièce, une salle ou un garage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una stanza, una palestra o un garage"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een kamer, een zaal of een garage"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um quarto, uma quadra ou uma garagem"
           }
         }
       }
@@ -22811,6 +23451,46 @@
         }
       }
     },
+    "Analyzing your clip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Clip wird analysiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizando tu clip"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse de ta vidéo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisi del tuo video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je clip wordt geanalyseerd"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisando seu vídeo"
+          }
+        }
+      }
+    },
     "Angle Shuffle": {
       "localizations": {
         "de": {
@@ -23011,6 +23691,46 @@
         }
       }
     },
+    "Ankle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knöchel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tobillo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheville"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caviglia"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enkel"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tornozelo"
+          }
+        }
+      }
+    },
     "Ankle locked, toes pointing down.": {
       "localizations": {
         "de": {
@@ -23087,6 +23807,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogni giorno"
+          }
+        }
+      }
+    },
+    "Any injuries I should know about?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hast du Verletzungen, von denen ich wissen sollte?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Alguna lesión que deba saber?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des blessures que je devrais connaître ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualche infortunio che dovrei sapere?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessures waar ik van moet weten?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguma lesão que eu deva saber?"
           }
         }
       }
@@ -24327,6 +25087,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chiedi qualsiasi cosa"
+          }
+        }
+      }
+    },
+    "Ask anything about your game and get answers built around your plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag alles über dein Spiel und bekomme Antworten passend zu deinem Plan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta lo que quieras sobre tu juego y recibe respuestas según tu plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pose n'importe quelle question sur ton jeu et reçois des réponses adaptées à ton plan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi qualsiasi cosa sul tuo gioco e ricevi risposte basate sul tuo piano."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vraag alles over je spel en krijg antwoorden die bij je plan passen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergunte qualquer coisa sobre seu jogo e receba respostas montadas no seu plano."
           }
         }
       }
@@ -25851,6 +26651,46 @@
         }
       }
     },
+    "Back of the thigh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinten am Oberschenkel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte trasera del muslo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'arrière de la cuisse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte posteriore della coscia"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achterkant van het bovenbeen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte de trás da coxa"
+          }
+        }
+      }
+    },
     "Back on your feet quickly: one knee, then up.": {
       "localizations": {
         "de": {
@@ -26007,6 +26847,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "De costas até o meio"
+          }
+        }
+      }
+    },
+    "Backyard / small space": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garten / wenig Platz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patio / poco espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardin / petit espace"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cortile / poco spazio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtertuin / kleine ruimte"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quintal / pouco espaço"
           }
         }
       }
@@ -27967,6 +28847,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prima che la tua serie si spenga"
+          }
+        }
+      }
+    },
+    "Bench": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banquillo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banc"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panchina"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banco"
           }
         }
       }
@@ -30803,6 +31723,46 @@
         }
       }
     },
+    "Build my plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meinen Plan erstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear mi plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer mon plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea il mio piano"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak mijn plan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montar meu plano"
+          }
+        }
+      }
+    },
     "Build up smoothly over the first 20 m.": {
       "localizations": {
         "de": {
@@ -31999,6 +32959,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allungamento del polpaccio"
+          }
+        }
+      }
+    },
+    "Calm on the ball, reads the game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhig am Ball, liest das Spiel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquilo con el balón, lee el juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calme avec le ballon, lit le jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calmo col pallone, legge la partita"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rustig aan de bal, leest het spel"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calmo com a bola, lê o jogo"
           }
         }
       }
@@ -33559,6 +34559,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inseguimento"
+          }
+        }
+      }
+    },
+    "Chase the dream": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag deinen Traum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persigue el sueño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis ton rêve"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insegui il sogno"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaag je droom na"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corra atrás do sonho"
           }
         }
       }
@@ -49533,6 +50573,86 @@
         }
       }
     },
+    "Dribbling & 1v1s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbling & 1-gegen-1"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regate y 1 contra 1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbles et 1 contre 1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbling e 1 contro 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbelen & 1-tegen-1"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drible e 1 contra 1"
+          }
+        }
+      }
+    },
+    "Dribbling & Shooting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbling & Schießen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regate y tiro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribble et tir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbling e tiro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dribbelen & schieten"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drible e chute"
+          }
+        }
+      }
+    },
     "Dribbling and ball mastery drills: cones, moves, close control.": {
       "localizations": {
         "de": {
@@ -49689,6 +50809,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esercizio %lld di %lld"
+          }
+        }
+      }
+    },
+    "Drill %lld of 5": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übung %lld von 5"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejercicio %lld de 5"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercice %lld sur 5"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esercizio %lld di 5"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oefening %lld van 5"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercício %lld de 5"
           }
         }
       }
@@ -51133,6 +52293,46 @@
         }
       }
     },
+    "Drop your shoulder, then explode the other way. Try Stop and Go in today's session.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass die Schulter fallen und zieh dann explosiv in die andere Richtung. Probier heute Stop and Go."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baja el hombro y luego sal disparado al otro lado. Prueba Stop and Go en la sesión de hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feinte de l'épaule, puis pars à fond de l'autre côté. Essaie Stop and Go dans la séance du jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbassa la spalla, poi scatta dall'altra parte. Prova Stop and Go nella sessione di oggi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat je schouder zakken en schiet dan de andere kant op. Probeer Stop and Go in de training van vandaag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaixe o ombro e depois arranque para o outro lado. Tente o Stop and Go no treino de hoje."
+          }
+        }
+      }
+    },
     "Dropped or spilled the ball": {
       "localizations": {
         "de": {
@@ -51409,6 +52609,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guadagna XP facendo esercizi col timer, finendo sessioni, analizzando video, correndo e registrando il cibo. Il giorno riparte ogni notte, la settimana ogni lunedì."
+          }
+        }
+      }
+    },
+    "Earn more minutes on match day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hol dir mehr Spielminuten am Spieltag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana más minutos el día de partido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagne plus de minutes le jour du match"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guadagna più minuti il giorno della partita"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdien meer minuten op wedstrijddag"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhe mais minutos no dia do jogo"
+          }
+        }
+      }
+    },
+    "Earn your spot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkämpf dir deinen Platz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gánate el puesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagne ta place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guadagnati il posto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdien je plek"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conquiste sua vaga"
           }
         }
       }
@@ -52933,6 +54213,46 @@
         }
       }
     },
+    "Every drill is matched to the space you have.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Übung passt zu dem Platz, den du hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada ejercicio se adapta al espacio que tienes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque exercice s'adapte à l'espace que tu as."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni esercizio si adatta allo spazio che hai."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke oefening past bij de ruimte die je hebt."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada exercício combina com o espaço que você tem."
+          }
+        }
+      }
+    },
     "Every drill, %lld of them": {
       "localizations": {
         "de": {
@@ -53649,6 +54969,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esplodi in uscita: due tocchi rapidi."
+          }
+        }
+      }
+    },
+    "Extra work on your own, done consistently, is how players earn more minutes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelmäßiges Extratraining allein bringt Spielern mehr Einsatzminuten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El trabajo extra por tu cuenta, con constancia, es como los jugadores ganan minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le travail en plus, fait avec régularité, c'est comme ça qu'on gagne des minutes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il lavoro extra da solo, fatto con costanza, è il modo in cui i giocatori guadagnano minuti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra werk in je eentje, steeds weer, is hoe spelers meer minuten verdienen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treino extra por conta própria, com constância, é como os jogadores ganham mais minutos."
           }
         }
       }
@@ -55773,6 +57133,46 @@
         }
       }
     },
+    "Fighting for a spot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kämpfe um einen Platz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luchando por un puesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je me bats pour une place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lotto per un posto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vecht voor een plek"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brigando por uma vaga"
+          }
+        }
+      }
+    },
     "Figure 8": {
       "localizations": {
         "de": {
@@ -57213,6 +58613,46 @@
         }
       }
     },
+    "First block done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erster Block geschafft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primer bloque hecho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premier bloc terminé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primo blocco fatto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste blok klaar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeiro bloco concluído"
+          }
+        }
+      }
+    },
     "First name": {
       "localizations": {
         "de": {
@@ -57289,6 +58729,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prima corsa"
+          }
+        }
+      }
+    },
+    "First sessions done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Einheiten geschafft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeras sesiones hechas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premières séances faites"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prime sessioni fatte"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste trainingen gedaan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeiros treinos feitos"
           }
         }
       }
@@ -57613,6 +59093,46 @@
         }
       }
     },
+    "First touch, passing, precision": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ballannahme, Passspiel, Präzision"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control, pase, precisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle, passes, précision"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop, passaggi, precisione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanname, passing, precisie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domínio, passe, precisão"
+          }
+        }
+      }
+    },
     "First-Time Angles": {
       "localizations": {
         "de": {
@@ -57693,6 +59213,46 @@
         }
       }
     },
+    "Fit and ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit und bereit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En forma y listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En forme et prêt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In forma e pronto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit en klaar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em forma e pronto"
+          }
+        }
+      }
+    },
     "Fitness": {
       "localizations": {
         "de": {
@@ -57729,6 +59289,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atletica"
+          }
+        }
+      }
+    },
+    "Fits the days you can train": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt zu den Tagen, an denen du trainieren kannst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se adapta a los días que puedes entrenar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'adapte aux jours où tu peux t'entraîner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si adatta ai giorni in cui puoi allenarti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past bij de dagen dat je kunt trainen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encaixa nos dias em que você pode treinar"
+          }
+        }
+      }
+    },
+    "Fitting drills to your space": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übungen an deinen Platz anpassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptando ejercicios a tu espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptation des exercices à ton espace"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adatto gli esercizi al tuo spazio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oefeningen afstemmen op je ruimte"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustando exercícios ao seu espaço"
           }
         }
       }
@@ -59093,6 +60733,46 @@
         }
       }
     },
+    "From what you asked for and what your position needs. Every session mixes them with ball work everyone needs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Wünschen und dem, was deine Position braucht. Jedes Training mischt das mit Ballarbeit, die jeder braucht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De lo que pediste y lo que necesita tu posición. Cada sesión lo mezcla con trabajo de balón que todos necesitan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'après ce que tu as demandé et ce dont ton poste a besoin. Chaque séance les mélange avec le travail de balle dont tout le monde a besoin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da ciò che hai chiesto e ciò che serve al tuo ruolo. Ogni sessione li mescola con il lavoro col pallone che serve a tutti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit wat je vroeg en wat je positie nodig heeft. Elke training mengt dat met balwerk dat iedereen nodig heeft."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do que você pediu e do que sua posição precisa. Cada treino mistura isso com o trabalho de bola que todo mundo precisa."
+          }
+        }
+      }
+    },
     "From your %lld kg, %lld cm, age %lld, %lld training days a week%@.": {
       "localizations": {
         "de": {
@@ -59609,6 +61289,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accesso completo, gratis"
+          }
+        }
+      }
+    },
+    "Full pitch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganzer Platz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campo completo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terrain complet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campo intero"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heel veld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campo inteiro"
           }
         }
       }
@@ -60133,6 +61853,46 @@
         }
       }
     },
+    "Game IQ": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielintelligenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inteligencia de juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligence de jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligenza di gioco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelinzicht"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inteligência de jogo"
+          }
+        }
+      }
+    },
     "Game speed": {
       "localizations": {
         "de": {
@@ -60169,6 +61929,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ritmo partita"
+          }
+        }
+      }
+    },
+    "Games for my school": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele für meine Schule"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidos con mi colegio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des matchs pour mon école"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partite con la mia scuola"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wedstrijden voor mijn school"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogos pela minha escola"
           }
         }
       }
@@ -60489,6 +62289,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torna al centro e preparati: arriva il prossimo comando."
+          }
+        }
+      }
+    },
+    "Get better daily": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Täglich besser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor cada día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleur chaque jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meglio ogni giorno"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagelijks beter"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhor a cada dia"
           }
         }
       }
@@ -61409,6 +63249,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prepara la postura prima che arrivi il pallone."
+          }
+        }
+      }
+    },
+    "Gets harder as you get better": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird schwerer, je besser du wirst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se vuelve más difícil a medida que mejoras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devient plus dur à mesure que tu progresses"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diventa più difficile man mano che migliori"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt zwaarder naarmate je beter wordt"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fica mais difícil conforme você melhora"
           }
         }
       }
@@ -62573,6 +64453,46 @@
         }
       }
     },
+    "Goals, lines and lots of room": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tore, Linien und viel Platz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porterías, líneas y mucho espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des buts, des lignes et beaucoup de place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porte, linee e tanto spazio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doelen, lijnen en veel ruimte"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gols, linhas e muito espaço"
+          }
+        }
+      }
+    },
     "Goes out in %lld h — train 10 min": {
       "localizations": {
         "de": {
@@ -63293,6 +65213,46 @@
         }
       }
     },
+    "Grass and room to run": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasen und Platz zum Laufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Césped y espacio para correr"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De l'herbe et de la place pour courir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erba e spazio per correre"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gras en ruimte om te rennen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grama e espaço para correr"
+          }
+        }
+      }
+    },
     "Greek yoghurt and berries": {
       "localizations": {
         "de": {
@@ -63569,6 +65529,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Piadina con pollo alla griglia"
+          }
+        }
+      }
+    },
+    "Groin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leiste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inguine"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virilha"
           }
         }
       }
@@ -64693,6 +66693,46 @@
         }
       }
     },
+    "Hamstring": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oberschenkelrückseite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isquiotibiales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ischio-jambiers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicipite femorale"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hamstring"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posterior da coxa"
+          }
+        }
+      }
+    },
     "Hamstring Sweep": {
       "localizations": {
         "de": {
@@ -65369,6 +67409,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esercizi più difficili a ritmo partita."
+          }
+        }
+      }
+    },
+    "Hardly playing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele kaum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je joue peu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gioco poco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speel bijna niet"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quase não jogo"
           }
         }
       }
@@ -66329,6 +68409,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ciao %@, chiedimi qualsiasi cosa."
+          }
+        }
+      }
+    },
+    "Hi, I'm Socco.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi, ich bin Socco."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hola, soy Socco."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salut, moi c'est Socco."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciao, sono Socco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoi, ik ben Socco."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oi, eu sou o Socco."
           }
         }
       }
@@ -68613,6 +70733,46 @@
         }
       }
     },
+    "How do I beat a defender 1v1?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie schlage ich einen Verteidiger im 1-gegen-1?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo supero a un defensa en un 1 contra 1?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment battre un défenseur en 1 contre 1 ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come supero un difensore nell'1 contro 1?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe pass ik een verdediger in een 1-tegen-1?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como eu passo por um zagueiro no 1 contra 1?"
+          }
+        }
+      }
+    },
     "How do I fix what my film review found?": {
       "localizations": {
         "de": {
@@ -69533,6 +71693,46 @@
         }
       }
     },
+    "I'll give you a nudge when it's time to train. One a day at most, never on a rest day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich erinnere dich, wenn es Zeit fürs Training ist. Höchstens einmal am Tag, nie an einem Ruhetag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te avisaré cuando toque entrenar. Como mucho una vez al día, nunca en día de descanso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je te fais signe quand c'est l'heure de t'entraîner. Une fois par jour maximum, jamais un jour de repos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti avviserò quando è ora di allenarti. Al massimo una volta al giorno, mai in un giorno di riposo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik geef je een seintje als het tijd is om te trainen. Hooguit één keer per dag, nooit op een rustdag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eu te dou um toque quando for hora de treinar. No máximo uma vez por dia, nunca em dia de descanso."
+          }
+        }
+      }
+    },
     "I'll make next week harder or easier from your answers. You can change it any time on the plan.": {
       "localizations": {
         "de": {
@@ -69689,6 +71889,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estou quicando o dia todo"
+          }
+        }
+      }
+    },
+    "INJURIES": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERLETZUNGEN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LESIONES"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BLESSURES"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INFORTUNI"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BLESSURES"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LESÕES"
           }
         }
       }
@@ -69973,6 +72213,46 @@
         }
       }
     },
+    "Improve every day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden Tag besser werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejorar cada día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progresser chaque jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migliorare ogni giorno"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke dag beter worden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhorar todo dia"
+          }
+        }
+      }
+    },
     "Improve my skills": {
       "localizations": {
         "de": {
@@ -70253,6 +72533,46 @@
         }
       }
     },
+    "In the starting 11": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Startelf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el once inicial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le onze de départ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nell'undici titolare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In de basiself"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No time titular"
+          }
+        }
+      }
+    },
     "In, in": {
       "localizations": {
         "de": {
@@ -70293,6 +72613,46 @@
         }
       }
     },
+    "Indoor / garage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drinnen / Garage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interior / garaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intérieur / garage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al chiuso / garage"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binnen / garage"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugar fechado / garagem"
+          }
+        }
+      }
+    },
     "Injured or season's over": {
       "localizations": {
         "de": {
@@ -70329,6 +72689,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Infortunato o stagione finita"
+          }
+        }
+      }
+    },
+    "Injuries": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verletzungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesiones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Infortuni"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blessures"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesões"
           }
         }
       }
@@ -70969,6 +73369,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Costa troppo"
+          }
+        }
+      }
+    },
+    "It sets your fuel targets and training load.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davon hängen deine Ernährungsziele und Trainingslast ab."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define tus objetivos de nutrición y tu carga de entreno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ça règle tes objectifs nutritionnels et ta charge d'entraînement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serve per i tuoi obiettivi alimentari e il carico di allenamento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bepaalt je voedingsdoelen en trainingsbelasting."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define suas metas de alimentação e sua carga de treino."
           }
         }
       }
@@ -75413,6 +77853,46 @@
         }
       }
     },
+    "Keep your place in the starting 11": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behalte deinen Platz in der Startelf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén tu puesto en el once inicial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garde ta place dans le onze de départ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni il posto nell'undici titolare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd je plek in de basiself"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha sua vaga no time titular"
+          }
+        }
+      }
+    },
     "Keep your speed going into the shot.": {
       "localizations": {
         "de": {
@@ -75689,6 +78169,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calcia con l'altro piede, o allontana la zona."
+          }
+        }
+      }
+    },
+    "Kickabouts with friends": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kicken mit Freunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pachangas con amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des matchs entre potes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partitelle con gli amici"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potjes met vrienden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelada com os amigos"
           }
         }
       }
@@ -76009,6 +78529,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Km questa settimana"
+          }
+        }
+      }
+    },
+    "Knee": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodilla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genou"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginocchio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joelho"
           }
         }
       }
@@ -80889,6 +83449,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Costruiamo il tuo gioco."
+          }
+        }
+      }
+    },
+    "Let's build your training plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass uns deinen Trainingsplan bauen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos a crear tu plan de entreno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Construisons ton plan d'entraînement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creiamo il tuo piano di allenamento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laten we je trainingsplan maken."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos montar seu plano de treino."
+          }
+        }
+      }
+    },
+    "Let's go": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est parti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andiamo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bora"
           }
         }
       }
@@ -86397,6 +89037,46 @@
         }
       }
     },
+    "Make every session count.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass jedes Training zählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz que cada sesión cuente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fais compter chaque séance."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai contare ogni sessione."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat elke training tellen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça cada treino valer."
+          }
+        }
+      }
+    },
     "Make five gates by putting pairs of cones 1 m apart, spread around a 10 m square.": {
       "localizations": {
         "de": {
@@ -86673,6 +89353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stringi la porticina a 1 m."
+          }
+        }
+      }
+    },
+    "Make the jump": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach den Sprung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da el salto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fais le saut"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai il salto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak de sprong"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dê o salto"
           }
         }
       }
@@ -88677,6 +91397,46 @@
         }
       }
     },
+    "Matching your style: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passend zu deinem Stil: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptando a tu estilo: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adapté à ton style : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adattato al tuo stile: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afstemmen op je stijl: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combinando com seu estilo: %@"
+          }
+        }
+      }
+    },
     "Meal Plans": {
       "localizations": {
         "de": {
@@ -89913,6 +92673,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mattina di allenamento"
+          }
+        }
+      }
+    },
+    "Most of my touches": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die meisten meiner Ballkontakte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mayoría de mis toques"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La plupart de mes touches"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La maggior parte dei miei tocchi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De meeste van mijn balcontacten"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A maioria dos meus toques"
+          }
+        }
+      }
+    },
+    "Most players train without a plan. You won't.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die meisten trainieren ohne Plan. Du nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mayoría entrena sin plan. Tú no."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La plupart s'entraînent sans plan. Pas toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La maggior parte si allena senza un piano. Tu no."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De meeste spelers trainen zonder plan. Jij niet."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A maioria treina sem plano. Você não."
           }
         }
       }
@@ -91757,6 +94597,46 @@
         }
       }
     },
+    "Never miss a session": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verpasse nie ein Training"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No te pierdas ninguna sesión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne rate aucune séance"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non saltare mai una sessione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis nooit een training"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca perca um treino"
+          }
+        }
+      }
+    },
     "Never on a recovery day.": {
       "localizations": {
         "de": {
@@ -93357,6 +96237,46 @@
         }
       }
     },
+    "No real difference": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein echter Unterschied"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin diferencia real"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de vraie différence"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna vera differenza"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen echt verschil"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem diferença real"
+          }
+        }
+      }
+    },
     "No reviews yet.": {
       "localizations": {
         "de": {
@@ -93513,6 +96433,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ancora nessuna sessione!"
+          }
+        }
+      }
+    },
+    "No team": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Team"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin equipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d'équipe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna squadra"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen team"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem time"
           }
         }
       }
@@ -95753,6 +98713,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un bicchiere durante il riscaldamento, a sorsi."
+          }
+        }
+      }
+    },
+    "One last thing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch eine letzte Sache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una última cosa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une dernière chose"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un'ultima cosa"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog één ding"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só mais uma coisa"
           }
         }
       }
@@ -98397,6 +101397,86 @@
         }
       }
     },
+    "Pace & agility": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo & Wendigkeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad y agilidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse et agilité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità e agilità"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snelheid & wendbaarheid"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade e agilidade"
+          }
+        }
+      }
+    },
+    "Pace, dribbling, running in behind": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo, Dribbling, Läufe in die Tiefe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad, regate, desmarques al espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse, dribbles, appels en profondeur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità, dribbling, inserimenti alle spalle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snelheid, dribbelen, diepe loopacties"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade, drible, infiltração nas costas"
+          }
+        }
+      }
+    },
     "Paid once. Yours forever.": {
       "localizations": {
         "de": {
@@ -98433,6 +101513,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pagato una volta. Tuo per sempre."
+          }
+        }
+      }
+    },
+    "Paid to play": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werde fürs Spielen bezahlt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me pagan por jugar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payé pour jouer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagato per giocare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betaald om te spelen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recebo para jogar"
           }
         }
       }
@@ -98753,6 +101873,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parco"
+          }
+        }
+      }
+    },
+    "Park or field": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park oder Wiese"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parque o campo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parc ou terrain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parco o prato"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park of grasveld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parque ou campinho"
           }
         }
       }
@@ -100277,6 +103437,46 @@
         }
       }
     },
+    "Passing & vision": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passspiel & Übersicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pase y visión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passes et vision"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaggi e visione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passing & overzicht"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe e visão"
+          }
+        }
+      }
+    },
     "Passing and Receiving": {
       "localizations": {
         "de": {
@@ -101437,6 +104637,46 @@
         }
       }
     },
+    "Pick up to three. Your first weeks are built around them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle bis zu drei. Deine ersten Wochen drehen sich darum."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige hasta tres. Tus primeras semanas giran en torno a ellas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis-en jusqu'à trois. Tes premières semaines sont construites autour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegline fino a tre. Le tue prime settimane ruotano attorno a loro."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies er maximaal drie. Je eerste weken draaien hierom."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha até três. Suas primeiras semanas giram em torno delas."
+          }
+        }
+      }
+    },
     "Pick what you did in it, so the review looks at the right things.": {
       "localizations": {
         "de": {
@@ -102037,6 +105277,46 @@
         }
       }
     },
+    "Plan unlocked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan freigeschaltet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan desbloqueado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan débloqué"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piano sbloccato"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan ontgrendeld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plano liberado"
+          }
+        }
+      }
+    },
     "Plank Shoulder Taps": {
       "localizations": {
         "de": {
@@ -102073,6 +105353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plank con tocchi alla spalla"
+          }
+        }
+      }
+    },
+    "Planning your training days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Trainingstage planen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificando tus días de entreno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planification de tes jours d'entraînement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianifico i tuoi giorni di allenamento"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je trainingsdagen plannen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planejando seus dias de treino"
           }
         }
       }
@@ -102397,6 +105717,86 @@
         }
       }
     },
+    "Play professionally": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profi werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugar como profesional"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devenir pro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diventare professionista"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profvoetballer worden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogar profissionalmente"
+          }
+        }
+      }
+    },
+    "Play style": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielstil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo de juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style de jeu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stile di gioco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speelstijl"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo de jogo"
+          }
+        }
+      }
+    },
     "Play the animation": {
       "localizations": {
         "de": {
@@ -102557,6 +105957,46 @@
         }
       }
     },
+    "Players who pick a number they can keep stick with it longer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer eine Zahl wählt, die er schafft, bleibt länger dran."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quien elige un número que puede cumplir aguanta más tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceux qui choisissent un rythme tenable tiennent plus longtemps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi sceglie un numero che può mantenere resiste più a lungo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie een aantal kiest dat hij volhoudt, houdt het langer vol."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem escolhe um número que consegue manter dura mais tempo."
+          }
+        }
+      }
+    },
     "Playing out from the back": {
       "localizations": {
         "de": {
@@ -102593,6 +106033,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Costruzione dal basso"
+          }
+        }
+      }
+    },
+    "Please read and tick each one before you start.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte lies und hake jeden Punkt ab, bevor du startest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee y marca cada una antes de empezar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lis et coche chaque point avant de commencer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi e spunta ogni voce prima di iniziare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lees en vink ze allemaal aan voordat je begint."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia e marque cada item antes de começar."
           }
         }
       }
@@ -107957,6 +111437,46 @@
         }
       }
     },
+    "Quad strain or a dead leg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerrung vorne oder Pferdekuss"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distensión del cuádriceps o un bocadillo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élongation du quadriceps ou une béquille"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiramento del quadricipite o una botta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrekte quadriceps of een dood been"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estiramento no quadríceps ou uma pancada"
+          }
+        }
+      }
+    },
     "Quality only: stop when you slow down.": {
       "localizations": {
         "de": {
@@ -109117,6 +112637,46 @@
         }
       }
     },
+    "Random drills": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zufällige Übungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejercicios al azar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercices au hasard"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esercizi a caso"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willekeurige oefeningen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios aleatórios"
+          }
+        }
+      }
+    },
     "Rank: %@. Show all badges": {
       "localizations": {
         "de": {
@@ -109433,6 +112993,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allunga in alto il braccio di quel lato."
+          }
+        }
+      }
+    },
+    "Reach the next level": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das nächste Level erreichen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir de nivel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer au niveau supérieur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salire di livello"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het volgende niveau halen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chegar ao próximo nível"
           }
         }
       }
@@ -111513,6 +115113,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimettiti in posizione e riparti."
+          }
+        }
+      }
+    },
+    "Rest": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riposo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rust"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso"
           }
         }
       }
@@ -113713,6 +117353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rotola, non spingere: la suola resta a contatto."
+          }
+        }
+      }
+    },
+    "Rotation / sub": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation / Joker"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotación / suplente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation / remplaçant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotazione / riserva"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotatie / wissel"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodízio / reserva"
           }
         }
       }
@@ -117037,6 +120717,46 @@
         }
       }
     },
+    "Save your plan, your training and your progress.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere deinen Plan, dein Training und deine Fortschritte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tu plan, tu entreno y tu progreso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde ton plan, ton entraînement et tes progrès."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva il tuo piano, i tuoi allenamenti e i tuoi progressi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar je plan, je training en je vooruitgang."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve seu plano, seus treinos e seu progresso."
+          }
+        }
+      }
+    },
     "Save your training and your progress.": {
       "localizations": {
         "de": {
@@ -119433,6 +123153,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shami kebab"
+          }
+        }
+      }
+    },
+    "Sharper %@, week after week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bessere %@, Woche für Woche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor %@, semana tras semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleure %@, semaine après semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ migliore, settimana dopo settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betere %@, week na week"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ melhor, semana após semana"
           }
         }
       }
@@ -124317,6 +128077,46 @@
         }
       }
     },
+    "So I know what to call you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit ich weiß, wie ich dich nennen soll."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para saber cómo llamarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour savoir comment t'appeler."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Così so come chiamarti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zodat ik weet hoe ik je moet noemen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eu saber como te chamar."
+          }
+        }
+      }
+    },
     "So a payment never surprises you.": {
       "localizations": {
         "de": {
@@ -124753,6 +128553,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "O apito do Socco: PRIII!"
+          }
+        }
+      }
+    },
+    "Socco, your AI coach": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, dein KI-Coach"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, tu entrenador con IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, ton coach IA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, il tuo coach IA"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, je AI-coach"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socco, seu treinador com IA"
           }
         }
       }
@@ -126593,6 +130433,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bevanda isotonica"
+          }
+        }
+      }
+    },
+    "Sprain or pain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstauchung oder Schmerzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esguince o dolor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entorse ou douleur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distorsione o dolore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuiking of pijn"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entorse ou dor"
           }
         }
       }
@@ -132597,6 +136477,46 @@
         }
       }
     },
+    "Starters who keep training on their own keep their spot.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stammspieler, die allein weitertrainieren, behalten ihren Platz."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los titulares que siguen entrenando por su cuenta conservan su puesto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les titulaires qui continuent à s'entraîner seuls gardent leur place."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I titolari che continuano ad allenarsi da soli mantengono il posto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basisspelers die zelf blijven trainen, houden hun plek."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titulares que continuam treinando sozinhos mantêm a vaga."
+          }
+        }
+      }
+    },
     "Stat": {
       "localizations": {
         "de": {
@@ -135477,6 +139397,46 @@
         }
       }
     },
+    "Strain or pain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerrung oder Schmerzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distensión o dolor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élongation ou douleur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiramento o dolore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrekking of pijn"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estiramento ou dor"
+          }
+        }
+      }
+    },
     "Strawberries": {
       "localizations": {
         "de": {
@@ -135593,6 +139553,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forza"
+          }
+        }
+      }
+    },
+    "Strength & duels": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kraft & Zweikämpfe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuerza y duelos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force et duels"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forza e duelli"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kracht & duels"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Força e disputas"
+          }
+        }
+      }
+    },
+    "Strength, duels, a big shot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kraft, Zweikämpfe, ein harter Schuss"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuerza, duelos, un gran disparo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force, duels, une grosse frappe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forza, duelli, un gran tiro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kracht, duels, een harde trap"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Força, disputas, um chute forte"
           }
         }
       }
@@ -138717,6 +142757,46 @@
         }
       }
     },
+    "TRAINING DAYS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TRAININGSTAGE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÍAS DE ENTRENO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JOURS D'ENTRAÎNEMENT"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIORNI DI ALLENAMENTO"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TRAININGSDAGEN"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DIAS DE TREINO"
+          }
+        }
+      }
+    },
     "TRAINING TOOLS": {
       "localizations": {
         "de": {
@@ -140117,6 +144197,46 @@
         }
       }
     },
+    "Tap your spot. Every drill is built for it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf deine Position. Jede Übung ist dafür gemacht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca tu posición. Cada ejercicio está hecho para ella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche ton poste. Chaque exercice est conçu pour lui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca il tuo ruolo. Ogni esercizio è fatto per lui."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op je positie. Elke oefening is ervoor gemaakt."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque na sua posição. Cada exercício é feito para ela."
+          }
+        }
+      }
+    },
     "Taps while you turn": {
       "localizations": {
         "de": {
@@ -140353,6 +144473,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contano sia gli allenamenti di squadra che quelli da solo."
+          }
+        }
+      }
+    },
+    "Team practice and training on your own both count. The other days are for recovery.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teamtraining und Training allein zählen beide. Die anderen Tage sind zur Erholung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentan los entrenos con el equipo y los que haces solo. Los demás días son para recuperar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'entraînement en équipe et seul comptent tous les deux. Les autres jours servent à récupérer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contano sia gli allenamenti di squadra sia quelli da solo. Gli altri giorni sono per recuperare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teamtraining en zelf trainen tellen allebei. De andere dagen zijn om te herstellen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treino com o time e treino sozinho contam. Os outros dias são para recuperação."
           }
         }
       }
@@ -141473,6 +145633,206 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'IA sta guardando il tuo video…"
+          }
+        }
+      }
+    },
+    "The Maestro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Maestro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Maestro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Maestro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Maestro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Maestro"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Maestro"
+          }
+        }
+      }
+    },
+    "The Playmaker": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Spielmacher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Creador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Meneur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Regista"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Spelmaker"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Armador"
+          }
+        }
+      }
+    },
+    "The Powerhouse": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Kraftpaket"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Potente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Force de la nature"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Potente"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Krachtpatser"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fortão"
+          }
+        }
+      }
+    },
+    "The Speedster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Sprinter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Velocista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Sprinteur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Velocista"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Sprinter"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Velocista"
+          }
+        }
+      }
+    },
+    "The Technician": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Techniker"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Técnico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Technicien"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Tecnico"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Technicus"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Técnico"
           }
         }
       }
@@ -143597,6 +147957,46 @@
         }
       }
     },
+    "Thigh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oberschenkel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muslo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuisse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coscia"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bovenbeen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coxa"
+          }
+        }
+      }
+    },
     "Thigh Control": {
       "localizations": {
         "de": {
@@ -143913,6 +148313,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non si può annullare. Profilo, posizione in classifica e backup verranno eliminati. Gli allenamenti su questo telefono restano."
+          }
+        }
+      }
+    },
+    "This isn't medical advice. If something hurts, stop and see a doctor or physio.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist keine medizinische Beratung. Wenn etwas wehtut, hör auf und geh zu einem Arzt oder Physio."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto no es consejo médico. Si algo duele, para y ve a un médico o fisio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce n'est pas un avis médical. Si quelque chose fait mal, arrête et consulte un médecin ou un kiné."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo non è un consiglio medico. Se qualcosa fa male, fermati e vai da un medico o fisioterapista."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is geen medisch advies. Doet iets pijn, stop dan en ga naar een arts of fysio."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isto não é conselho médico. Se algo doer, pare e procure um médico ou fisioterapeuta."
           }
         }
       }
@@ -148789,6 +153229,46 @@
         }
       }
     },
+    "Training around": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rücksicht auf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrenando alrededor de"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ménageant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allenamento attorno a"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trainen rondom"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treinando em volta de"
+          }
+        }
+      }
+    },
     "Training breakfast": {
       "localizations": {
         "de": {
@@ -149025,6 +153505,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempo di allenamento"
+          }
+        }
+      }
+    },
+    "Training to earn one": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trainiere, um eins zu finden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entreno para conseguir uno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je m'entraîne pour en trouver une"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi alleno per trovarne una"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train om er een te vinden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treinando para conseguir um"
           }
         }
       }
@@ -152029,6 +156549,46 @@
         }
       }
     },
+    "University or college team": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uni- oder College-Team"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equipo universitario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Équipe universitaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Squadra universitaria"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universiteitsteam"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time universitário"
+          }
+        }
+      }
+    },
     "Unknown": {
       "localizations": {
         "de": {
@@ -152225,6 +156785,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carica"
+          }
+        }
+      }
+    },
+    "Upload a clip and get the drills that fix what went wrong.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Clip hoch und bekomme die Übungen, die deine Fehler beheben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sube un clip y recibe los ejercicios que corrigen lo que salió mal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie une vidéo et reçois les exercices qui corrigent ce qui n'a pas marché."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica un video e ricevi gli esercizi che correggono ciò che è andato storto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload een clip en krijg de oefeningen die oplossen wat misging."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie um vídeo e receba os exercícios que corrigem o que deu errado."
           }
         }
       }
@@ -153425,6 +158025,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Visione di gioco"
+          }
+        }
+      }
+    },
+    "Vision and the killer pass": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht und der tödliche Pass"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visión y el pase letal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vision et la passe décisive"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visione e il passaggio decisivo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overzicht en de beslissende pass"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visão e o passe decisivo"
           }
         }
       }
@@ -155429,6 +160069,46 @@
         }
       }
     },
+    "Walk into trials ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh vorbereitet ins Probetraining"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega preparado a las pruebas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrive prêt aux essais"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriva pronto ai provini"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kom klaar voor proeftrainingen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chegue pronto às peneiras"
+          }
+        }
+      }
+    },
     "Walk slowly back down.": {
       "localizations": {
         "de": {
@@ -156469,6 +161149,46 @@
         }
       }
     },
+    "We'll get you ready for trials: sharp on the ball and fit enough to last.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir machen dich fit fürs Probetraining: sicher am Ball und mit genug Ausdauer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te prepararemos para las pruebas: fino con el balón y en forma para aguantar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On te prépare pour les essais : à l'aise avec le ballon et assez en forme pour tenir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti prepariamo ai provini: preciso col pallone e in forma per durare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We maken je klaar voor proeftrainingen: scherp aan de bal en fit genoeg om vol te houden."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos te preparar para as peneiras: afiado com a bola e em forma para aguentar."
+          }
+        }
+      }
+    },
     "We'll set your calories and protein around it.": {
       "localizations": {
         "de": {
@@ -157105,6 +161825,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semana %lld concluída! 🎉"
+          }
+        }
+      }
+    },
+    "Week 1": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche 1"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine 1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settimana 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 1"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 1"
+          }
+        }
+      }
+    },
+    "Week 2": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche 2"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine 2"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settimana 2"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 2"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 2"
+          }
+        }
+      }
+    },
+    "Week 4": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche 4"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 4"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine 4"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settimana 4"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 4"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana 4"
           }
         }
       }
@@ -157869,6 +162709,46 @@
         }
       }
     },
+    "What are you working towards?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worauf arbeitest du hin?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál es tu meta?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel est ton objectif ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual è il tuo obiettivo?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar werk je naartoe?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual é o seu objetivo?"
+          }
+        }
+      }
+    },
     "What builds it: %@": {
       "localizations": {
         "de": {
@@ -158229,6 +163109,46 @@
         }
       }
     },
+    "What should we improve first?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was sollen wir zuerst verbessern?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué mejoramos primero?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qu'est-ce qu'on améliore en premier ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa miglioriamo per primo?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat moeten we eerst verbeteren?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que vamos melhorar primeiro?"
+          }
+        }
+      }
+    },
     "What to eat before and after your match.": {
       "localizations": {
         "de": {
@@ -158389,6 +163309,86 @@
         }
       }
     },
+    "What your plan trains first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was dein Plan zuerst trainiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que tu plan entrena primero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que ton plan travaille en premier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa allena per primo il tuo piano"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat je plan eerst traint"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que seu plano treina primeiro"
+          }
+        }
+      }
+    },
+    "What's your gender?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist dein Geschlecht?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál es tu género?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel est ton genre ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual è il tuo genere?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is je geslacht?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual é o seu gênero?"
+          }
+        }
+      }
+    },
     "What's your main goal, %@?": {
       "localizations": {
         "de": {
@@ -158465,6 +163465,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Come ti chiami?"
+          }
+        }
+      }
+    },
+    "What's your play style?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie ist dein Spielstil?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál es tu estilo de juego?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel est ton style de jeu ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual è il tuo stile di gioco?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is je speelstijl?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual é o seu estilo de jogo?"
+          }
+        }
+      }
+    },
+    "What's your spot in the team?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welchen Platz hast du im Team?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué papel tienes en el equipo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle est ta place dans l'équipe ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual è il tuo posto in squadra?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is je plek in het team?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual é o seu lugar no time?"
           }
         }
       }
@@ -158709,6 +163789,46 @@
         }
       }
     },
+    "Where": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde"
+          }
+        }
+      }
+    },
     "Where did you find us": {
       "localizations": {
         "de": {
@@ -158825,6 +163945,166 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dove giochi, %@?"
+          }
+        }
+      }
+    },
+    "Where do you play?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo spielst du?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Dónde juegas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où joues-tu ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove giochi?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar speel je?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde você joga?"
+          }
+        }
+      }
+    },
+    "Where will you train, %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo trainierst du, %@?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Dónde vas a entrenar, %@?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où vas-tu t'entraîner, %@ ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove ti allenerai, %@?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar ga je trainen, %@?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde você vai treinar, %@?"
+          }
+        }
+      }
+    },
+    "Where you train": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo du trainierst"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde entrenas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où tu t'entraînes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove ti alleni"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar je traint"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde você treina"
+          }
+        }
+      }
+    },
+    "Which days do you train?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An welchen Tagen trainierst du?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué días entrenas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quels jours t'entraînes-tu ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In quali giorni ti alleni?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op welke dagen train je?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em quais dias você treina?"
           }
         }
       }
@@ -159465,6 +164745,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Con la palla tra i piedi"
+          }
+        }
+      }
+    },
+    "With your plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit deinem Plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con tu plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec ton plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con il tuo piano"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met je plan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com seu plano"
           }
         }
       }
@@ -162029,6 +167349,46 @@
         }
       }
     },
+    "You said %@ comes first, so it's in your sessions every week.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast gesagt, %@ ist dir am wichtigsten, also steckt es jede Woche in deinen Einheiten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dijiste que %@ es lo primero, así que estará en tus sesiones cada semana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as dit que %@ passe en premier, alors c'est dans tes séances chaque semaine."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai detto che %@ viene prima, quindi è nelle tue sessioni ogni settimana."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zei dat %@ voorop staat, dus het zit elke week in je trainingen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você disse que %@ vem primeiro, então está nos seus treinos toda semana."
+          }
+        }
+      }
+    },
     "You train %lld days a week, so today is for rest: easy stretches at home, water and sleep.": {
       "localizations": {
         "de": {
@@ -162693,6 +168053,46 @@
         }
       }
     },
+    "Your Soccer Lab plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Soccer Lab Plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan de Soccer Lab"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan Soccer Lab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano Soccer Lab"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Soccer Lab plan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano do Soccer Lab"
+          }
+        }
+      }
+    },
     "Your Soccer Lab plan starts then. You can manage it in Settings, under your name, Subscriptions.": {
       "localizations": {
         "de": {
@@ -162853,6 +168253,46 @@
         }
       }
     },
+    "Your best football starts here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein bester Fußball beginnt hier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu mejor fútbol empieza aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton meilleur football commence ici"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo miglior calcio inizia qui"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je beste voetbal begint hier"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu melhor futebol começa aqui"
+          }
+        }
+      }
+    },
     "Your clearances are not getting the ball out of danger. Go for height and distance, toward the side.": {
       "localizations": {
         "de": {
@@ -162973,6 +168413,86 @@
         }
       }
     },
+    "Your drills are built around the way you actually play.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Übungen passen zu der Art, wie du wirklich spielst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus ejercicios se basan en cómo juegas de verdad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes exercices sont construits autour de ta vraie façon de jouer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi esercizi sono costruiti su come giochi davvero."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je oefeningen passen bij hoe jij echt speelt."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus exercícios são montados em volta do jeito que você joga de verdade."
+          }
+        }
+      }
+    },
+    "Your drills are picked to fit this space.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Übungen werden für diesen Platz ausgewählt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus ejercicios se eligen para este espacio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes exercices sont choisis pour cet espace."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi esercizi sono scelti per questo spazio."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je oefeningen worden voor deze ruimte gekozen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus exercícios são escolhidos para caber nesse espaço."
+          }
+        }
+      }
+    },
     "Your feet look after the ball while your head is busy.": {
       "localizations": {
         "de": {
@@ -163009,6 +168529,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "I piedi si occupano del pallone mentre la testa è impegnata."
+          }
+        }
+      }
+    },
+    "Your first block runs until": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein erster Block läuft bis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu primer bloque dura hasta el"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton premier bloc dure jusqu'au"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo primo blocco dura fino al"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je eerste blok loopt tot"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu primeiro bloco vai até"
           }
         }
       }
@@ -163169,6 +168729,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo codice settimana gratis è legato al tuo account."
+          }
+        }
+      }
+    },
+    "Your goal shapes the player we build.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Ziel bestimmt, welchen Spieler wir aus dir machen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu meta define al jugador que vamos a construir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton objectif façonne le joueur qu'on va construire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo obiettivo decide il giocatore che costruiremo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je doel bepaalt welke speler we van je maken."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu objetivo define o jogador que vamos construir."
           }
         }
       }
@@ -163653,6 +169253,46 @@
         }
       }
     },
+    "Your plan is built to change this, or protect it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan soll das ändern oder sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan está hecho para cambiarlo o protegerlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan est fait pour changer ça, ou le garder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano serve a cambiarlo, o a difenderlo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan is gemaakt om dit te veranderen, of te behouden."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano foi feito para mudar isso, ou proteger."
+          }
+        }
+      }
+    },
     "Your plan is ready": {
       "localizations": {
         "de": {
@@ -163693,6 +169333,86 @@
         }
       }
     },
+    "Your plan is ready.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan ist fertig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan está listo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan est prêt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano è pronto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan is klaar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano está pronto."
+          }
+        }
+      }
+    },
+    "Your plan leaves out the hardest sprints, jumps and strikes for these. Take an injury off once it's healed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan lässt dafür die härtesten Sprints, Sprünge und Schüsse weg. Entferne eine Verletzung, sobald sie verheilt ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan quita los sprints, saltos y disparos más duros para estas. Quita una lesión cuando se haya curado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan évite les sprints, sauts et frappes les plus durs pour celles-ci. Retire une blessure une fois guérie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano esclude gli scatti, i salti e i tiri più duri per questi. Togli un infortunio quando è guarito."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan laat hiervoor de zwaarste sprints, sprongen en trappen weg. Haal een blessure weg zodra die genezen is."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano deixa de fora os sprints, saltos e chutes mais pesados para essas. Tire uma lesão quando estiver curada."
+          }
+        }
+      }
+    },
     "Your plan misses you": {
       "localizations": {
         "de": {
@@ -163729,6 +169449,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seu plano está com saudade"
+          }
+        }
+      }
+    },
+    "Your plan trains around them, never through them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan trainiert um sie herum, nie durch sie hindurch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan entrena alrededor de ellas, nunca a través."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan s'entraîne autour, jamais à travers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano ci lavora intorno, mai sopra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan traint eromheen, nooit erdoorheen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano treina em volta delas, nunca por cima."
+          }
+        }
+      }
+    },
+    "Your predicted progress": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein erwarteter Fortschritt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu progreso previsto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes progrès prévus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi progressi previsti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je verwachte vooruitgang"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu progresso previsto"
           }
         }
       }
@@ -166093,6 +171893,46 @@
         }
       }
     },
+    "now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jetzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ora"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nu"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agora"
+          }
+        }
+      }
+    },
     "nutrition plans": {
       "localizations": {
         "de": {
@@ -166369,6 +172209,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "si rinnova il %@"
+          }
+        }
+      }
+    },
+    "reps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wdh."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rép."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rip."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "herh."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reps"
           }
         }
       }
@@ -167089,6 +172969,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "stiamo creando il tuo piano"
+          }
+        }
+      }
+    },
+    "your plan is ready.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dein Plan ist fertig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tu plan está listo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ton plan est prêt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il tuo piano è pronto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "je plan is klaar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seu plano está pronto."
           }
         }
       }

@@ -1,6 +1,6 @@
 // The last steps of onboarding (2026-11-21).
-//   AGREE   right after Welcome: the player confirms the basics (age, training safety, AI, terms) before anything else.
-//           Ali: "one legal acknowledgment page which will pop at the start".
+//   AGREE   the player confirms the basics (age, training safety, AI, terms). Moved from the start to just before the
+//           account and the paywall in onboarding v5 (2026-12-12, user: "the consent form goes last, before the paywall").
 //   BUILD   after the account: a short "we're building your plan" sequence, a ring counting to 100% while each step
 //           ticks off. It is a presentation of work the app really does (the plan comes from their answers).
 //   READY   "your plan is ready": their position, level, goal, training days and the three skills the plan trains
@@ -18,12 +18,12 @@ struct AgreeStep: View {
     @State private var terms = false
 
     var body: some View {
-        OBShell(ctx: ctx, title: "Before you start", sub: Text("Please read and tick each one."),
+        OBShell(ctx: ctx, title: "One last thing", sub: Text("Please read and tick each one before you start."),
                 cta: "I agree", canNext: age && safety && terms,
                 onNext: {
                     store.answers.agreedAt = Date()
                     ctx.next()
-                }) {
+                }, socco: false) {
             VStack(alignment: .leading, spacing: 12) {
                 tick($age, "I'm 13 or older, or I use Soccer Lab with a parent or guardian's permission.")
                 tick($safety, "I train at my own risk. I'll warm up, train in a safe space, and stop if anything hurts.")
@@ -68,8 +68,9 @@ struct BuildPlanStep: View {
 
     private var steps: [String] {
         let a = store.answers
-        return ["Reading your answers", String(localized: "Looking at your position: \(lower(a.positionName))"), "Picking your focus skills",
-                "Building your drill list", "Planning your training week", "Setting the difficulty", "Locking in your plan"]
+        return ["Reading your answers", String(localized: "Looking at your position: \(lower(a.positionName))"),
+                a.playStyle.map { String(localized: "Matching your style: \(lower(tr($0)))") } ?? "Picking your focus skills",
+                "Fitting drills to your space", "Planning your training days", "Setting the difficulty", "Locking in your plan"]
     }
 
     var body: some View {
@@ -140,69 +141,157 @@ struct BuildPlanStep: View {
 
 // MARK: - ready
 
+/// "Your plan is ready" (v5, 2026-12-12): the date the first block ends, a predicted-progress picture that draws itself,
+/// the plan in one card (built from their answers), and the three skills it trains first. Then the consent page.
 struct PlanReadyStep: View {
     let ctx: OBContext
     @Environment(AppStore.self) private var store
+    @State private var drawn = false
 
     var body: some View {
         let a = store.answers
-        let focus = PlanReadyStep.focus(a.position)
         let target = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
-        OBShell(ctx: ctx, title: String(localized: "\(a.firstName), your plan is ready"), sub: nil, cta: "See my plan",
-                onNext: { ctx.finish() }) {
+        OBShell(ctx: ctx, title: String(localized: "\(a.firstName), your plan is ready"), cta: "Start my plan", socco: false) {
             VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("YOUR FIRST 4 WEEKS · UNTIL").font(F.round(12, .heavy)).kerning(1.3).foregroundStyle(C.muted)
-                    Text(target.formatted(.dateTime.day().month(.wide).year())).font(.system(size: 26, weight: .heavy))
-                        .foregroundStyle(C.brandHi)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Your first block runs until").font(F.round(14, .semibold)).foregroundStyle(C.muted)
+                    Text(target.formatted(.dateTime.day().month(.wide).year().locale(Lang.locale)))
+                        .font(.system(size: 28, weight: .heavy)).foregroundStyle(C.brandHi)
                 }
-                VStack(spacing: 0) {
-                    row("Position", a.positionName)
-                    row("Level", a.level ?? "Your level")
-                    row("Main goal", a.goal ?? "Improve my skills")
-                    row("Training", String(localized: "\(a.trainingDaysPerWeek) days a week · recovery on the rest"))
-                }
-                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800))
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("WHAT YOUR PLAN TRAINS FIRST").font(F.round(12, .heavy)).kerning(1.3).foregroundStyle(C.muted)
-                    ForEach(Array(focus.enumerated()), id: \.offset) { i, s in
-                        HStack(spacing: 12) {
-                            Text("#\(i + 1)").font(F.round(14, .heavy)).foregroundStyle(C.brandHi).frame(width: 30, alignment: .leading)
-                            Text(s).font(F.round(16, .bold)).foregroundStyle(C.creme)
-                            Spacer()
-                            Capsule().fill(C.char700).frame(width: 90, height: 8)
-                                .overlay(alignment: .leading) { Capsule().fill(C.brand).frame(width: 90 * [0.9, 0.7, 0.5][i], height: 8) }
-                        }
-                    }
-                    Text("Picked for your position (\(lower(a.positionName))). Your daily sessions mix these with ball work everyone needs.")
-                        .font(F.round(13, .medium)).foregroundStyle(C.muted).fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(16)
-                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char850)
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(C.line, lineWidth: 1)))
+                PredictedGrowth(drawn: drawn, days: a.trainingDaysPerWeek)
+                planCard(a)
+                trainsFirst(a)
             }
         }
+        .onAppear { withAnimation(.easeOut(duration: 1.4).delay(0.3)) { drawn = true } }
+    }
+
+    private func planCard(_ a: Answers) -> some View {
+        let days = (a.trainWeekdays ?? []).map { String(weekdayName($0).prefix(3)) }.joined(separator: " · ")
+        return VStack(spacing: 0) {
+            row("Position", a.positionName)
+            if let s = a.playStyle { row("Play style", tr(s)) }
+            if let g = a.goal { row("Main goal", tr(g)) }
+            row("Training", days.isEmpty ? String(localized: "\(a.trainingDaysPerWeek) days a week") : days)
+            if let s = a.space { row("Where", tr(s)) }
+            if let i = a.injuries, !i.isEmpty { row("Training around", i.map { tr($0) }.joined(separator: ", ")) }
+        }
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800)
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(C.line, lineWidth: 1)))
+    }
+
+    private func trainsFirst(_ a: Answers) -> some View {
+        let focus = PlanReadyStep.focus(a)
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("What your plan trains first").font(F.round(15, .bold)).foregroundStyle(C.creme)
+            ForEach(Array(focus.enumerated()), id: \.offset) { i, s in
+                HStack(spacing: 12) {
+                    Text("\(i + 1)").font(F.round(13, .heavy)).foregroundStyle(.white)
+                        .frame(width: 24, height: 24).background(Circle().fill(i == 0 ? C.brand : C.char600))
+                    Text(tr(s)).font(F.round(16, .bold)).foregroundStyle(C.creme)
+                    Spacer()
+                    Capsule().fill(C.char700).frame(width: 90, height: 8)
+                        .overlay(alignment: .leading) {
+                            Capsule().fill(C.brand).frame(width: drawn ? 90 * [0.9, 0.7, 0.5][i] : 0, height: 8)
+                        }
+                }
+            }
+            Text(a.improve?.isEmpty == false
+                 ? String(localized: "From what you asked for and what your position needs. Every session mixes them with ball work everyone needs.")
+                 : String(localized: "Picked for your position (\(lower(a.positionName))). Your daily sessions mix these with ball work everyone needs."))
+                .font(F.round(13, .medium)).foregroundStyle(C.muted).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char850)
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(C.line, lineWidth: 1)))
     }
 
     private func row(_ k: String, _ v: String) -> some View {
-        HStack {
+        HStack(alignment: .firstTextBaseline) {
             Text(k).font(F.round(15, .semibold)).foregroundStyle(C.muted)
             Spacer(minLength: 12)
-            Text(v).font(F.round(15, .bold)).foregroundStyle(C.creme).multilineTextAlignment(.trailing)
+            Text(verbatim: v).font(F.round(15, .bold)).foregroundStyle(C.creme).multilineTextAlignment(.trailing)
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
     }
 
-    /// The three skills a position's plan leans on most (from LabPlan.focus).
+    private static let nice = ["First touch": "First Touch", "Ball mastery": "Ball Mastery", "Core": "Core Strength", "Runs": "Speed",
+                               "Fitness": "Power"]
+
+    /// The three skills the plan leads with: their own picks woven into the position's rotation (LabPlan.blocks).
+    static func focus(_ a: Answers) -> [String] {
+        var out: [String] = []
+        for s in LabPlan.blocks(a) where !out.contains(nice[s] ?? s) { out.append(nice[s] ?? s) }
+        return Array((out + ["Ball Mastery", "First Touch", "Speed"]).prefix(3))
+    }
+
+    /// The position-only version (older callers).
     static func focus(_ position: String) -> [String] {
-        let nice = ["First touch": "First Touch", "Ball mastery": "Ball Mastery", "Core": "Core Strength", "Runs": "Speed"]
-        var count: [String: Int] = [:], order: [String] = []
-        for id in LabPlan.focus(LabPlan.group(position)) where Library.shared.has(id) {
-            let s = Library.shared.drill(id).skill
-            if count[s] == nil { order.append(s) }
-            count[s, default: 0] += 1
+        var a = Answers()
+        a.position = position
+        return focus(a)
+    }
+}
+
+/// A picture of steady training with the plan against training alone, over the first block. It draws itself in, and
+/// says plainly that it is an illustration.
+struct PredictedGrowth: View {
+    let drawn: Bool
+    let days: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Your predicted progress").font(F.round(15, .bold)).foregroundStyle(C.creme)
+                Spacer()
+                Text("\(days) days/week").font(F.round(12, .semibold)).foregroundStyle(C.muted)
+            }
+            ZStack(alignment: .topLeading) {
+                GrowthLine(steep: false).trim(from: 0, to: drawn ? 1 : 0)
+                    .stroke(C.muted.opacity(0.7), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [6, 6]))
+                GrowthLine(steep: true).trim(from: 0, to: drawn ? 1 : 0)
+                    .stroke(LinearGradient(colors: [C.brand, C.brandHi], startPoint: .leading, endPoint: .trailing),
+                            style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .shadow(color: C.brand.opacity(0.6), radius: 8)
+            }
+            .frame(height: 96)
+            HStack {
+                Text("Today"); Spacer(); Text("Week 2"); Spacer(); Text("Week 4")
+            }
+            .font(F.round(11, .bold)).foregroundStyle(C.muted)
+            HStack(spacing: 14) {
+                legend(C.brand, "With your plan")
+                legend(C.muted, "Training alone")
+                Spacer(minLength: 0)
+            }
+            Text("An illustration of steady training with a plan, not a promise.")
+                .font(F.round(10, .medium)).foregroundStyle(C.char600)
         }
-        let top = order.sorted { (count[$0] ?? 0) > (count[$1] ?? 0) }.prefix(3).map { nice[$0] ?? $0 }
-        return top.count == 3 ? Array(top) : Array((top + ["Ball Mastery", "First Touch", "Speed"]).prefix(3))
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800)
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(C.line, lineWidth: 1)))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func legend(_ c: Color, _ t: LocalizedStringKey) -> some View {
+        HStack(spacing: 6) {
+            Circle().fill(c).frame(width: 8, height: 8)
+            Text(t).font(F.round(12, .semibold)).foregroundStyle(C.creme2)
+        }
+    }
+}
+
+/// The two progress lines: a steady climb with the plan, a slow one without.
+struct GrowthLine: Shape {
+    let steep: Bool
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        for i in 0...40 {
+            let x = Double(i) / 40
+            let y: Double = steep ? 0.9 - 0.8 * (x + 0.05 * sin(x * 9) * x) : 0.9 - 0.25 * x
+            let pt = CGPoint(x: r.minX + CGFloat(x) * r.width, y: r.minY + CGFloat(min(1, max(0, y))) * r.height)
+            if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
+        }
+        return p
     }
 }

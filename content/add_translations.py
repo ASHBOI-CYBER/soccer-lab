@@ -4,12 +4,13 @@ sys.path.insert(0, "content")
 from tr_training_v2_ui import UI
 from tr_training_v2_cues_a import CUES_A
 from tr_training_v2_cues_b import CUES_B
+from tr_onboarding_v5 import OB5
 
 LANGS = ["de", "es", "fr", "it", "nl", "pt"]
 P = "SoccerMax/Resources/Localizable.xcstrings"
 doc = json.load(open(P, encoding="utf-8"))
 cat = doc["strings"]
-allt = {**UI, **CUES_A, **CUES_B}
+allt = {**UI, **CUES_A, **CUES_B, **OB5}
 lib = json.load(open("SoccerMax/Resources/library.json", encoding="utf-8"))
 cues = {k["c"] for m in lib["motions"].values() for k in m["keys"] if k.get("c")}
 errs = [f"cue not translated: {c}" for c in sorted(cues) if c not in cat and c not in allt]

@@ -84,6 +84,7 @@ struct SoccerMaxPaywall: View {
                 headline(a)
                 outcomes(a)
                 growth(a)
+                timeline
                 rating
                 plans
                 if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays) }
@@ -171,8 +172,12 @@ struct SoccerMaxPaywall: View {
     private func headline(_ a: Answers) -> some View {
         let name = a.firstName.trimmingCharacters(in: .whitespaces)
         let title: Text = (name.isEmpty || name == "Player")
-            ? Text("Let's build your game.").foregroundStyle(C.creme)
-            : Text("\(name), ").foregroundStyle(C.brand) + Text("let's build your game.").foregroundStyle(C.creme)
+            ? Text("Your plan is ready.").foregroundStyle(C.creme)
+            : Text("\(name), ").foregroundStyle(C.brand) + Text("your plan is ready.").foregroundStyle(C.creme)
+        // onboarding v5: say back what they asked for
+        let first = a.improve?.first.map { lower(tr($0)) }
+        let sub = first.map { String(localized: "You said \($0) comes first, so it's in your sessions every week.") }
+            ?? String(localized: "Every skill you want can be trained.")
         return VStack(spacing: 10) {
             Label(eyebrow(a), systemImage: "bolt.fill")
                 .font(F.round(13, .heavy)).kerning(2).foregroundStyle(C.brandHi)
@@ -181,7 +186,7 @@ struct SoccerMaxPaywall: View {
                 .font(.system(size: 27, weight: .heavy))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Every skill you want can be trained.")
+            Text(verbatim: sub)
                 .font(F.round(15, .medium)).foregroundStyle(C.muted)
                 .multilineTextAlignment(.center)
         }
@@ -197,11 +202,20 @@ struct SoccerMaxPaywall: View {
         case "Midfielder": role = "midfielder"
         default: role = (a.position == "LW" || a.position == "RW") ? "winger" : "attacker"
         }
+        let third = a.improve?.first.map { String(localized: "Sharper \(lower(tr($0))), week after week") }
+            ?? String(localized: "Turn practice into more game time")
+        let fourth: String
+        switch a.teamRole {
+        case "Starter": fourth = String(localized: "Keep your place in the starting 11")
+        case "Rotation / sub", "Bench": fourth = String(localized: "Earn more minutes on match day")
+        case "No team": fourth = String(localized: "Walk into trials ready")
+        default: fourth = String(localized: "Stand out every time you play")
+        }
         let rows: [(String, Color, String)] = [
-            ("flame.fill", Color(hex: 0xFF9F43), "Walk into every match ready"),
+            ("flame.fill", Color(hex: 0xFF9F43), String(localized: "Walk into every match ready")),
             ("shield.lefthalf.filled", C.brandHi, String(localized: "Become the \(tr(role)) your team relies on")),
-            ("bolt.fill", Color(hex: 0xF5C542), "Turn practice into more game time"),
-            ("trophy.fill", C.gold, "Stand out every time you play"),
+            ("bolt.fill", Color(hex: 0xF5C542), third),
+            ("trophy.fill", C.gold, fourth),
         ]
         return VStack(alignment: .leading, spacing: 10) {
             ForEach(rows.indices, id: \.self) { i in
@@ -249,6 +263,33 @@ struct SoccerMaxPaywall: View {
         .padding(.horizontal, 16).padding(.vertical, 12)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(C.char800)
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line, lineWidth: 1)))
+    }
+
+    /// Today -> week 1 -> the end of the first block: what happens when.
+    private var timeline: some View {
+        let end = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
+        let stops: [(String, String)] = [
+            (String(localized: "Today"), String(localized: "Plan unlocked")),
+            (String(localized: "Week 1"), String(localized: "First sessions done")),
+            (end.formatted(.dateTime.day().month(.abbreviated).locale(Lang.locale)), String(localized: "First block done")),
+        ]
+        return HStack(alignment: .top, spacing: 0) {
+            ForEach(stops.indices, id: \.self) { i in
+                VStack(spacing: 6) {
+                    Circle().fill(i == 0 ? C.brand : C.char700).frame(width: 14, height: 14)
+                        .overlay(Circle().stroke(C.brandHi, lineWidth: i == 0 ? 2 : 1))
+                    Text(verbatim: stops[i].0).font(F.round(13, .heavy)).foregroundStyle(i == 0 ? C.brandHi : C.creme)
+                    Text(verbatim: stops[i].1).font(F.round(11, .medium)).foregroundStyle(C.muted)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .background(alignment: .top) {
+            Rectangle().fill(LinearGradient(colors: [C.brand, C.char600], startPoint: .leading, endPoint: .trailing))
+                .frame(height: 2).padding(.horizontal, 50).padding(.top, 6)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private var rating: some View {

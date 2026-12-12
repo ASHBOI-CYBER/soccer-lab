@@ -42,6 +42,9 @@
 		4C5F814D437F431CEC5E5A36 /* library.json in Resources */ = {isa = PBXBuildFile; fileRef = 45B6D9E7D9276BDE7146C0F1 /* library.json */; };
 		4C80A30752B8BB54C2EA1CA9 /* LevelViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ABD893F4EE5E5B098C82B5 /* LevelViews.swift */; };
 		4EECC384D91D61460C410230 /* Paywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2748F46C540BB6E04A5675DE /* Paywall.swift */; };
+		87E0659B26B6721A74F2C1CF /* OBIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = D02E52AB469B3B20C4B9FA65 /* OBIntro.swift */; };
+		256FA8EC72CD7DEC51EFDFEF /* OBQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7076205A8549531004E3A391 /* OBQuestions.swift */; };
+		AC0B06AF2BC7B3A44B324DD3 /* OBKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F18B827B783B7C160E1E7A /* OBKit.swift */; };
 		5403D47CAEA394A6F6D0D74F /* Fredoka-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B00987B9B227F3CDA09128FC /* Fredoka-Bold.ttf */; };
 		54ADF7C94D500113238A3DCD /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54ADD917246DA981897EFCAB /* Bundle.swift */; };
 		5B4BEC359CF60DD61B1A1207 /* MatchdayViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A76DF16E791192BA9B456B48 /* MatchdayViews.swift */; };
@@ -54,6 +57,7 @@
 		7F64F4D42DCE4A6940113BA6 /* SessionPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5259260BE45F947D670E6A9D /* SessionPlayer.swift */; };
 		807D3D3A802B3BBD7D4D4462 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4600968936109CB1957395B0 /* Library.swift */; };
 		81499527E92C723E966D23E2 /* DrillVideos in Resources */ = {isa = PBXBuildFile; fileRef = BD53E79884137D7F8B8C7464 /* DrillVideos */; };
+		EB925D02125A7D1BF851A088 /* Intro in Resources */ = {isa = PBXBuildFile; fileRef = 246921327AB5065AF7EDDBC2 /* Intro */; };
 		8D55CF98DC02BD6BA2DC3D3E /* Team.swift in Sources */ = {isa = PBXBuildFile; fileRef = D056A802ABDE8AD3A8962A71 /* Team.swift */; };
 		8D7F19215E3AC73FB4E46730 /* Matchday in Resources */ = {isa = PBXBuildFile; fileRef = 1051E08B27073BF75D4803DB /* Matchday */; };
 		8F6786EBB718C613F8ED729D /* LuckiestGuy-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03E7A1D9593EA509590695D1 /* LuckiestGuy-Regular.ttf */; };
@@ -69,6 +73,7 @@
 		4A5D7D3EE1F9B7A0313AA089 /* BodyStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB5D09C1D1E866E4A5D7D3E /* BodyStep.swift */; };
 		0667581C61A12A3E60E78104 /* Splash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C60F99ED90F14280667581C /* Splash.swift */; };
 		37163E8265F384A927692763 /* WeeklyCheckIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531514971BE576A529C4E117 /* WeeklyCheckIn.swift */; };
+		A36BC63C7A4F84D6A2252282 /* TrainingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137F0A30CF78899A361D670B /* TrainingSettings.swift */; };
 		89830AABCF184F9B4BE5C6C0 /* TrainingHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = A921FA85435094AB89830AAB /* TrainingHub.swift */; };
 		AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */; };
 		AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626D713BF730237AF474E30 /* FoodList.swift */; };
@@ -150,6 +155,7 @@
 		0C60F99ED90F14280667581C /* Splash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Splash.swift; sourceTree = "<group>"; };
 		A921FA85435094AB89830AAB /* TrainingHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHub.swift; sourceTree = "<group>"; };
 		531514971BE576A529C4E117 /* WeeklyCheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyCheckIn.swift; sourceTree = "<group>"; };
+		137F0A30CF78899A361D670B /* TrainingSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingSettings.swift; sourceTree = "<group>"; };
 		4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ranks.swift; sourceTree = "<group>"; };
 		9626D713BF730237AF474E30 /* FoodList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodList.swift; sourceTree = "<group>"; };
 		DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodScan.swift; sourceTree = "<group>"; };
@@ -183,6 +189,9 @@
 		2340A875DC2502A8606B3E1D /* SessionSpot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSpot.swift; sourceTree = "<group>"; };
 		25605FF8D095F9662C0626A0 /* Purchases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Purchases.swift; sourceTree = "<group>"; };
 		2748F46C540BB6E04A5675DE /* Paywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paywall.swift; sourceTree = "<group>"; };
+		D02E52AB469B3B20C4B9FA65 /* OBIntro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OBIntro.swift; sourceTree = "<group>"; };
+		7076205A8549531004E3A391 /* OBQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OBQuestions.swift; sourceTree = "<group>"; };
+		C3F18B827B783B7C160E1E7A /* OBKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OBKit.swift; sourceTree = "<group>"; };
 		28F569E1AE867C137CEBB4C4 /* LocalTeams.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTeams.swift; sourceTree = "<group>"; };
 		2AD758A1296284C04FA9B89D /* Covers */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Covers; path = SoccerMax/Resources/Covers; sourceTree = SOURCE_ROOT; };
 		2F97AF28AFA0AD6850EE7D97 /* SessionsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionsViews.swift; sourceTree = "<group>"; };
@@ -224,6 +233,7 @@
 		B435D80AA02983AC7A69002D /* StayOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayOffer.swift; sourceTree = "<group>"; };
 		BB05FA442C55F9BD37F8019E /* ShareLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareLinks.swift; sourceTree = "<group>"; };
 		BD53E79884137D7F8B8C7464 /* DrillVideos */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DrillVideos; path = SoccerMax/Resources/DrillVideos; sourceTree = SOURCE_ROOT; };
+		246921327AB5065AF7EDDBC2 /* Intro */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Intro; path = SoccerMax/Resources/Intro; sourceTree = SOURCE_ROOT; };
 		C03AA7D49AD76BFBE5DD20DF /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		C2BCA943B74D0442D05A583A /* PlanCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanCards.swift; sourceTree = "<group>"; };
 		C3891C0E218DA99968FB5F5B /* StreakFire.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = StreakFire.metal; sourceTree = "<group>"; };
@@ -295,6 +305,7 @@
 				07CBEE73F8A1EB4E5DFFC025 /* Assets.xcassets */,
 				2AD758A1296284C04FA9B89D /* Covers */,
 				BD53E79884137D7F8B8C7464 /* DrillVideos */,
+				246921327AB5065AF7EDDBC2 /* Intro */,
 				817FE338D80200657BCB3875 /* Gear */,
 				45B6D9E7D9276BDE7146C0F1 /* library.json */,
 				5A1C0DE0A0A0A0A0A0A0A0A4 /* InfoPlist.xcstrings */,
@@ -359,6 +370,7 @@
 				0C60F99ED90F14280667581C /* Splash.swift */,
 				A921FA85435094AB89830AAB /* TrainingHub.swift */,
 				531514971BE576A529C4E117 /* WeeklyCheckIn.swift */,
+				137F0A30CF78899A361D670B /* TrainingSettings.swift */,
 				4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */,
 				9626D713BF730237AF474E30 /* FoodList.swift */,
 				DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */,
@@ -440,6 +452,9 @@
 				1CDCD1C05E43B8BE8A68C907 /* FutCard.swift */,
 				641682BE7A00217929392F21 /* OnboardingFlow.swift */,
 				2748F46C540BB6E04A5675DE /* Paywall.swift */,
+				D02E52AB469B3B20C4B9FA65 /* OBIntro.swift */,
+				7076205A8549531004E3A391 /* OBQuestions.swift */,
+				C3F18B827B783B7C160E1E7A /* OBKit.swift */,
 			);
 			path = Onboarding;
 			sourceTree = "<group>";
@@ -572,6 +587,7 @@
 				0347330A1BAA039C2DB1704A /* Assets.xcassets in Resources */,
 				F8EED5FBDF719C7186F686EE /* Covers in Resources */,
 				81499527E92C723E966D23E2 /* DrillVideos in Resources */,
+				EB925D02125A7D1BF851A088 /* Intro in Resources */,
 				5403D47CAEA394A6F6D0D74F /* Fredoka-Bold.ttf in Resources */,
 				C2476FEF4B6822FB8C3C933A /* Fredoka-Medium.ttf in Resources */,
 				CBE5CEA6865D4967D538B83C /* Fredoka-SemiBold.ttf in Resources */,
@@ -624,6 +640,7 @@
 				0667581C61A12A3E60E78104 /* Splash.swift in Sources */,
 				89830AABCF184F9B4BE5C6C0 /* TrainingHub.swift in Sources */,
 				37163E8265F384A927692763 /* WeeklyCheckIn.swift in Sources */,
+				A36BC63C7A4F84D6A2252282 /* TrainingSettings.swift in Sources */,
 				AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */,
 				AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */,
 				D3DB4193051721BBD68C20B8 /* FoodScan.swift in Sources */,
@@ -642,6 +659,9 @@
 				5B4BEC359CF60DD61B1A1207 /* MatchdayViews.swift in Sources */,
 				B8078286182F5521AB04A0E1 /* OnboardingFlow.swift in Sources */,
 				4EECC384D91D61460C410230 /* Paywall.swift in Sources */,
+				87E0659B26B6721A74F2C1CF /* OBIntro.swift in Sources */,
+				256FA8EC72CD7DEC51EFDFEF /* OBQuestions.swift in Sources */,
+				AC0B06AF2BC7B3A44B324DD3 /* OBKit.swift in Sources */,
 				3BC27C370DEEC5AEAE024C96 /* PlanCards.swift in Sources */,
 				11377D95022A3F427D2661F8 /* PlanViews.swift in Sources */,
 				C0C1DED388CA1F2D3193F5C7 /* ProPhoto.swift in Sources */,

@@ -51,9 +51,21 @@ struct Answers: Codable, Equatable {
     var skillShift: Int?
     var fitnessShift: Int?
     var checkedWeek: Int?
+    /// Onboarding v5 (2026-12-12), all optional so older saves still decode:
+    /// how they play ("The Speedster" ... "The Maestro"; LabPlan.styleSkills),
+    var playStyle: String?
+    /// their spot in the team ("Starter", "Rotation / sub", "Bench", "No team"),
+    var teamRole: String?
+    /// up to three areas to improve first (LabPlan.improveSkills),
+    var improve: [String]?
+    /// the exact weekdays they train ("Mon", "Wed"...; nil = the old range answer, `trainDays`),
+    var trainWeekdays: [String]?
+    /// and any injuries to train around ([] = none; LabPlan.avoid).
+    var injuries: [String]?
 
-    /// Training days a week from the routine answer (for the fuel targets).
+    /// Training days a week: the weekdays picked, else the routine answer (for the fuel targets).
     var trainingDaysPerWeek: Int {
+        if let d = trainWeekdays, !d.isEmpty { return d.count }
         switch trainDays { case "1-2 days": return 2; case "3-4 days": return 4; case "5-6 days": return 5; case "Every day": return 7; default: return 3 }
     }
 

@@ -87,7 +87,16 @@ struct NutritionTab: View {
         .sheet(isPresented: $adding) { FoodSheet() }
         .sheet(isPresented: $scanning) { FoodScanSheet() }
         .sheet(isPresented: $editingBody) { FuelBodySheet() }
+        .onAppear {
+            // onboarding v5 (2026-12-12) no longer asks the food goal: the first visit here does, once
+            if !fuelAsked, lab.body.goal == nil, store.answers.fuelGoal == nil {
+                fuelAsked = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { editingBody = true }
+            }
+        }
     }
+
+    @AppStorage("sm.fuel.asked") private var fuelAsked = false
 
     /// Match day (and the day before): what to eat around the player's own match, plain and practical, with links to
     /// the Pre-match and Recovery meal plans below (2026-12-03).

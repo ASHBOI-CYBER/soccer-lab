@@ -46,11 +46,93 @@ enum LabPlan {
         default: return []
         }
     }
-    static func isRest(_ day: String, training days: Int) -> Bool {
+    /// The player's rest days: every weekday they didn't pick (onboarding v5), else the spread for their range answer.
+    static func restDays(_ a: Answers) -> Set<String> {
+        if let d = a.trainWeekdays, !d.isEmpty { return Set(DAYS).subtracting(d) }
+        return restDays(training: a.trainingDaysPerWeek)
+    }
+    static func isRest(_ day: String, _ a: Answers) -> Bool {
         if DebugRoute.parts.contains("rest"), day == todayKey() { return true }
         if DebugRoute.parts.contains("norest") { return false }
-        return restDays(training: days).contains(day)
+        return restDays(a).contains(day)
     }
+
+    // MARK: the onboarding v5 answers (2026-12-12)
+
+    /// "What should we improve first?" -> the library skill it trains. Pace and strength are fitness (see `fitnessKinds`).
+    static let improveSkill: [String: String] = [
+        "Finishing": "Shooting", "First touch": "First touch", "Dribbling & 1v1s": "Dribbling",
+        "Passing & vision": "Passing", "Crossing": "Passing", "Defending": "Defending", "Game IQ": "Awareness",
+        "Pace & agility": "Runs", "Strength & duels": "Fitness",
+    ]
+    /// The ball skill each play style leans on.
+    static let styleSkill: [String: String] = [
+        "The Speedster": "Dribbling", "The Technician": "First touch", "The Powerhouse": "Shooting",
+        "The Playmaker": "Passing", "The Maestro": "Awareness",
+    ]
+    private static let ballSkills: Set<String> = ["Shooting", "First touch", "Dribbling", "Passing", "Defending", "Awareness", "Goalkeeping"]
+
+    /// The ball skills the player asked for (improve first, then their style), in order, no repeats.
+    static func extraSkills(_ a: Answers) -> [String] {
+        var picks: [String] = (a.improve ?? []).compactMap { improveSkill[$0] }
+        if let style = a.playStyle, let s = styleSkill[style] { picks.append(s) }
+        var out: [String] = []
+        for s in picks where ballSkills.contains(s) && !out.contains(s) { out.append(s) }
+        return Array(out.prefix(3))
+    }
+
+    /// The position's skill rotation with the player's own picks woven in: one of theirs, then one of the
+    /// position's, so a striker who wants better passing still shoots, and passes on most days.
+    static func blocks(_ a: Answers) -> [String] {
+        let base = blocks(a.position), extra = extraSkills(a)
+        guard !extra.isEmpty else { return base }
+        var out: [String] = []
+        for i in 0..<max(base.count, extra.count * 2) {
+            out.append(extra[i % extra.count])
+            out.append(base[i % base.count])
+        }
+        return out
+    }
+
+    /// Where they train -> the most room a drill may need (metres; nil = any) and whether a goal is there.
+    static func room(_ space: String?) -> (metres: Int?, goal: Bool) {
+        switch space {
+        case "Backyard / small space": return (12, false)
+        case "Indoor / garage": return (6, false)
+        case "Park or field": return (35, true)
+        default: return (nil, true)   // a full pitch, or not answered
+        }
+    }
+
+    /// Does the drill fit where the player trains? Reads the library's space line ("15 m and a goal", "Half a pitch").
+    static func fits(_ d: Drill, _ a: Answers) -> Bool {
+        let (most, goal) = room(a.space)
+        guard let most else { return true }
+        let s = d.space.lowercased()
+        if !goal && (s.contains("goal") || s.contains("box")) { return false }
+        if s.contains("pitch") || s.contains("slope") { return false }
+        let n = s.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }.max() ?? 0
+        return n <= most
+    }
+
+    /// Injuries -> the drill types that load that area, from this level up. Not medical advice: it keeps the hardest
+    /// sprints, jumps and strikes out of the plan until they say they're fine (Settings).
+    static func avoid(_ d: Drill, _ a: Answers) -> Bool {
+        for i in a.injuries ?? [] {
+            switch i {
+            case "Ankle": if (d.skill == "Fitness" && d.level >= 2) || (d.skill == "Runs" && d.level >= 3) { return true }
+            case "Hamstring": if d.skill == "Runs" && d.level >= 2 { return true }
+            case "Knee": if (d.skill == "Fitness" && d.level >= 2) || (d.skill == "Runs" && d.level >= 4) { return true }
+            case "Groin": if (d.skill == "Fitness" && d.level >= 3) || (d.skill == "Shooting" && d.level >= 4) { return true }
+            case "Thigh": if (d.skill == "Shooting" && d.level >= 4) || (d.skill == "Runs" && d.level >= 3) || (d.skill == "Fitness" && d.level >= 2) { return true }
+            default: break
+            }
+        }
+        return false
+    }
+
+    /// Drills this player can do where they train, with their injuries.
+    static func allowed(_ d: Drill, _ a: Answers) -> Bool { fits(d, a) && !avoid(d, a) }
 
     // MARK: recovery days, all at home (2026-12-03)
 
@@ -123,7 +205,7 @@ enum LabPlan {
     /// The match comes first: match day beats a rest day, the day after a match is always a recovery day, and the day
     /// before is a light session (unless it is already a rest day, which is fine before a match).
     static func kind(_ day: String, _ a: Answers) -> DayKind {
-        let rest = isRest(day, training: a.trainingDaysPerWeek)
+        let rest = isRest(day, a)
         if let m = matchDay(a) {
             if day == m { return .match }
             if day == shift(m, 1) { return .afterMatch }
@@ -238,6 +320,18 @@ enum LabPlan {
         }
     }
 
+    /// The position's finisher kinds, led by what the player asked for: pace -> sprints, strength -> power, and the
+    /// Speedster / Powerhouse styles the same way.
+    static func fitnessKinds(_ a: Answers) -> [String] {
+        var lead: [String] = []
+        let picks = (a.improve ?? []).compactMap { improveSkill[$0] }
+        if picks.contains("Runs") || a.playStyle == "The Speedster" { lead.append("Runs") }
+        if picks.contains("Fitness") || a.playStyle == "The Powerhouse" { lead.append("Fitness") }
+        let base = fitnessKinds(a.position)
+        if lead.isEmpty { return base }
+        return lead + Array(base.filter { !lead.contains($0) }.prefix(1))
+    }
+
     /// Dynamic moves to start a session (no static stretching before training).
     static let warmPool = ["walking-knee-hug", "hamstring-sweep", "leg-swings", "open-the-gate", "lunge-and-twist", "high-knee-runs"]
 
@@ -254,8 +348,17 @@ enum LabPlan {
     }
 
     /// Drills of these skills at about level `lv` (one either side), widened until there are at least `n`.
-    static func pool(_ skills: [String], level lv: Int, min n: Int = 4) -> [String] {
-        let all = Library.shared.drills.filter { skills.contains($0.skill) }
+    /// With `a`, only drills that fit where they train and their injuries (all of them if that leaves none).
+    static func pool(_ skills: [String], level lv: Int, min n: Int = 4, for a: Answers? = nil) -> [String] {
+        let every: [Drill] = Library.shared.drills.filter { skills.contains($0.skill) }
+        var all: [Drill] = every
+        if let a {
+            all = every.filter { allowed($0, a) }
+            // nothing fits the space: the space rule gives way; still nothing (sprints with a hamstring injury): core work
+            if all.isEmpty { all = every.filter { !avoid($0, a) } }
+            if all.isEmpty { all = Library.shared.drills.filter { $0.skill == "Core" && !avoid($0, a) } }
+            if all.isEmpty { all = every }
+        }
         for spread in 1...4 {
             let got = all.filter { abs($0.level - lv) <= spread }
             if got.count >= n || spread == 4 { return got.sorted { ($0.level, $0.id) < ($1.level, $1.id) }.map(\.id) }
@@ -269,12 +372,13 @@ enum LabPlan {
 
     static func weekPlan(_ a: Answers, week w: Int) -> Week {
         let L = skillLevel(a), F = fitnessLevel(a)
-        let key = "\(a.position)|\(w)|\(L)|\(F)|\(a.trainingDaysPerWeek)"
+        let key = [a.position, "\(w)", "\(L)", "\(F)", "\(a.trainingDaysPerWeek)", (a.trainWeekdays ?? []).joined(),
+                   a.space ?? "", (a.improve ?? []).joined(), a.playStyle ?? "", (a.injuries ?? []).joined()].joined(separator: "|")
         if let hit = weeks[key] { return hit }
-        let rest = restDays(training: a.trainingDaysPerWeek)
+        let rest = restDays(a)
         // training days first, so they get the first pick; rest days still get a session ("Train anyway")
         let order = DAYS.filter { !rest.contains($0) } + DAYS.filter { rest.contains($0) }
-        let bl = blocks(a.position)
+        let bl = blocks(a)
         let wseed = w &* 7919 &+ a.position.unicodeScalars.reduce(0) { $0 &* 31 &+ Int($1.value) }
         var used: [String: Int] = [:]
         var out = Week()
@@ -293,10 +397,10 @@ enum LabPlan {
                 used[tag] = i
             }
             take(warmPool.filter { Library.shared.has($0) }, "warm", 1)
-            take(pool(["Ball mastery"], level: L), "Ball mastery", 1)
-            take(pool([A], level: L), A, 2)
-            take(pool([B], level: L), B, 1)
-            take(pool(fitnessKinds(a.position), level: F), "fit", 1)
+            take(pool(["Ball mastery"], level: L, for: a), "Ball mastery", 1)
+            take(pool([A], level: L, for: a), A, 2)
+            take(pool([B], level: L, for: a), B, 1)
+            take(pool(fitnessKinds(a), level: F, for: a), "fit", 1)
             out.ids[day] = ids
             out.skills[day] = (A, B)
         }
@@ -325,7 +429,7 @@ enum LabPlan {
 
     /// What this week leads with ("Shooting"): the main skill of its first training day.
     static func weekFocus(_ a: Answers, date: Date = Date()) -> String {
-        let bl = blocks(a.position)
+        let bl = blocks(a)
         let s = bl[(week(of: date) * 3) % bl.count]
         return tr(nice[s] ?? s)
     }
@@ -339,8 +443,8 @@ enum LabPlan {
     /// and one core drill, at the player's fitness level. Changes every day.
     static func circuit(_ a: Answers, date: Date = Date()) -> [Drill] {
         let s = seed(date) &+ 99, F = fitnessLevel(a)
-        let main = shuffled(pool(fitnessKinds(a.position), level: F, min: 6), seed: s)
-        let core = shuffled(pool(["Core"], level: F, min: 4), seed: s &+ 3)
+        let main = shuffled(pool(fitnessKinds(a), level: F, min: 6, for: a), seed: s)
+        let core = shuffled(pool(["Core"], level: F, min: 4, for: a), seed: s &+ 3)
         let warm = shuffled(warmPool, seed: s &+ 7)
         return drills(Array(warm.prefix(1)) + Array(main.prefix(3)) + Array(core.prefix(1)))
     }
