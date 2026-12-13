@@ -25,7 +25,8 @@ struct HomeTab: View {
                     week
                     shortcuts
                     fuel
-                    if !lab.fixList.isEmpty { fixes }
+                    // only on training days (2026-12-13, client): not on match, rest or recovery days
+                    if !lab.fixList.isEmpty, ![LabPlan.DayKind.match, .rest, .afterMatch].contains(LabPlan.kind(todayKey(), store.answers)) { fixes }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)

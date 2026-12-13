@@ -1,11 +1,11 @@
 """Onboarding v5 intro clips (2026-12-12): crop licensed Pexels footage to the phone mockup (0.49 aspect), grade it
 toward the app's blue, strip audio and metadata, and write SoccerMax/Resources/Intro/*.mp4.
 Sources (Pexels License: free for commercial use, no attribution required):
-  intro-train  https://www.pexels.com/video/9440064/   (cone dribbling, 1080x2048)
+  intro-train  https://www.pexels.com/video/6077694/   (team training, ladder drill, 1080x1920)
   intro-film   https://www.pexels.com/video/6077718/   (indoor match, 1920x1080; the crop follows the #10)
   intro-coach  https://www.pexels.com/video/6078265/   (keepy-ups, 1920x1080)
-2026-12-13 (client): new players for all three slides.
-Usage: python content/intro_clips.py <folder with 9440064.mp4 6077718.mp4 6078265.mp4>
+2026-12-13 (client): new players for all three slides; then a proper team training session for slide 1.
+Usage: python content/intro_clips.py <folder with 6077694.mp4 6077718.mp4 6078265.mp4>
 """
 import subprocess, sys, os
 src = sys.argv[1]
@@ -16,7 +16,7 @@ GRADE = "eq=saturation=0.82:contrast=1.06:brightness=-0.02,colorbalance=bs=0.10:
 PAN = "iw*(0.08+0.32*clip((t-1.7)/2,0,1)*clip((t-1.7)/2,0,1)*(3-2*clip((t-1.7)/2,0,1)))"
 CLIPS = [
     # name, file, start, length, crop (w:h:x:y in source pixels, before scaling)
-    ("intro-train", "9440064.mp4", 0.0, 7.0, "1004:2048:38:0"),
+    ("intro-train", "6077694.mp4", 0.0, 4.4, "941:1920:70:0"),
     ("intro-film", "6077718.mp4", 2.5, 5.0, "530:1080:'%s':0" % PAN),
     ("intro-coach", "6078265.mp4", 0.5, 8.0, "530:1080:733:0"),
 ]

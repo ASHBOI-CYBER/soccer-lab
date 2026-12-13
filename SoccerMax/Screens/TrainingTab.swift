@@ -68,8 +68,9 @@ struct TrainingTab: View {
                             recovery
                         } else {
                             session
+                            // the Fix List only on training days (2026-12-13, client): not on match, rest or recovery days
+                            if !fixes.isEmpty { fixList }
                         }
-                        if !fixes.isEmpty { fixList }
                     case .drills:
                         TrainingDrillsPart()
                     case .fitness:
