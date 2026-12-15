@@ -186,4 +186,5 @@ OB5 = {
     "Your plan is still here, %@. After this I'll stop asking. Promise.": ("Dein Plan ist noch da, %@. Danach frage ich nicht mehr. Versprochen.", "Tu plan sigue aquí, %@. Después de esto dejo de insistir. Prometido.", "Ton plan est toujours là, %@. Après ça, j'arrête de demander. Promis.", "Il tuo piano è ancora qui, %@. Dopo questo smetto di chiedere. Promesso.", "Je plan staat er nog, %@. Hierna stop ik met vragen. Beloofd.", "Seu plano ainda está aqui, %@. Depois disso eu paro de perguntar. Prometo."),
     "Session done": ("Einheit geschafft", "Sesión completada", "Séance terminée", "Sessione completata", "Training klaar", "Sessão concluída"),
     "32 min": ("32 Min.", "32 min", "32 min", "32 min", "32 min", "32 min"),
+    "Become a better **player in 30 days**": ("Werde in **30 Tagen ein besserer Spieler**", "Conviértete en un **mejor jugador en 30 días**", "Deviens un **meilleur joueur en 30 jours**", "Diventa un **giocatore migliore in 30 giorni**", "Word een **betere speler in 30 dagen**", "Torne-se um **jogador melhor em 30 dias**"),
 }

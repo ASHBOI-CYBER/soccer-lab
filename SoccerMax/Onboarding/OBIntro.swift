@@ -27,25 +27,20 @@ struct IntroSlides: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                HStack(spacing: 8) {
-                    Image("AppBall").resizable().scaledToFit().frame(width: 26, height: 26).accessibilityHidden(true)
-                    Text(verbatim: "SOCCER LAB").font(.system(size: 15, weight: .heavy)).kerning(1.5).foregroundStyle(C.creme)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Soccer Lab")
-                Spacer()
-                LangChip()
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 6)
+            // 2026-12-15 (client): Socco stands on top like a logo, then "Become a better player in 30 days" with the
+            // second half in blue. The ** marks the blue part, so each language can put it where it fits.
+            MascotVideo(talking: false)
+                .frame(width: 84, height: 84)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .topTrailing) { LangChip().padding(.trailing, 20) }
+                .padding(.top, 4)
 
-            Text("Your best football starts here")
-                .font(.system(size: 30, weight: .heavy)).foregroundStyle(C.creme)
+            Text(headline)
+                .font(.system(size: 30, weight: .heavy))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 24)
-                .padding(.top, 14)
+                .padding(.top, 6)
                 .accessibilityAddTraits(.isHeader)
 
             TabView(selection: $page) {
@@ -80,6 +75,19 @@ struct IntroSlides: View {
         .sheet(isPresented: $signingIn) {
             SignBackInSheet(back: { signingIn = false; ctx.finish() }, none: { signingIn = false; ctx.next() })
         }
+    }
+
+    /// "Become a better **player in 30 days**": cream, with the starred part in the brand blue.
+    private var headline: AttributedString {
+        // tr() follows the language picked with the chip on this very page
+        let raw = tr("Become a better **player in 30 days**")
+        var t = (try? AttributedString(markdown: raw)) ?? AttributedString(raw.replacingOccurrences(of: "**", with: ""))
+        t.foregroundColor = C.creme
+        for run in t.runs where run.inlinePresentationIntent?.contains(.stronglyEmphasized) == true {
+            t[run.range].foregroundColor = C.brandHi
+            t[run.range].inlinePresentationIntent = nil
+        }
+        return t
     }
 
     private func slideView(_ i: Int) -> some View {

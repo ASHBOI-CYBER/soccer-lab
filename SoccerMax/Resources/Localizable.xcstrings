@@ -28171,6 +28171,46 @@
         }
       }
     },
+    "Become a better **player in 30 days**": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werde in **30 Tagen ein besserer Spieler**"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conviértete en un **mejor jugador en 30 días**"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deviens un **meilleur joueur en 30 jours**"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diventa un **giocatore migliore in 30 giorni**"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word een **betere speler in 30 dagen**"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torne-se um **jogador melhor em 30 dias**"
+          }
+        }
+      }
+    },
     "Become a better player": {
       "localizations": {
         "de": {
