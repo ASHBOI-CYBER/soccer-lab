@@ -187,4 +187,8 @@ OB5 = {
     "Session done": ("Einheit geschafft", "Sesión completada", "Séance terminée", "Sessione completata", "Training klaar", "Sessão concluída"),
     "32 min": ("32 Min.", "32 min", "32 min", "32 min", "32 min", "32 min"),
     "Become a better **player in 30 days**": ("Werde in **30 Tagen ein besserer Spieler**", "Conviértete en un **mejor jugador en 30 días**", "Deviens un **meilleur joueur en 30 jours**", "Diventa un **giocatore migliore in 30 giorni**", "Word een **betere speler in 30 dagen**", "Torne-se um **jogador melhor em 30 dias**"),
+    # the plan boxes: the billed amount first (App Review 3.1.2(c), 2026-12-17)
+    "/year": ("/Jahr", "/año", "/an", "/anno", "/jaar", "/ano"),
+    "/week": ("/Woche", "/semana", "/semaine", "/settimana", "/week", "/semana"),
+    "Just %@ per year · Auto-renews · Cancel anytime.": ("Nur %@ pro Jahr · Verlängert sich automatisch · Jederzeit kündbar.", "Solo %@ al año · Renovación automática · Cancela cuando quieras.", "Seulement %@ par an · Renouvellement auto · Résiliable à tout moment.", "Solo %@ all'anno · Rinnovo automatico · Disdici quando vuoi.", "Slechts %@ per jaar · Automatisch verlengd · Altijd opzegbaar.", "Só %@ por ano · Renovação automática · Cancele quando quiser."),
 }

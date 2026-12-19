@@ -325,12 +325,11 @@ struct SoccerMaxPaywall: View {
 
     private var plans: some View {
         HStack(alignment: .bottom, spacing: 8) {
-            DayTile(on: pick == PayID.yearly, badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }, name: "Yearly",
-                    perDay: pay.perDayValue(PayID.yearly), line: String(localized: "\(pay.price(PayID.yearly))/year"),
-                    billed: pay.perWeek(PayID.yearly), was: "vs \(pay.weeklyForAYear)/yr") { pick = PayID.yearly }
-            DayTile(on: pick == PayID.weekly, badge: nil, name: "Weekly",
-                    perDay: pay.perDayValue(PayID.weekly), line: String(localized: "\(pay.price(PayID.weekly))/week"),
-                    billed: nil, was: nil) { pick = PayID.weekly }
+            BilledTile(on: pick == PayID.yearly, name: "Yearly", price: pay.price(PayID.yearly), unit: tr("/year"),
+                       note: "≈ " + String(localized: "\(pay.perWeek(PayID.yearly).replacingOccurrences(of: "/week", with: ""))/week"),
+                       badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }) { pick = PayID.yearly }
+            BilledTile(on: pick == PayID.weekly, name: "Weekly", price: pay.price(PayID.weekly), unit: tr("/week"),
+                       note: nil, badge: nil) { pick = PayID.weekly }
             // no LIFETIME tile (2026-11-14): Skiller AI's listing sells yearly and monthly only. Lifetime code passes
             // (free-pass links) still work; they never went through this tile.
         }
@@ -366,7 +365,7 @@ struct SoccerMaxPaywall: View {
     private var fine: String {
         switch pick {
         case PayID.yearly: trial ? String(localized: "\(pay.trialDays) days free, then \(pay.price(PayID.yearly))/year. Renews yearly. Cancel anytime.")
-                                 : String(localized: "Just \(pay.price(PayID.yearly)) per year (\(pay.yearlyMonthly)/mo) · Auto-renews · Cancel anytime.")
+                                 : String(localized: "Just \(pay.price(PayID.yearly)) per year · Auto-renews · Cancel anytime.")
         case PayID.weekly: String(localized: "Just \(pay.price(PayID.weekly)) per week · Auto-renews · Cancel anytime.")
         case PayID.monthly: String(localized: "\(pay.price(PayID.monthly))/month. Renews monthly. Cancel anytime.")
         default: String(localized: "\(pay.price(PayID.lifetime)) once. No subscription.")
@@ -944,37 +943,42 @@ private struct LegendDot: LabelStyle {
     }
 }
 
-/// A plan box, per day first (2026-11-17, the layout the user asked for): name and tick, the per-day price big,
-/// the per-week line, and for yearly the billed price with what weekly would cost for a year.
-private struct DayTile: View {
+/// A plan box. Apple guideline 3.1.2(c) (2.1 build 44 was rejected for this, 2026-12-17): what Apple BILLS is the biggest
+/// and brightest price, and everything else (per week, % off, free days) sits under it, small. Don't put a per-day or
+/// per-week price above it or make one bigger.
+private struct BilledTile: View {
     let on: Bool
-    let badge: String?
     let name: String
-    let perDay: String
-    let line: String
-    let billed: String?
-    let was: String?
+    let price: String
+    let unit: String
+    let note: String?
+    let badge: String?
     let pick: () -> Void
 
     var body: some View {
         Button(action: pick) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack {
-                    Text(name).font(.system(size: 19, weight: .heavy)).foregroundStyle(C.creme)
+                    Text(name).font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
                     Spacer(minLength: 4)
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 24, weight: .semibold)).foregroundStyle(on ? C.brand : C.muted)
+                        .font(.system(size: 22, weight: .semibold)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                (Text(perDay).font(.system(size: 28, weight: .heavy)).foregroundStyle(on ? C.brandHi : C.creme)
-                 + Text(" /day").font(F.round(15, .semibold)).foregroundStyle(C.muted))
+                Text(verbatim: price).font(.system(size: 32, weight: .heavy)).foregroundStyle(C.creme)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(line).font(F.round(19, .heavy)).foregroundStyle(C.creme)
+                Text(verbatim: unit).font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
                     .lineLimit(1).minimumScaleFactor(0.7)
-                if let billed {
-                    (Text(billed).font(F.round(13, .semibold)).foregroundStyle(C.muted)
-                     + Text(was.map { "  " + $0 } ?? "").font(F.round(11, .semibold)).foregroundStyle(C.muted))
-                        .lineLimit(1).minimumScaleFactor(0.6)
+                HStack(spacing: 6) {
+                    if let note {
+                        Text(verbatim: note).font(F.round(11, .medium)).foregroundStyle(C.muted)
+                    }
+                    if let badge {
+                        Text(verbatim: badge).font(F.round(10, .bold)).foregroundStyle(C.creme2)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(Capsule().fill(C.char600))
+                    }
                 }
+                .lineLimit(1).minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity, minHeight: 116, alignment: .topLeading)
             .padding(13)
@@ -984,14 +988,6 @@ private struct DayTile: View {
                     .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(on ? C.brand : C.line, lineWidth: on ? 2.5 : 1))
                     .shadow(color: on ? C.brand.opacity(0.45) : .clear, radius: 14)
             )
-            .overlay(alignment: .topTrailing) {
-                if let badge {
-                    Text(badge).font(F.round(14, .heavy)).foregroundStyle(.white)
-                        .padding(.horizontal, 12).padding(.vertical, 5)
-                        .background(Capsule().fill(C.brand))
-                        .offset(x: -16, y: -14)
-                }
-            }
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
