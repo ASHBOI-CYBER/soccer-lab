@@ -896,7 +896,7 @@ private struct PaywallGrowth: View {
             }
             .frame(height: 74)
             HStack(spacing: 14) {
-                Label("With Soccer Lab", systemImage: "circle.fill").foregroundStyle(C.creme2)
+                Label { Text("With Soccer Lab") } icon: { Image(systemName: "circle.fill").foregroundStyle(C.brand) }.foregroundStyle(C.creme2)
                 Label("Training alone", systemImage: "circle.fill").foregroundStyle(C.muted)
                 Spacer(minLength: 0)
                 Text("\(days) days/week").foregroundStyle(C.muted)
@@ -904,7 +904,7 @@ private struct PaywallGrowth: View {
             .font(F.round(12, .semibold))
             .labelStyle(LegendDot())
             Text("An illustration of steady training with a plan, not a promise.")
-                .font(F.round(10, .medium)).foregroundStyle(C.char600)
+                .font(F.round(10, .medium)).foregroundStyle(C.muted)
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(C.char800)

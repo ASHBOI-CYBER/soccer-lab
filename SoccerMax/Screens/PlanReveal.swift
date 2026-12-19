@@ -265,7 +265,7 @@ struct PredictedGrowth: View {
                 Spacer(minLength: 0)
             }
             Text("An illustration of steady training with a plan, not a promise.")
-                .font(F.round(10, .medium)).foregroundStyle(C.char600)
+                .font(F.round(10, .medium)).foregroundStyle(C.muted)
         }
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800)
