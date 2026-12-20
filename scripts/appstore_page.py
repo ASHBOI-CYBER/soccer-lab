@@ -33,7 +33,7 @@ def call(m, p, b=None):
             t = x.read()
             return x.status, json.loads(t) if t else {}
         except urllib.error.HTTPError as e:
-            return e.code, e.read().decode()[:600]
+            return e.code, e.read().decode()[:6000]
         except Exception as e:  # timeouts: Apple's API has been slow
             if attempt == 2:
                 return 0, str(e)
@@ -42,7 +42,7 @@ def call(m, p, b=None):
 
 def say(label, status, body=None):
     ok = status in (200, 201, 204)
-    print(("OK   " if ok else "FAIL ") + label + ("" if ok else f" -> {status} {str(body)[:300]}"))
+    print(("OK   " if ok else "FAIL ") + label + ("" if ok else f" -> {status} {str(body)[:4000]}"))
     return ok
 
 
