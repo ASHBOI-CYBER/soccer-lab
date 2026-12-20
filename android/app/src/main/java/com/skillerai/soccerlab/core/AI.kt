@@ -61,8 +61,8 @@ object AIConsent {
 /** Today's allowance: how many reviews / scans are left, as the server last said. */
 object AIUsage {
     /** The daily allowances (supabase/functions/_shared/ai.ts LIMITS). */
-    val trial = mapOf("film" to 2, "food" to 2)
-    val paid = mapOf("film" to 2, "food" to 2)
+    val trial = mapOf("film" to 5, "food" to 10)
+    val paid = mapOf("film" to 5, "food" to 10)
     private const val KEY = "ai.left.v1"
 
     private fun today(): String = LocalDate.now().toString()   // yyyy-MM-dd, like dateKey()

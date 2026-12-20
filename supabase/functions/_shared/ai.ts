@@ -7,10 +7,10 @@ export const MODEL = "claude-haiku-5-5";
 const ENTITLEMENT = "soccer_lab_pro";
 
 /** Daily allowance per subscriber, the same for weekly and yearly from day 1 (2026-11-17: no first-week limits).
- *  2 film reviews and 2 food scans a day keep the worst-case AI bill well under what a yearly plan pays. */
+ *  5 film reviews and 10 food scans a day (2026-12-20, owner's call; both were 2). */
 export const LIMITS = {
-  film: 2,
-  food: 2,
+  film: 5,
+  food: 10,
   plan: 3,     // AI nutrition plan: made when the player asks; rarely more than once a day
 } as const;
 export type Kind = keyof typeof LIMITS;
