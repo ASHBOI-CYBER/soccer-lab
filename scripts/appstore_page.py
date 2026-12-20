@@ -218,9 +218,15 @@ if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
                 "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
                 "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
     # a rejected submission (UNRESOLVED_ISSUES) already holds the version: Apple answers 409 and we resubmit it as is
-    print(("OK   " if s in (200, 201) else "NOTE ") + f"add version {VERSION} to submission ({sub['attributes'].get('state', 'new')}): {s}")
-    s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-                "attributes": {"submitted": True}}})
+    print(("OK   " if s in (200, 201) else "NOTE ") + f"add version {VERSION} to submission ({sub['attributes'].get('state', 'new')}): {s}" + ("" if s in (200, 201) else f" {r}"))
+    # right after an edit Apple answers "not ready to be submitted yet, please try again later": wait and ask again
+    for attempt in range(10):
+        s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                    "attributes": {"submitted": True}}})
+        if s in (200, 201) or "try again later" not in str(r):
+            break
+        print(f"not ready yet (try {attempt + 1})")
+        time.sleep(60)
     if not say(f"SUBMIT version {VERSION} for App Store review", s, r):
         sys.exit(1)
 print("done (" + MODE + ")")
