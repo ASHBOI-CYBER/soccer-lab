@@ -82,23 +82,30 @@ struct SoccerMaxPaywall: View {
     var body: some View {
         let a = store.answers
         // v2 (SOCCER LAB, 2026-11-14): black and blue like the rest of the app, and only what the app really has
-        ScrollView {
-            // 2026-12-12 (user: "payment options are really down, we have to scroll"): tighter, and the plans come
-            // straight after the graph so they're on the first screen; the timeline and rating move below them.
-            VStack(spacing: 12) {
-                headline(a)
-                outcomes(a)
-                growth(a)
-                plans
-                trust
-                if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays) }
-                timeline.padding(.top, 2)
+        // The plans are always on the first screen, and the page fills it (2026-12-20, client: first "fat", then "too
+        // short"): the graph takes most of the spare height, the gaps share the rest. Small phones scroll.
+        GeometryReader { g in
+            ScrollView {
+                VStack(spacing: 0) {
+                    headline(a)
+                    Spacer(minLength: 12)
+                    outcomes(a)
+                    Spacer(minLength: 12)
+                    growth(a, height: Self.graphHeight(g.size.height))
+                    Spacer(minLength: 12)
+                    plans
+                    trust.padding(.top, 12)
+                    if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays).padding(.top, 12) }
+                    Spacer(minLength: 14)
+                    timeline
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 10)
+                .frame(minHeight: g.size.height)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 6)
-            .padding(.bottom, 12)
+            .scrollIndicators(.hidden)
         }
-        .scrollIndicators(.hidden)
         .confirmationDialog("Have a code?", isPresented: $askCode, titleVisibility: .visible) {
             Button("Creator code") { joining = true }
             Button("App Store code") { redeeming = true }
@@ -192,7 +199,7 @@ struct SoccerMaxPaywall: View {
                 .font(F.round(12, .bold)).kerning(2).foregroundStyle(C.brandHi)
                 .lineLimit(1).minimumScaleFactor(0.7)
             title
-                .font(.system(size: 25, weight: .heavy))
+                .font(.system(size: 27, weight: .heavy))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: sub)
@@ -226,12 +233,12 @@ struct SoccerMaxPaywall: View {
             ("🚀", third),
             ("🏆", fourth),
         ]
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 10) {
             ForEach(rows.indices, id: \.self) { i in
                 HStack(spacing: 12) {
-                    Text(verbatim: rows[i].0).font(.system(size: 17)).frame(width: 26)
+                    Text(verbatim: rows[i].0).font(.system(size: 19)).frame(width: 28)
                         .accessibilityHidden(true)
-                    Text(verbatim: rows[i].1).font(F.round(15, .semibold)).foregroundStyle(C.creme)
+                    Text(verbatim: rows[i].1).font(F.round(16, .semibold)).foregroundStyle(C.creme)
                         .lineLimit(1).minimumScaleFactor(0.75)
                     Spacer(minLength: 0)
                 }
@@ -242,8 +249,14 @@ struct SoccerMaxPaywall: View {
 
     /// A picture of training steadily with a plan vs on your own. An illustration, and it says so.
     /// 2026-12-12: the lines draw themselves left to right when the paywall opens.
-    private func growth(_ a: Answers) -> some View {
-        PaywallGrowth(days: a.trainingDaysPerWeek)
+    private func growth(_ a: Answers, height: CGFloat) -> some View {
+        PaywallGrowth(days: a.trainingDaysPerWeek, height: height)
+    }
+
+    /// 58 pt on a small screen, up to 130 on a tall one. `room` is the height above the button.
+    private static func graphHeight(_ room: CGFloat) -> CGFloat {
+        let spare: CGFloat = (room - 580) * 0.75
+        return min(130, max(58, 58 + spare))
     }
 
     /// Today -> week 1 -> the end of the first block: what happens when.
@@ -862,6 +875,7 @@ enum PayGlyph {
 /// on the end. Plays once each time the paywall opens.
 private struct PaywallGrowth: View {
     let days: Int
+    let height: CGFloat
     @State private var drawn = false
     @State private var landed = false
     @State private var pulse = false
@@ -894,7 +908,7 @@ private struct PaywallGrowth: View {
                         .position(end)
                 }
             }
-            .frame(height: 58)
+            .frame(height: height)
             HStack(spacing: 14) {
                 Label { Text("With Soccer Lab") } icon: { Image(systemName: "circle.fill").foregroundStyle(C.brand) }.foregroundStyle(C.creme2)
                 Label("Training alone", systemImage: "circle.fill").foregroundStyle(C.muted)
@@ -960,12 +974,12 @@ private struct BilledTile: View {
         Button(action: pick) {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(name).font(.system(size: 15, weight: .bold)).foregroundStyle(C.creme)
+                    Text(name).font(.system(size: 16, weight: .bold)).foregroundStyle(C.creme)
                     Spacer(minLength: 4)
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 18, weight: .medium)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                (Text(verbatim: price).font(.system(size: 25, weight: .heavy))
+                (Text(verbatim: price).font(.system(size: 28, weight: .heavy))
                  + Text(verbatim: " " + unit).font(.system(size: 15, weight: .bold)))
                     .foregroundStyle(on ? C.brandHi : C.creme)
                     .lineLimit(1).minimumScaleFactor(0.6)
@@ -982,7 +996,7 @@ private struct BilledTile: View {
                 .lineLimit(1).minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.horizontal, 12).padding(.vertical, 10)
+            .padding(.horizontal, 13).padding(.vertical, 13)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(on ? AnyShapeStyle(LinearGradient(colors: [C.brand.opacity(0.22), C.char800], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(C.char800))
