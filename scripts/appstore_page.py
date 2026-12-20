@@ -219,8 +219,17 @@ if MODE == "apply" and os.environ.get("SUBMIT", "") == "yes":
                 "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
     # a rejected submission (UNRESOLVED_ISSUES) already holds the version: Apple answers 409 and we resubmit it as is
     print(("OK   " if s in (200, 201) else "NOTE ") + f"add version {VERSION} to submission ({sub['attributes'].get('state', 'new')}): {s}" + ("" if s in (200, 201) else f" {r}"))
+    # a rejected submission: each rejected item must be marked resolved before it can be sent again (2026-12-20)
+    s, d = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items?include=appStoreVersion&limit=50")
+    for it in (d.get("data") or []) if s == 200 and isinstance(d, dict) else []:
+        v = ((it.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}
+        print("  submission item", it["attributes"].get("state"), f"| version {VERSION}:" if v.get("id") == ver["id"] else "| other:", v.get("id"))
+        if it["attributes"].get("state") == "REJECTED" and v.get("id") == ver["id"]:
+            s, r = call("PATCH", f"/v1/reviewSubmissionItems/{it['id']}", {"data": {"type": "reviewSubmissionItems", "id": it["id"],
+                        "attributes": {"resolved": True}}})
+            say("mark the rejected item resolved", s, r)
     # right after an edit Apple answers "not ready to be submitted yet, please try again later": wait and ask again
-    for attempt in range(10):
+    for attempt in range(4):
         s, r = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
                     "attributes": {"submitted": True}}})
         if s in (200, 201) or "try again later" not in str(r):
