@@ -10,9 +10,13 @@ on:
         description: "Screens to capture: name=route pairs, space separated"
         required: false
         default: "01-welcome=ob 02-name=ob:name 03-position=ob:position:named 04-foot=ob:foot:named 05-wants=ob:wants:named 06-account=ob:account:named 10-home=tab:home:named 11-training=tab:training:named 12-film=tab:film:named 13-nutrition=tab:nutrition:named 14-profile=tab:profile:named"
+      device:
+        description: "iphone (newest Pro) or ipad (App Review often uses an 11-inch iPad Air)"
+        required: false
+        default: "iphone"
 
 concurrency:
-  group: screenshots
+  group: screenshots-${{ inputs.device }}
   cancel-in-progress: true
 
 jobs:
@@ -50,11 +54,13 @@ jobs:
         run: grep -E "error:" build.log | sort -u | head -60 || tail -80 build.log
 
       - name: Boot a simulator
+        env:
+          DEVICE: ${{ inputs.device }}
         run: |
           # the newest iPhone Pro that is installed on this runner
           UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
-          devs = [d for rt, ds in json.load(sys.stdin)['devices'].items() if 'iOS' in rt for d in ds if d['isAvailable'] and 'iPhone' in d['name']]
+          import json, os, sys
+          devs = [d for rt, ds in json.load(sys.stdin)['devices'].items() if 'iOS' in rt for d in ds if d['isAvailable'] and ('iPad Air 11' if os.environ.get('DEVICE') == 'ipad' else 'iPhone') in d['name']]
           pro = [d for d in devs if d['name'].endswith(' Pro')] or devs
           pro.sort(key=lambda d: d['name'])
           print(pro[-1]['udid'])")

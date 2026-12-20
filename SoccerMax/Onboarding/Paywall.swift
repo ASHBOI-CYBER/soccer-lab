@@ -92,8 +92,7 @@ struct SoccerMaxPaywall: View {
                 plans
                 trust
                 if trial { TrialSteps(price: pay.price(PayID.yearly), days: pay.trialDays) }
-                timeline.padding(.top, 6)
-                rating
+                timeline.padding(.top, 2)
             }
             .padding(.horizontal, 20)
             .padding(.top, 6)
@@ -116,7 +115,7 @@ struct SoccerMaxPaywall: View {
                 } label: {
                     if pay.busy { ProgressView().tint(.white) } else { Text(cta) }
                 }
-                .buttonStyle(.gameLarge(.brand, feel: .kick))
+                .buttonStyle(GameButtonStyle(tint: .brand, height: 54, fontSize: 20, feel: .kick))   // slimmer (2026-12-20, client)
                 .disabled(pay.busy)
                 HStack(spacing: 7) {
                     Link("Privacy Policy", destination: Legal.privacy)
@@ -190,7 +189,7 @@ struct SoccerMaxPaywall: View {
             ?? String(localized: "Every skill you want can be trained.")
         return VStack(spacing: 7) {
             Label(eyebrow(a), systemImage: "bolt.fill")
-                .font(F.round(13, .heavy)).kerning(2).foregroundStyle(C.brandHi)
+                .font(F.round(12, .bold)).kerning(2).foregroundStyle(C.brandHi)
                 .lineLimit(1).minimumScaleFactor(0.7)
             title
                 .font(.system(size: 25, weight: .heavy))
@@ -230,10 +229,10 @@ struct SoccerMaxPaywall: View {
         return VStack(alignment: .leading, spacing: 8) {
             ForEach(rows.indices, id: \.self) { i in
                 HStack(spacing: 12) {
-                    Text(verbatim: rows[i].0).font(.system(size: 21)).frame(width: 30)
+                    Text(verbatim: rows[i].0).font(.system(size: 17)).frame(width: 26)
                         .accessibilityHidden(true)
-                    Text(verbatim: rows[i].1).font(F.round(16, .semibold)).foregroundStyle(C.creme)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(verbatim: rows[i].1).font(F.round(15, .semibold)).foregroundStyle(C.creme)
+                        .lineLimit(1).minimumScaleFactor(0.75)
                     Spacer(minLength: 0)
                 }
             }
@@ -324,16 +323,16 @@ struct SoccerMaxPaywall: View {
     }
 
     private var plans: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(spacing: 8) {
             BilledTile(on: pick == PayID.yearly, name: "Yearly", price: pay.price(PayID.yearly), unit: tr("/year"),
                        note: "≈ " + String(localized: "\(pay.perWeek(PayID.yearly).replacingOccurrences(of: "/week", with: ""))/week"),
                        badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }) { pick = PayID.yearly }
             BilledTile(on: pick == PayID.weekly, name: "Weekly", price: pay.price(PayID.weekly), unit: tr("/week"),
-                       note: nil, badge: nil) { pick = PayID.weekly }
+                       note: String(localized: "Billed weekly"), badge: nil) { pick = PayID.weekly }
             // no LIFETIME tile (2026-11-14): Skiller AI's listing sells yearly and monthly only. Lifetime code passes
             // (free-pass links) still work; they never went through this tile.
         }
-        .padding(.top, 10)
+        .fixedSize(horizontal: false, vertical: true)   // both boxes as tall as the taller one
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: pick)
     }
 
@@ -868,9 +867,10 @@ private struct PaywallGrowth: View {
     @State private var pulse = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 7) {
             (Text("YOUR PATH · ").foregroundStyle(C.muted) + Text("NEXT 5 WEEKS").foregroundStyle(C.brandHi))
-                .font(F.round(12, .heavy)).kerning(2)
+                .font(F.round(11, .bold)).kerning(2)
+                .frame(maxWidth: .infinity)
             GeometryReader { geo in
                 let end = GrowthLine.point(steep: true, x: 1, in: CGRect(origin: .zero, size: geo.size))
                 ZStack(alignment: .topLeading) {
@@ -880,21 +880,21 @@ private struct PaywallGrowth: View {
                             Rectangle().frame(width: drawn ? geo.size.width : 0)
                         }
                     GrowthLine(steep: false).trim(from: 0, to: drawn ? 1 : 0)
-                        .stroke(C.muted.opacity(0.7), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [6, 6]))
+                        .stroke(C.muted.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [5, 5]))
                     GrowthLine(steep: true).trim(from: 0, to: drawn ? 1 : 0)
                         .stroke(LinearGradient(colors: [C.brand, C.brandHi], startPoint: .leading, endPoint: .trailing),
-                                style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+                                style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                         .shadow(color: C.brand.opacity(0.7), radius: 6)
-                    Circle().fill(C.brandHi.opacity(0.3)).frame(width: 22, height: 22)
+                    Circle().fill(C.brandHi.opacity(0.3)).frame(width: 17, height: 17)
                         .scaleEffect(pulse ? 1.35 : 0.8).opacity(landed ? 1 : 0)
                         .position(end)
-                    Circle().fill(C.brandHi).frame(width: 10, height: 10)
+                    Circle().fill(C.brandHi).frame(width: 8, height: 8)
                         .overlay(Circle().stroke(Color.white, lineWidth: 2))
                         .scaleEffect(landed ? 1 : 0.1).opacity(landed ? 1 : 0)
                         .position(end)
                 }
             }
-            .frame(height: 74)
+            .frame(height: 58)
             HStack(spacing: 14) {
                 Label { Text("With Soccer Lab") } icon: { Image(systemName: "circle.fill").foregroundStyle(C.brand) }.foregroundStyle(C.creme2)
                 Label("Training alone", systemImage: "circle.fill").foregroundStyle(C.muted)
@@ -906,9 +906,9 @@ private struct PaywallGrowth: View {
             Text("An illustration of steady training with a plan, not a promise.")
                 .font(F.round(10, .medium)).foregroundStyle(C.muted)
         }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(C.char800)
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line, lineWidth: 1)))
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(C.char800)
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(C.line, lineWidth: 1)))
         .accessibilityElement(children: .combine)
         .onAppear {
             drawn = false; landed = false; pulse = false
@@ -957,36 +957,36 @@ private struct BilledTile: View {
 
     var body: some View {
         Button(action: pick) {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(name).font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
+                    Text(name).font(.system(size: 15, weight: .bold)).foregroundStyle(C.creme)
                     Spacer(minLength: 4)
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 22, weight: .semibold)).foregroundStyle(on ? C.brand : C.muted)
+                        .font(.system(size: 18, weight: .medium)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                Text(verbatim: price).font(.system(size: 32, weight: .heavy)).foregroundStyle(C.creme)
+                (Text(verbatim: price).font(.system(size: 25, weight: .heavy))
+                 + Text(verbatim: " " + unit).font(.system(size: 15, weight: .bold)))
+                    .foregroundStyle(on ? C.brandHi : C.creme)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(verbatim: unit).font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
-                    .lineLimit(1).minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
                     if let note {
-                        Text(verbatim: note).font(F.round(11, .medium)).foregroundStyle(C.muted)
+                        Text(verbatim: note).font(F.round(12, .semibold)).foregroundStyle(C.creme2)
                     }
                     if let badge {
-                        Text(verbatim: badge).font(F.round(10, .bold)).foregroundStyle(C.creme2)
-                            .padding(.horizontal, 6).padding(.vertical, 2)
+                        Text(verbatim: badge).font(F.round(9, .bold)).foregroundStyle(C.creme2)
+                            .padding(.horizontal, 5).padding(.vertical, 2)
                             .background(Capsule().fill(C.char600))
                     }
                 }
                 .lineLimit(1).minimumScaleFactor(0.6)
             }
-            .frame(maxWidth: .infinity, minHeight: 116, alignment: .topLeading)
-            .padding(13)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .padding(.horizontal, 12).padding(.vertical, 10)
             .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(on ? AnyShapeStyle(LinearGradient(colors: [C.brand.opacity(0.22), C.char800], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(C.char800))
-                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(on ? C.brand : C.line, lineWidth: on ? 2.5 : 1))
-                    .shadow(color: on ? C.brand.opacity(0.45) : .clear, radius: 14)
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(on ? C.brand : C.line, lineWidth: on ? 1.5 : 1))
+                    .shadow(color: on ? C.brand.opacity(0.35) : .clear, radius: 10)
             )
         }
         .buttonStyle(.plain)

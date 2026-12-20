@@ -191,4 +191,5 @@ OB5 = {
     "/year": ("/Jahr", "/año", "/an", "/anno", "/jaar", "/ano"),
     "/week": ("/Woche", "/semana", "/semaine", "/settimana", "/week", "/semana"),
     "Just %@ per year · Auto-renews · Cancel anytime.": ("Nur %@ pro Jahr · Verlängert sich automatisch · Jederzeit kündbar.", "Solo %@ al año · Renovación automática · Cancela cuando quieras.", "Seulement %@ par an · Renouvellement auto · Résiliable à tout moment.", "Solo %@ all'anno · Rinnovo automatico · Disdici quando vuoi.", "Slechts %@ per jaar · Automatisch verlengd · Altijd opzegbaar.", "Só %@ por ano · Renovação automática · Cancele quando quiser."),
+    "Billed weekly": ("Wöchentlich abgerechnet", "Se cobra cada semana", "Facturé chaque semaine", "Addebito settimanale", "Wekelijks afgerekend", "Cobrado por semana"),
 }
