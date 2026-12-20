@@ -117,7 +117,7 @@ struct SoccerMaxPaywall: View {
                 }
                 .buttonStyle(GameButtonStyle(tint: .brand, height: 54, fontSize: 20, feel: .kick))   // slimmer (2026-12-20, client)
                 .disabled(pay.busy)
-                HStack(spacing: 7) {
+                HStack(spacing: 5) {
                     Link("Privacy Policy", destination: Legal.privacy)
                     Text("·").foregroundStyle(C.muted)
                     Link("Terms of Service", destination: Legal.terms)
@@ -128,7 +128,7 @@ struct SoccerMaxPaywall: View {
                         Button("Have a code?") { askCode = true }
                     }
                 }
-                .font(F.round(13, .semibold)).foregroundStyle(C.creme2)
+                .font(F.round(11.5, .semibold)).foregroundStyle(C.creme2)
                 .lineLimit(1).minimumScaleFactor(0.7)
                 // a code already in use stays in sight (2026-11-18); otherwise "Have a code?" asks which kind (2026-12-12)
                 if let name = team.creatorName {
@@ -901,7 +901,8 @@ private struct PaywallGrowth: View {
                 Spacer(minLength: 0)
                 Text("\(days) days/week").foregroundStyle(C.muted)
             }
-            .font(F.round(12, .semibold))
+            .font(F.round(11, .semibold))
+            .lineLimit(1).minimumScaleFactor(0.8)
             .labelStyle(LegendDot())
             Text("An illustration of steady training with a plan, not a promise.")
                 .font(F.round(10, .medium)).foregroundStyle(C.muted)
