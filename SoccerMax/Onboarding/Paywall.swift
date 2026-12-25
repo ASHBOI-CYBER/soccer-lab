@@ -335,12 +335,14 @@ struct SoccerMaxPaywall: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// The yearly box shows its price per week, not per day (2026-12-25, client): smaller than the billed price and
-    /// below it, never on top (Apple rejected that, 3.1.2(c)).
+    /// The yearly box: its price per week on top, the billed yearly price under it, both the same size (2026-12-25,
+    /// owner's choice). RISK: Apple rejected build 44 for a calculated price standing out more than the billed one
+    /// (3.1.2(c)). If it happens again, drop `perWeek:` here and pass the weekly price as `note:`.
     private var plans: some View {
         HStack(spacing: 8) {
-            BilledTile(on: pick == PayID.yearly, name: "Yearly", price: pay.price(PayID.yearly), unit: tr("/year"),
-                       note: "≈ " + String(localized: "\(pay.perWeek(PayID.yearly).replacingOccurrences(of: "/week", with: ""))/week"),
+            BilledTile(on: pick == PayID.yearly, name: "Yearly",
+                       perWeek: pay.perWeek(PayID.yearly).replacingOccurrences(of: "/week", with: ""), price: pay.price(PayID.yearly), unit: tr("/year"),
+                       note: nil,
                        badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }) { pick = PayID.yearly }
             BilledTile(on: pick == PayID.weekly, name: "Weekly", price: pay.price(PayID.weekly), unit: tr("/week"),
                        note: String(localized: "Billed weekly"), badge: nil) { pick = PayID.weekly }
@@ -966,11 +968,21 @@ private struct LegendDot: LabelStyle {
 private struct BilledTile: View {
     let on: Bool
     let name: String
+    var perWeek: String? = nil
     let price: String
     let unit: String
     let note: String?
     let badge: String?
     let pick: () -> Void
+
+    private func line(_ money: String, _ per: String) -> Text {
+        Text(verbatim: money).font(.system(size: 28, weight: .heavy))
+            + Text(verbatim: "\u{00A0}" + per).font(.system(size: 15, weight: .bold))
+    }
+    private var prices: Text {
+        guard let perWeek else { return line(price, unit) }
+        return line(perWeek, tr("/week")) + Text(verbatim: "\n") + line(price, unit)
+    }
 
     var body: some View {
         Button(action: pick) {
@@ -981,10 +993,10 @@ private struct BilledTile: View {
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 18, weight: .medium)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                (Text(verbatim: price).font(.system(size: 28, weight: .heavy))
-                 + Text(verbatim: " " + unit).font(.system(size: 15, weight: .bold)))
+                // one text, so a long currency shrinks both prices together and they stay the same size
+                prices
                     .foregroundStyle(on ? C.brandHi : C.creme)
-                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .lineLimit(perWeek == nil ? 1 : 2).minimumScaleFactor(0.6)
                 HStack(spacing: 6) {
                     if let note {
                         Text(verbatim: note).font(F.round(14, .semibold)).foregroundStyle(C.creme2)
