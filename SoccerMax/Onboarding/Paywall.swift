@@ -255,7 +255,7 @@ struct SoccerMaxPaywall: View {
 
     /// 58 pt on a small screen, up to 130 on a tall one. `room` is the height above the button.
     private static func graphHeight(_ room: CGFloat) -> CGFloat {
-        let spare: CGFloat = (room - 580) * 0.75
+        let spare: CGFloat = (room - 625) * 0.75   // 625, not 580: the yearly box has two price lines (2026-12-25)
         return min(130, max(58, 58 + spare))
     }
 
