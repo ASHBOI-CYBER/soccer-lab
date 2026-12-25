@@ -240,6 +240,7 @@ struct SoccerMaxPaywall: View {
                         .accessibilityHidden(true)
                     Text(verbatim: rows[i].1).font(F.round(16, .semibold)).foregroundStyle(C.creme)
                         .lineLimit(1).minimumScaleFactor(0.75)
+                        .fixedSize(horizontal: false, vertical: true)   // only a long line shrinks, never a tight page
                     Spacer(minLength: 0)
                 }
             }
@@ -255,7 +256,7 @@ struct SoccerMaxPaywall: View {
 
     /// 58 pt on a small screen, up to 130 on a tall one. `room` is the height above the button.
     private static func graphHeight(_ room: CGFloat) -> CGFloat {
-        let spare: CGFloat = (room - 625) * 0.75   // 625, not 580: the yearly box has two price lines (2026-12-25)
+        let spare: CGFloat = (room - 645) * 0.75   // 645, not 580: the yearly box has two price lines (2026-12-25)
         return min(130, max(58, 58 + spare))
     }
 
