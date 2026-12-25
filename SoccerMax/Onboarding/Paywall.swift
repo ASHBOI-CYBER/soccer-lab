@@ -335,18 +335,14 @@ struct SoccerMaxPaywall: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "≈ $0.11/day": small, under the billed price in both boxes (2026-12-20, client). Never bigger or above it (3.1.2(c)).
-    private func perDay(_ id: String) -> String {
-        let money = pay.perDayValue(id)
-        return "≈ " + String(localized: "\(money)/day")
-    }
-
+    /// The yearly box shows its price per week, not per day (2026-12-25, client): smaller than the billed price and
+    /// below it, never on top (Apple rejected that, 3.1.2(c)).
     private var plans: some View {
         HStack(spacing: 8) {
-            BilledTile(on: pick == PayID.yearly, name: "Yearly", price: pay.price(PayID.yearly), unit: tr("/year"), perDay: perDay(PayID.yearly),
+            BilledTile(on: pick == PayID.yearly, name: "Yearly", price: pay.price(PayID.yearly), unit: tr("/year"),
                        note: "≈ " + String(localized: "\(pay.perWeek(PayID.yearly).replacingOccurrences(of: "/week", with: ""))/week"),
                        badge: pay.trialOffered ? String(localized: "\(pay.trialDays) DAYS FREE") : pay.yearlySavesPercent.map { String(localized: "\($0)% OFF") }) { pick = PayID.yearly }
-            BilledTile(on: pick == PayID.weekly, name: "Weekly", price: pay.price(PayID.weekly), unit: tr("/week"), perDay: perDay(PayID.weekly),
+            BilledTile(on: pick == PayID.weekly, name: "Weekly", price: pay.price(PayID.weekly), unit: tr("/week"),
                        note: String(localized: "Billed weekly"), badge: nil) { pick = PayID.weekly }
             // no LIFETIME tile (2026-11-14): Skiller AI's listing sells yearly and monthly only. Lifetime code passes
             // (free-pass links) still work; they never went through this tile.
@@ -972,7 +968,6 @@ private struct BilledTile: View {
     let name: String
     let price: String
     let unit: String
-    let perDay: String
     let note: String?
     let badge: String?
     let pick: () -> Void
@@ -990,11 +985,9 @@ private struct BilledTile: View {
                  + Text(verbatim: " " + unit).font(.system(size: 15, weight: .bold)))
                     .foregroundStyle(on ? C.brandHi : C.creme)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text(verbatim: perDay).font(F.round(12, .semibold)).foregroundStyle(C.creme2)
-                    .lineLimit(1).minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
                     if let note {
-                        Text(verbatim: note).font(F.round(12, .semibold)).foregroundStyle(C.creme2)
+                        Text(verbatim: note).font(F.round(14, .semibold)).foregroundStyle(C.creme2)
                     }
                     if let badge {
                         Text(verbatim: badge).font(F.round(9, .bold)).foregroundStyle(C.creme2)
