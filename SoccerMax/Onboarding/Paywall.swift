@@ -336,7 +336,7 @@ struct SoccerMaxPaywall: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// The yearly box: its price per week on top, the billed yearly price under it, both the same size (2026-12-25,
+    /// The yearly box: its price per week on top, the billed yearly price under it, 40% smaller (2026-12-26,
     /// owner's choice). RISK: Apple rejected build 44 for a calculated price standing out more than the billed one
     /// (3.1.2(c)). If it happens again, drop `perWeek:` here and pass the weekly price as `note:`.
     private var plans: some View {
@@ -976,13 +976,13 @@ private struct BilledTile: View {
     let badge: String?
     let pick: () -> Void
 
-    private func line(_ money: String, _ per: String) -> Text {
-        Text(verbatim: money).font(.system(size: 28, weight: .heavy))
-            + Text(verbatim: "\u{00A0}" + per).font(.system(size: 15, weight: .bold))
+    private func line(_ money: String, _ per: String, size: CGFloat = 28, unitSize: CGFloat = 15) -> Text {
+        Text(verbatim: money).font(.system(size: size, weight: .heavy))
+            + Text(verbatim: "\u{00A0}" + per).font(.system(size: unitSize, weight: .bold))
     }
     private var prices: Text {
         guard let perWeek else { return line(price, unit) }
-        return line(perWeek, tr("/week")) + Text(verbatim: "\n") + line(price, unit)
+        return line(perWeek, tr("/week")) + Text(verbatim: "\n") + line(price, unit, size: 17, unitSize: 12)   // 40% smaller (2026-12-26, owner)
     }
 
     var body: some View {
@@ -994,7 +994,7 @@ private struct BilledTile: View {
                     Image(systemName: on ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 18, weight: .medium)).foregroundStyle(on ? C.brand : C.muted)
                 }
-                // one text, so a long currency shrinks both prices together and they stay the same size
+                // one text, so a long currency shrinks both prices together
                 prices
                     .foregroundStyle(on ? C.brandHi : C.creme)
                     .lineLimit(perWeek == nil ? 1 : 2).minimumScaleFactor(0.6)
