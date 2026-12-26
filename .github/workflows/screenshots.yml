@@ -22,7 +22,7 @@ concurrency:
 jobs:
   screenshots:
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -91,7 +91,7 @@ jobs:
             xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$BUNDLE" -route "$route" -sm.photo.asked YES -sm.photo.opens 0 >/dev/null
             # the live run needs longer: the GPS has to find itself and cover some ground
-            case "$route" in *:run) sleep 25 ;; *) sleep 7 ;; esac
+            case "$route" in *:run) sleep 25 ;; *) sleep 12 ;; esac
             case "$name" in
               rec-*)
                 # a name starting rec- records 10 seconds of video instead (animations)
