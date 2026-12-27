@@ -102,6 +102,14 @@ jobs:
                 REC=$!
                 sleep 10
                 kill -INT $REC 2>/dev/null; wait $REC 2>/dev/null || true
+                # frozen or just slow? How busy the app and the Mac are, and what the app's main thread is doing
+                PID=$(pgrep -f 'SoccerMax.app/SoccerMax' | head -1)
+                echo "probe $name pid=$PID load=$(sysctl -n vm.loadavg) cpus=$(sysctl -n hw.ncpu)"
+                for n in 1 2 3; do echo "probe $name cpu: $(ps -o %cpu=,time=,state= -p "$PID")"; sleep 2; done
+                ps -Ao %cpu,comm -r | head -8 | sed "s/^/probe $name top: /"
+                lim 40 sudo sample "$PID" 3 -file "shots/$name.sample.txt" >/dev/null 2>&1 || echo "probe $name: no sample"
+                lim 60 xcrun simctl io "$UDID" screenshot "shots/$name-1.png" >/dev/null 2>&1; sleep 5
+                lim 60 xcrun simctl io "$UDID" screenshot "shots/$name-2.png" >/dev/null 2>&1
                 [ -s "shots/$name.mp4" ] && echo "recorded $name ($route)" || echo "FAILED $name ($route)" ;;
               *)
                 lim 60 xcrun simctl io "$UDID" screenshot "shots/$name.png" >/dev/null 2>&1 && echo "captured $name ($route)" || echo "FAILED $name ($route)" ;;
