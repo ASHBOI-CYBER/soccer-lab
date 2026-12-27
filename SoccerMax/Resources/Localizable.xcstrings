@@ -149277,46 +149277,6 @@
         }
       }
     },
-    "This is your training for today, picked for your position. Start here every day.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das ist dein Training für heute, passend zu deiner Position. Starte jeden Tag hier."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este es tu entrenamiento de hoy, elegido para tu posición. Empieza aquí cada día."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voici ton entraînement du jour, choisi pour ton poste. Commence ici chaque jour."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questo è il tuo allenamento di oggi, scelto per il tuo ruolo. Inizia da qui ogni giorno."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit is je training voor vandaag, gekozen voor jouw positie. Begin hier elke dag."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este é o seu treino de hoje, escolhido para a sua posição. Comece por aqui todo dia."
-          }
-        }
-      }
-    },
     "This isn't medical advice. If something hurts, stop and see a doctor or physio.": {
       "localizations": {
         "de": {
@@ -170649,6 +170609,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo piano"
+          }
+        }
+      }
+    },
+    "Your plan for today is always here, built around your position and your week. Start here every day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Plan für heute steht immer hier, abgestimmt auf deine Position und deine Woche. Starte jeden Tag hier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan de hoy está siempre aquí, hecho según tu posición y tu semana. Empieza aquí cada día."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton programme du jour est toujours ici, construit selon ton poste et ta semaine. Commence ici chaque jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano di oggi è sempre qui, costruito sul tuo ruolo e sulla tua settimana. Inizia da qui ogni giorno."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je plan voor vandaag staat altijd hier, afgestemd op je positie en je week. Begin hier elke dag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano de hoje está sempre aqui, montado para a sua posição e a sua semana. Comece por aqui todo dia."
           }
         }
       }

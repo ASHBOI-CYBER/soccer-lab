@@ -27,7 +27,7 @@ final class Tour {
     static let steps: [TourStep] = [
         TourStep(tab: .home, spot: nil, title: "Welcome", text: ""),   // the text has the player's name in it (`line`)
         TourStep(tab: .home, spot: .coach, title: "Ask Socco", text: "Got a question? Ask me any time. I know your position, your sessions and your food."),
-        TourStep(tab: .home, spot: .today, title: "Today's session", text: "This is your training for today, picked for your position. Start here every day."),
+        TourStep(tab: .home, spot: .today, title: "Today's session", text: "Your plan for today is always here, built around your position and your week. Start here every day."),
         TourStep(tab: .home, spot: .board, title: "Leaderboard", text: "Training earns you XP. See how you rank against players around the world."),
         TourStep(tab: .training, spot: .week, title: "Your week", text: "Here's your whole week. Tap a day to see its drills, and set your match day so I can plan around it.", part: .plan),
         TourStep(tab: .training, spot: .parts, title: "Drills", text: "Want extra practice? Drills has the full library, ready-made sessions and voice drills.", part: .drills),
@@ -56,7 +56,11 @@ final class Tour {
     static func paywallSeen() { UserDefaults.standard.set(true, forKey: dueKey) }
 
     func startIfDue() {
-        if DebugRoute.parts.first == "tour" { start(at: Int(DebugRoute.parts[safe: 1] ?? "") ?? 0); return }
+        if DebugRoute.parts.first == "tour" {
+            start(at: DebugRoute.parts.compactMap { Int($0) }.first ?? 0)
+            if DebugRoute.parts.contains("auto") { autoplay() }
+            return
+        }
         if DebugRoute.parts.first == "tourdue" { UserDefaults.standard.set(false, forKey: Self.doneKey); Self.paywallSeen() }
         guard Self.due, !on else { return }
         // let the app fade in first
@@ -66,6 +70,15 @@ final class Tour {
     func start(at i: Int = 0) {
         index = min(max(0, i), Self.steps.count - 1)
         withAnimation(.easeInOut(duration: 0.3)) { on = true }
+    }
+
+    /// Test builds: `-route tour:auto:5` plays itself from step 5, for recordings.
+    private func autoplay() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            guard self.on else { return }
+            if self.last { self.go(0) } else { self.next() }
+            self.autoplay()
+        }
     }
 
     func next() { if last { finish() } else { go(index + 1) } }
@@ -140,19 +153,25 @@ private struct TourHole: Shape {
 struct TourOverlay: View {
     @Environment(AppStore.self) private var store
     @State private var tour = Tour.shared
+    /// The bubble card's height, so the light stops short of it.
+    @State private var cardHeight: CGFloat = 250
 
     var body: some View {
         if tour.on {
             GeometryReader { g in
                 let full: CGFloat = g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom
-                let r = lit(full)
+                let whole = lit
                 // the bubble sits on the side the feature isn't
-                let onTop: Bool = r != nil && r!.midY > full * 0.5
+                let onTop: Bool = whole != nil && whole!.midY > full * 0.5
+                // under the feature: the light ends above the bubble (58 = the tab bar)
+                let floor: CGFloat = onTop ? full : full - g.safeAreaInsets.bottom - 58 - cardHeight - 12
+                let r: CGRect? = whole.map { CGRect(x: $0.minX, y: $0.minY, width: $0.width, height: max(60, min($0.height, floor - $0.minY))) }
                 ZStack {
                     shade(r)
                     VStack(spacing: 0) {
                         if !onTop { Spacer(minLength: 0) }
                         card
+                            .background { GeometryReader { c in Color.clear.onChange(of: c.size.height, initial: true) { _, h in cardHeight = h } } }
                         if onTop || r == nil { Spacer(minLength: 0) }
                     }
                     .frame(maxWidth: 560)
@@ -167,13 +186,10 @@ struct TourOverlay: View {
         }
     }
 
-    /// The lit feature in window coordinates, a little bigger than the card itself. A very tall one is cut short, so
-    /// it never runs under the bubble.
-    private func lit(_ full: CGFloat) -> CGRect? {
+    /// The lit feature in window coordinates, a little bigger than the card itself.
+    private var lit: CGRect? {
         guard let s = tour.step.spot, let f = tour.frames[s], f.width > 1 else { return nil }
-        var r = f.insetBy(dx: -8, dy: -8)
-        r.size.height = min(r.height, full * 0.46)
-        return r
+        return f.insetBy(dx: -8, dy: -8)
     }
 
     private func shade(_ r: CGRect?) -> some View {
@@ -223,7 +239,7 @@ struct TourOverlay: View {
                 Button { tour.next() } label: { Text(tour.index == 0 ? "Show me around" : tour.last ? "Let's go" : "Next") }
                     .buttonStyle(.game(.brand, height: 48, font: 18))
             }
-            if tour.step.spot != nil {
+            if tour.step.spot != nil, tour.index < features {   // the last feature: nothing left to skip
                 Button { tour.finish() } label: {
                     Text("Skip tour").font(F.round(13, .semibold)).foregroundStyle(C.muted)
                         .frame(maxWidth: .infinity, minHeight: 30).contentShape(Rectangle())
