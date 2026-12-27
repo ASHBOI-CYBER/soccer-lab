@@ -285,6 +285,7 @@ struct SettingsView: View {
     @State private var redeeming = false
     /// RevenueCat Customer Center: manage / cancel / refund / plan change, all in-app (notes/39).
     @State private var billing = false
+    @State private var calling = false
     @Environment(\.dismiss) private var dismiss
     @State private var editName = false
     @State private var first = ""
@@ -392,6 +393,15 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://apps.apple.com/app/id6814847450?action=write-review")!) {
                         SettingRow(icon: "star.fill", title: "Rate Soccer Lab") { Chevron(out: true) }
                     }
+                }
+                // the live video call, for testers only until it ships (Screens/LiveCall.swift)
+                if LiveCall.testing {
+                    group("TEST") {
+                        Button { calling = true } label: {
+                            SettingRow(icon: "video.fill", title: "Call Socco") { Chevron() }
+                        }
+                    }
+                    .fullScreenCover(isPresented: $calling) { LiveCallView() }
                 }
                 group("HELP") {
                     Button {

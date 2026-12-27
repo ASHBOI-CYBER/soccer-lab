@@ -8,43 +8,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mach ein Foto deiner Mahlzeit, damit der Food-Scan Kalorien und Eiweiß zählen kann. Das Foto wird nicht gespeichert."
+            "value": "Mach ein Foto deiner Mahlzeit für den Food-Scan oder lass Socco dir im Live-Anruf beim Training zusehen. Soccer Lab speichert nichts davon."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take a photo of your meal so the food scan can count its calories and protein. The photo isn't kept."
+            "value": "Take a photo of your meal for the food scan, or let Socco see you train on a live call. Soccer Lab doesn't keep either one."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz una foto de tu comida para que el escáner cuente sus calorías y proteínas. La foto no se guarda."
+            "value": "Haz una foto de tu comida para el escáner o deja que Socco te vea entrenar en una llamada en vivo. Soccer Lab no guarda ninguna de las dos cosas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prends ton repas en photo pour que le scan compte ses calories et ses protéines. La photo n'est pas conservée."
+            "value": "Prends ton repas en photo pour le scan, ou laisse Socco te voir t'entraîner pendant un appel en direct. Soccer Lab ne conserve rien."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scatta una foto del tuo pasto così la scansione può contare calorie e proteine. La foto non viene conservata."
+            "value": "Scatta una foto del tuo pasto per la scansione o lascia che Socco ti veda allenarti in una chiamata dal vivo. Soccer Lab non conserva nulla."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maak een foto van je maaltijd zodat de voedselscan de calorieën en eiwitten kan tellen. De foto wordt niet bewaard."
+            "value": "Maak een foto van je maaltijd voor de voedselscan, of laat Socco je zien trainen tijdens een live gesprek. Soccer Lab bewaart geen van beide."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tire uma foto da sua refeição para o scanner de comida contar as calorias e a proteína. A foto não é guardada."
+            "value": "Tire uma foto da sua refeição para o scanner ou deixe o Socco ver você treinar em uma chamada ao vivo. O Soccer Lab não guarda nada."
           }
         }
       }
@@ -93,6 +93,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meça a distância, o ritmo e o trajeto das suas corridas, mesmo com a tela desligada. Seu trajeto fica no seu celular."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "Permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprich mit Socco im Live-Anruf. Soccer Lab nimmt ihn nicht auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to Socco on a live call. Soccer Lab doesn't record it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habla con Socco en una llamada en vivo. Soccer Lab no la graba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parle avec Socco pendant un appel en direct. Soccer Lab ne l'enregistre pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla con Socco in una chiamata dal vivo. Soccer Lab non la registra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praat met Socco tijdens een live gesprek. Soccer Lab neemt het niet op."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fale com o Socco em uma chamada ao vivo. O Soccer Lab não grava."
           }
         }
       }

@@ -20,7 +20,8 @@
 	<key>NSLocationWhenInUseUsageDescription</key><string>Measure the distance, pace and route of your runs, including while the screen is off. Your run route stays on your phone.</string>
 	<key>UIBackgroundModes</key>
 	<array><string>location</string></array>
-	<key>NSCameraUsageDescription</key><string>Take a photo of your meal so the food scan can count its calories and protein. The photo isn't kept.</string>
+	<key>NSCameraUsageDescription</key><string>Take a photo of your meal for the food scan, or let Socco see you train on a live call. Soccer Lab doesn't keep either one.</string>
+	<key>NSMicrophoneUsageDescription</key><string>Talk to Socco on a live call. Soccer Lab doesn't record it.</string>
 	<!-- team invite links: soccermax://join/ABC123 -->
 	<key>CFBundleURLTypes</key>
 	<array>
