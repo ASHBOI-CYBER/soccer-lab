@@ -1,0 +1,356 @@
+# File map
+
+Every file in the repo and what it does. Click a name to open it, or press Ctrl+F and type a word such as `paywall`.
+Something broken? Start with [BUG-GUIDE.md](BUG-GUIDE.md).
+
+This page is made by a script. After adding, moving or deleting a file, add its line in [scripts/file_map.py](../scripts/file_map.py) and run:
+
+```
+python scripts/file_map.py
+```
+
+- [.env.example](../.env.example): Example of the analytics settings
+- [.gitignore](../.gitignore): Files git leaves out, such as keys
+- [.vvignore](../.vvignore): Files the VibeView cloud build leaves out
+- [Base.xcconfig](../Base.xcconfig): Reads the private key files into the build
+- [duo-check.sh](../duo-check.sh): Old Mac script: screenshots on a folding iPhone
+- [netlify.toml](../netlify.toml): Publishes site/ from the main branch
+- [project.yml](../project.yml): Older project description (XcodeGen); the real one is project.pbxproj
+- [README.md](../README.md): Front door: where to find things
+- [release.sh](../release.sh): Old Mac script for uploads; testflight.yml replaced it
+- [Secrets.xcconfig.example](../Secrets.xcconfig.example): Example of the private key file
+- [set-identity.py](../set-identity.py): Moves the project to another App Store app
+- [sim.sh](../sim.sh): Mac script: opens the app in the simulator on one screen
+- [SoccerMax.storekit](../SoccerMax.storekit): Test plans for buying in the simulator
+- [vibeview.json](../vibeview.json): Settings for the VibeView cloud build
+- **[.github/workflows/](../.github/workflows/)**: jobs that run on GitHub
+  - [android.yml](../.github/workflows/android.yml): Builds the Android app
+  - [appstore-page.yml](../.github/workflows/appstore-page.yml): Checks, fills or submits the App Store page
+  - [check-key.yml](../.github/workflows/check-key.yml): Checks the App Store Connect key
+  - [dashboard.yml](../.github/workflows/dashboard.yml): Publishes the team dashboard
+  - [screenshots.yml](../.github/workflows/screenshots.yml): Compiles the app and photographs any screen
+  - [strings.yml](../.github/workflows/strings.yml): Compiles the app and lists every text to translate
+  - [testflight-status.yml](../.github/workflows/testflight-status.yml): Shows TestFlight builds and gives them to testers
+  - [testflight.yml](../.github/workflows/testflight.yml): Builds for iPhone and uploads to TestFlight
+- **[android/](../android/)**: the Android app: same page names as the iPhone app, in Kotlin. Newer work is on the `android` branch
+  - [.gitignore](../android/.gitignore)
+  - [build.gradle.kts](../android/build.gradle.kts)
+  - [gradle.properties](../android/gradle.properties)
+  - [PLAY-STORE.md](../android/PLAY-STORE.md): Checklist for Google Play
+  - [PORTING-INVENTORY.md](../android/PORTING-INVENTORY.md): What was copied
+  - [PORTING.md](../android/PORTING.md): Rules for copying iPhone screens to Android
+  - [settings.gradle.kts](../android/settings.gradle.kts)
+  - *1 pictures, videos or fonts*
+  - **[app/](../android/app/)**
+    - [build.gradle.kts](../android/app/build.gradle.kts)
+    - [i18n-android.json](../android/app/i18n-android.json)
+    - [proguard-rules.pro](../android/app/proguard-rules.pro)
+    - **[src/main/](../android/app/src/main/)**
+      - [AndroidManifest.xml](../android/app/src/main/AndroidManifest.xml)
+      - **[java/com/skillerai/soccerlab/](../android/app/src/main/java/com/skillerai/soccerlab/)**
+        - [MainActivity.kt](../android/app/src/main/java/com/skillerai/soccerlab/MainActivity.kt)
+        - [Root.kt](../android/app/src/main/java/com/skillerai/soccerlab/Root.kt)
+        - [SoccerLabApp.kt](../android/app/src/main/java/com/skillerai/soccerlab/SoccerLabApp.kt)
+        - **[core/](../android/app/src/main/java/com/skillerai/soccerlab/core/)**
+          - [Account.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Account.kt)
+          - [AI.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/AI.kt)
+          - [Analytics.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Analytics.kt)
+          - [Billing.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Billing.kt)
+          - [Lang.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Lang.kt)
+          - [Prefs.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Prefs.kt)
+          - [Reminders.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Reminders.kt)
+          - [Supabase.kt](../android/app/src/main/java/com/skillerai/soccerlab/core/Supabase.kt)
+        - **[data/](../android/app/src/main/java/com/skillerai/soccerlab/data/)**
+          - [Backup.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Backup.kt)
+          - [Club.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Club.kt)
+          - [FoodList.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/FoodList.kt)
+          - [LabData.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/LabData.kt)
+          - [Library.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Library.kt)
+          - [Stats.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Stats.kt)
+          - [Store.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Store.kt)
+          - [Streak.kt](../android/app/src/main/java/com/skillerai/soccerlab/data/Streak.kt)
+        - **[onboarding/](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/)**
+          - [BodyStep.kt](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/BodyStep.kt)
+          - [Controls.kt](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/Controls.kt)
+          - [OnboardingFlow.kt](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/OnboardingFlow.kt)
+          - [Paywall.kt](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/Paywall.kt)
+          - [PlanReveal.kt](../android/app/src/main/java/com/skillerai/soccerlab/onboarding/PlanReveal.kt)
+        - **[screens/](../android/app/src/main/java/com/skillerai/soccerlab/screens/)**
+          - [AppNav.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/AppNav.kt)
+          - [AreaIcon.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/AreaIcon.kt)
+          - [CancelFlow.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/CancelFlow.kt)
+          - [CardViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/CardViews.kt)
+          - [Coach.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/Coach.kt)
+          - [DrillLibrary.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/DrillLibrary.kt)
+          - [DrillsViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/DrillsViews.kt)
+          - [FilmTab.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/FilmTab.kt)
+          - [FoodScan.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/FoodScan.kt)
+          - [FreeSession.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/FreeSession.kt)
+          - [HomeTab.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/HomeTab.kt)
+          - [LoggedViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/LoggedViews.kt)
+          - [NutritionPlan.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/NutritionPlan.kt)
+          - [NutritionTab.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/NutritionTab.kt)
+          - [PlanViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/PlanViews.kt)
+          - [ProfileExtras.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/ProfileExtras.kt)
+          - [ProfileViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/ProfileViews.kt)
+          - [Ranks.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/Ranks.kt)
+          - [RunTracker.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/RunTracker.kt)
+          - [Splash.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/Splash.kt)
+          - [StatsViews.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/StatsViews.kt)
+          - [Streaks.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/Streaks.kt)
+          - [TrainingHub.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/TrainingHub.kt)
+          - [TrainingTab.kt](../android/app/src/main/java/com/skillerai/soccerlab/screens/TrainingTab.kt)
+        - **[ui/](../android/app/src/main/java/com/skillerai/soccerlab/ui/)**
+          - [AIGate.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/AIGate.kt)
+          - [DrillBoard.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/DrillBoard.kt)
+          - [Haptics.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/Haptics.kt)
+          - [LabUI.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/LabUI.kt)
+          - [LevelBar.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/LevelBar.kt)
+          - [Mascot.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/Mascot.kt)
+          - [Nav.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/Nav.kt)
+          - [SignInButtons.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/SignInButtons.kt)
+          - [SpiderGraph.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/SpiderGraph.kt)
+          - [StreakFire.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/StreakFire.kt)
+          - [Theme.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/Theme.kt)
+          - [TouchGlow.kt](../android/app/src/main/java/com/skillerai/soccerlab/ui/TouchGlow.kt)
+      - **[res/](../android/app/src/main/res/)**
+        - **[drawable/](../android/app/src/main/res/drawable/)**
+          - [ic_stat_ball.xml](../android/app/src/main/res/drawable/ic_stat_ball.xml)
+        - **[drawable-hdpi/](../android/app/src/main/res/drawable-hdpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[drawable-mdpi/](../android/app/src/main/res/drawable-mdpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[drawable-nodpi/](../android/app/src/main/res/drawable-nodpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[drawable-xhdpi/](../android/app/src/main/res/drawable-xhdpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[drawable-xxhdpi/](../android/app/src/main/res/drawable-xxhdpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[drawable-xxxhdpi/](../android/app/src/main/res/drawable-xxxhdpi/)** *(1 files, mostly pictures, videos or fonts)*
+        - **[mipmap-anydpi-v26/](../android/app/src/main/res/mipmap-anydpi-v26/)**
+          - [ic_launcher.xml](../android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml)
+        - **[values/](../android/app/src/main/res/values/)**
+          - [strings.xml](../android/app/src/main/res/values/strings.xml)
+          - [themes.xml](../android/app/src/main/res/values/themes.xml)
+        - **[xml/](../android/app/src/main/res/xml/)**
+          - [file_paths.xml](../android/app/src/main/res/xml/file_paths.xml)
+          - [locales_config.xml](../android/app/src/main/res/xml/locales_config.xml)
+- **[appstore/](../appstore/)**: App Store page
+  - [listing.json](../appstore/listing.json): App Store text, What's New, review notes
+  - **[screenshots/](../appstore/screenshots/)** *(8 files, mostly pictures, videos or fonts)*
+- **[asc/](../asc/)**: first App Store scripts, from the older app. Not used now
+  - [asc.mjs](../asc/asc.mjs)
+  - [attach-build.mjs](../asc/attach-build.mjs)
+  - [description-draft.md](../asc/description-draft.md)
+  - [ids.json](../asc/ids.json)
+  - [life.json](../asc/life.json)
+  - [off40.json](../asc/off40.json)
+  - [p.html](../asc/p.html)
+  - [README.md](../asc/README.md)
+  - [step1-subs.mjs](../asc/step1-subs.mjs)
+  - [step10-creatives.mjs](../asc/step10-creatives.mjs)
+  - [step11-offer40.mjs](../asc/step11-offer40.mjs)
+  - [step12-duo-shots.mjs](../asc/step12-duo-shots.mjs)
+  - [step2-prices.mjs](../asc/step2-prices.mjs)
+  - [step3-lifetime.mjs](../asc/step3-lifetime.mjs)
+  - [step4-shots.mjs](../asc/step4-shots.mjs)
+  - [step5-listing.mjs](../asc/step5-listing.mjs)
+  - [step6-yearly-nofree.mjs](../asc/step6-yearly-nofree.mjs)
+  - [step7-yearly-stay.mjs](../asc/step7-yearly-stay.mjs)
+  - [step8-aso.mjs](../asc/step8-aso.mjs)
+  - [step9-review-notes.mjs](../asc/step9-review-notes.mjs)
+- **[content/](../content/)**: where drills and translations are written
+  - [add_translations.py](../content/add_translations.py): Puts translations into Localizable.xcstrings and checks them
+  - [intro_clips.py](../content/intro_clips.py): Cuts the videos for the first onboarding page
+  - [make_library.py](../content/make_library.py): WRITE DRILLS HERE. Makes library.json
+  - [motions.py](../content/motions.py): Drill animations
+  - [tr_onboarding_v5.py](../content/tr_onboarding_v5.py): Translations: onboarding, paywall, tour (add new texts here)
+  - [tr_training_v2_cues_a.py](../content/tr_training_v2_cues_a.py): Translations: animation cues A to L
+  - [tr_training_v2_cues_b.py](../content/tr_training_v2_cues_b.py): Translations: animation cues M to W
+  - [tr_training_v2_ui.py](../content/tr_training_v2_ui.py): Translations: training pages
+- **[dashboard/](../dashboard/)**: team numbers page
+  - [index.html](../dashboard/index.html): Team numbers page
+- **[docs/](../docs/)**: these documents
+  - [BUG-GUIDE.md](../docs/BUG-GUIDE.md): What is broken? Which file to open, and how to check a fix
+  - [FILE-MAP.md](../docs/FILE-MAP.md): This map
+  - [HISTORY.md](../docs/HISTORY.md): Everything built so far, and how
+- **[scripts/](../scripts/)**: helper scripts
+  - [appstore_page.py](../scripts/appstore_page.py): Fills the App Store page and submits a version
+  - [file_map.py](../scripts/file_map.py): Makes this map
+  - [store_images.py](../scripts/store_images.py): Makes the App Store pictures
+- **[site/](../site/)**: the website and creator portal
+  - [_redirects](../site/_redirects): Website short links
+  - [creator.html](../site/creator.html): Old creator numbers page
+  - [creators.html](../site/creators.html): Creator program page
+  - [index.html](../site/index.html): Front page
+  - [join.html](../site/join.html): Opens a code from a link
+  - [portal.html](../site/portal.html): Creator portal and its admin page
+  - [privacy.html](../site/privacy.html): Privacy policy
+- **[SoccerMax/](../SoccerMax/)**: the iPhone app
+  - [App.swift](../SoccerMax/App.swift): START HERE. App start, the five tabs (MainTabs), full-screen pages, `Nav`, and `DebugRoute` test routes
+  - [Info.plist](../SoccerMax/Info.plist): Permission texts (camera, microphone, location), background modes, fonts
+  - [SoccerMax.entitlements](../SoccerMax/SoccerMax.entitlements): Sign in with Apple, app group for the widgets
+  - **[Data/](../SoccerMax/Data/)**: saving, server, payments, notifications
+    - [Backup.swift](../SoccerMax/Data/Backup.swift): Saves a player's progress to the server and brings it back after a reinstall
+    - [Club.swift](../SoccerMax/Data/Club.swift): The player's club on the profile
+    - [Library.swift](../SoccerMax/Data/Library.swift): Loads library.json: the 155 drills and their animations (`Library`, `Drill`)
+    - [LocalTeams.swift](../SoccerMax/Data/LocalTeams.swift): Finding teams nearby (teams are switched off)
+    - [Matchday.swift](../SoccerMax/Data/Matchday.swift): Match data for the old Matchday tab
+    - [Purchases.swift](../SoccerMax/Data/Purchases.swift): Plans, prices, buying, restoring and codes, through RevenueCat (`Purchases`, `PayID`, `Legal` links)
+    - [Reminders.swift](../SoccerMax/Data/Reminders.swift): All notifications: training days, streak, unfinished plan
+    - [SessionSpot.swift](../SoccerMax/Data/SessionSpot.swift): Rough place where a session was played
+    - [ShareLinks.swift](../SoccerMax/Data/ShareLinks.swift): Links for sharing and invites, and codes that arrive by link
+    - [Stats.swift](../SoccerMax/Data/Stats.swift): Streak, XP and level maths
+    - [Store.swift](../SoccerMax/Data/Store.swift): What the phone remembers: onboarding answers, sessions, week plan (`AppStore`, `Answers`)
+    - [Team.swift](../SoccerMax/Data/Team.swift): Everything that talks to Supabase: Apple sign-in, the session token, server functions, teams (`Team`, `SupabaseREST`)
+    - [WidgetSync.swift](../SoccerMax/Data/WidgetSync.swift): Sends fresh numbers to the home-screen widgets
+  - **[Onboarding/](../SoccerMax/Onboarding/)**: first start, questions, paywall
+    - [Controls.swift](../SoccerMax/Onboarding/Controls.swift): Answer rows, chips, sliders and the progress bar
+    - [FutCard.swift](../SoccerMax/Onboarding/FutCard.swift): Old player card (not on a screen now)
+    - [OBIntro.swift](../SoccerMax/Onboarding/OBIntro.swift): First page: three video slides with the app on top
+    - [OBKit.swift](../SoccerMax/Onboarding/OBKit.swift): Building blocks: Socco asking, answer cards, language button
+    - [OBQuestions.swift](../SoccerMax/Onboarding/OBQuestions.swift): The questions Socco asks
+    - [OnboardingFlow.swift](../SoccerMax/Onboarding/OnboardingFlow.swift): The order of the steps (`OBStep`), account step, paywall step, photo question
+    - [Paywall.swift](../SoccerMax/Onboarding/Paywall.swift): The paywall: plan boxes, prices, graph, codes
+  - **[Resources/](../SoccerMax/Resources/)**: drills, texts, pictures, videos
+    - [InfoPlist.xcstrings](../SoccerMax/Resources/InfoPlist.xcstrings): Permission texts in 7 languages
+    - [library.json](../SoccerMax/Resources/library.json): The drills (made by content/make_library.py, don't edit)
+    - [Localizable.xcstrings](../SoccerMax/Resources/Localizable.xcstrings): Every app text in 7 languages (change it with content/add_translations.py)
+    - **[Assets.xcassets/](../SoccerMax/Resources/Assets.xcassets/)** *(13 files, mostly pictures, videos or fonts)*
+    - **[Covers/](../SoccerMax/Resources/Covers/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[DrillVideos/](../SoccerMax/Resources/DrillVideos/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Fonts/](../SoccerMax/Resources/Fonts/)** *(6 files, mostly pictures, videos or fonts)*
+    - **[Gear/](../SoccerMax/Resources/Gear/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Intro/](../SoccerMax/Resources/Intro/)** *(4 files, mostly pictures, videos or fonts)*
+    - **[Mascot/](../SoccerMax/Resources/Mascot/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Matchday/](../SoccerMax/Resources/Matchday/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Players/](../SoccerMax/Resources/Players/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Portraits/](../SoccerMax/Resources/Portraits/)** *(2 files, mostly pictures, videos or fonts)*
+    - **[Stadiums/](../SoccerMax/Resources/Stadiums/)** *(1 files, mostly pictures, videos or fonts)*
+    - **[Technique/](../SoccerMax/Resources/Technique/)** *(1 files, mostly pictures, videos or fonts)*
+  - **[Screens/](../SoccerMax/Screens/)**: the pages
+    - [AIVision.swift](../SoccerMax/Screens/AIVision.swift): Shared by the AI features: consent, sign-in gate, server calls, frames from a clip, meal photos
+    - [BodyStep.swift](../SoccerMax/Screens/BodyStep.swift): Onboarding: age, height, weight
+    - [CancelFlow.swift](../SoccerMax/Screens/CancelFlow.swift): Settings: why someone cancels, then Apple's page
+    - [CardViews.swift](../SoccerMax/Screens/CardViews.swift): SETTINGS page, and one stat's page
+    - [Coach.swift](../SoccerMax/Screens/Coach.swift): Ask Socco: the AI chat, and what the AI is told about the player (`Coach.context`)
+    - [DrillLibrary.swift](../SoccerMax/Screens/DrillLibrary.swift): Search and filter all drills
+    - [DrillsViews.swift](../SoccerMax/Screens/DrillsViews.swift): One drill's page (`DrillDetail`), the drill timer, drill rows
+    - [FilmTab.swift](../SoccerMax/Screens/FilmTab.swift): FILM tab: AI film review, guided review, review history
+    - [FoodList.swift](../SoccerMax/Screens/FoodList.swift): Built-in foods with their calories and protein
+    - [FoodScan.swift](../SoccerMax/Screens/FoodScan.swift): AI food photo scan
+    - [FreeSession.swift](../SoccerMax/Screens/FreeSession.swift): Free sessions by area (dribbling, shooting...)
+    - [HomeTab.swift](../SoccerMax/Screens/HomeTab.swift): HOME tab
+    - [LabData.swift](../SoccerMax/Screens/LabData.swift): The rules behind Training, Film and Nutrition: weekly plan (`LabPlan`), Fix List, runs, food log, daily targets (`Lab`)
+    - [LevelViews.swift](../SoccerMax/Screens/LevelViews.swift): Old level page (not on a screen now)
+    - [LiveCall.swift](../SoccerMax/Screens/LiveCall.swift): Live video call with Socco and the written brief after it (testers only)
+    - [LocalTeamViews.swift](../SoccerMax/Screens/LocalTeamViews.swift): Pages for finding teams (teams are switched off)
+    - [LoggedViews.swift](../SoccerMax/Screens/LoggedViews.swift): List of finished sessions
+    - [MapTab.swift](../SoccerMax/Screens/MapTab.swift): Old map tab (not on a screen now)
+    - [MatchdayViews.swift](../SoccerMax/Screens/MatchdayViews.swift): Old Matchday tab (not on a screen now)
+    - [NutritionPlan.swift](../SoccerMax/Screens/NutritionPlan.swift): AI nutrition plan card and page
+    - [NutritionTab.swift](../SoccerMax/Screens/NutritionTab.swift): NUTRITION tab: food log, targets, water, meal ideas
+    - [PlanCards.swift](../SoccerMax/Screens/PlanCards.swift): Older week-plan cards, some pieces reused
+    - [PlanReveal.swift](../SoccerMax/Screens/PlanReveal.swift): End of onboarding: agreement, building the plan, plan is ready, growth graph
+    - [PlanViews.swift](../SoccerMax/Screens/PlanViews.swift): Shared pieces for running a session
+    - [ProfileExtras.swift](../SoccerMax/Screens/ProfileExtras.swift): Profile: skill map card, career numbers, achievements
+    - [ProfileViews.swift](../SoccerMax/Screens/ProfileViews.swift): PROFILE tab
+    - [ProViews.swift](../SoccerMax/Screens/ProViews.swift): Older ready-made sessions with player photos
+    - [Ranks.swift](../SoccerMax/Screens/Ranks.swift): Rank card and the global leaderboard
+    - [RunTracker.swift](../SoccerMax/Screens/RunTracker.swift): Live run with GPS
+    - [SessionPlayer.swift](../SoccerMax/Screens/SessionPlayer.swift): Full-screen session, drill after drill
+    - [SessionsTab.swift](../SoccerMax/Screens/SessionsTab.swift): Old sessions tab (not on a screen now)
+    - [SessionsViews.swift](../SoccerMax/Screens/SessionsViews.swift): Older session pages, some pieces reused
+    - [Splash.swift](../SoccerMax/Screens/Splash.swift): Opening animation
+    - [StatsViews.swift](../SoccerMax/Screens/StatsViews.swift): Older stats page, some pieces reused
+    - [StayOffer.swift](../SoccerMax/Screens/StayOffer.swift): Offer for people who leave the paywall
+    - [Streaks.swift](../SoccerMax/Screens/Streaks.swift): Streak page (the flame on Home)
+    - [TapePlayer.swift](../SoccerMax/Screens/TapePlayer.swift): Old match film player
+    - [TeamViews.swift](../SoccerMax/Screens/TeamViews.swift): Team page and chat (teams are switched off)
+    - [TrainingHub.swift](../SoccerMax/Screens/TrainingHub.swift): TRAINING tab: Drills and Fitness parts, ready-made sessions, voice drills
+    - [TrainingSettings.swift](../SoccerMax/Screens/TrainingSettings.swift): Settings: training days, minutes, injuries
+    - [TrainingTab.swift](../SoccerMax/Screens/TrainingTab.swift): TRAINING tab: this week, today's session, Fix List, drill rows (`LabDrillRow`)
+    - [WeeklyCheckIn.swift](../SoccerMax/Screens/WeeklyCheckIn.swift): Socco asks how last week felt
+  - **[Shared/](../SoccerMax/Shared/)**: used by the app and the widgets
+    - [SessionActivity.swift](../SoccerMax/Shared/SessionActivity.swift): Data for the running session on the lock screen
+    - [Streak.swift](../SoccerMax/Shared/Streak.swift): Streak maths shared with the widgets
+    - [WidgetSnapshot.swift](../SoccerMax/Shared/WidgetSnapshot.swift): The small file the widgets read
+  - **[Stage/](../SoccerMax/Stage/)**: 3D drill view
+    - [stage.html](../SoccerMax/Stage/stage.html): Page that holds the 3D drill view
+    - [stage.js](../SoccerMax/Stage/stage.js): The 3D drill view (built file, don't edit)
+  - **[UI/](../SoccerMax/UI/)**: look, Socco, drawings
+    - [BodyMotion.swift](../SoccerMax/UI/BodyMotion.swift): Drawn player that shows how a drill is done
+    - [DrillBoard.swift](../SoccerMax/UI/DrillBoard.swift): Moving top-down board of a drill
+    - [DrillVideo.swift](../SoccerMax/UI/DrillVideo.swift): Drill videos, small drill pictures (`DrillThumb`) and looping video
+    - [Haptics.swift](../SoccerMax/UI/Haptics.swift): Vibrations
+    - [LevelBar.swift](../SoccerMax/UI/LevelBar.swift): Level bar and rank
+    - [Mascot.swift](../SoccerMax/UI/Mascot.swift): Socco: drawing, talking, speech bubble (`MascotSays`)
+    - [ProPhoto.swift](../SoccerMax/UI/ProPhoto.swift): Photos for ready-made sessions
+    - [SpiderGraph.swift](../SoccerMax/UI/SpiderGraph.swift): Skill map drawing and the skill rating maths (`SkillMap`)
+    - [Stage3DView.swift](../SoccerMax/UI/Stage3DView.swift): Shows the 3D drill view
+    - [StreakFire.metal](../SoccerMax/UI/StreakFire.metal): The 3D flame (graphics code)
+    - [StreakFire.swift](../SoccerMax/UI/StreakFire.swift): The streak flame
+    - [Theme.swift](../SoccerMax/UI/Theme.swift): Colours, fonts, buttons, backgrounds, and the LANGUAGE code (`Lang`, `tr()`)
+    - [TouchGlow.swift](../SoccerMax/UI/TouchGlow.swift): Glow that follows a finger
+    - [Tour.swift](../SoccerMax/UI/Tour.swift): Socco's tour after the paywall
+    - [WeekBall.swift](../SoccerMax/UI/WeekBall.swift): Older week ball drawing
+- **[SoccerMax.xcodeproj/](../SoccerMax.xcodeproj/)**
+  - [project.pbxproj](../SoccerMax.xcodeproj/project.pbxproj): The Xcode project. New Swift files and the version number go here
+  - **[project.xcworkspace/](../SoccerMax.xcodeproj/project.xcworkspace/)**
+    - [contents.xcworkspacedata](../SoccerMax.xcodeproj/project.xcworkspace/contents.xcworkspacedata): Xcode workspace
+    - **[xcshareddata/swiftpm/](../SoccerMax.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/)**
+      - [Package.resolved](../SoccerMax.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved): Exact versions of the packages
+  - **[xcshareddata/xcschemes/](../SoccerMax.xcodeproj/xcshareddata/xcschemes/)**
+    - [SoccerMax.xcscheme](../SoccerMax.xcodeproj/xcshareddata/xcschemes/SoccerMax.xcscheme): Build scheme
+- **[SoccerMaxWidgets/](../SoccerMaxWidgets/)**: home-screen and lock-screen widgets
+  - [Bundle.swift](../SoccerMaxWidgets/Bundle.swift): Widget list
+  - [Info.plist](../SoccerMaxWidgets/Info.plist): Widget settings
+  - [SessionLive.swift](../SoccerMaxWidgets/SessionLive.swift): Running session on the lock screen
+  - [SoccerMaxWidgets.entitlements](../SoccerMaxWidgets/SoccerMaxWidgets.entitlements): App group for the widgets
+  - [Widgets.swift](../SoccerMaxWidgets/Widgets.swift): Home-screen widgets
+- **[supabase/](../supabase/)**: database changes, by date
+  - [2026-10-25-base.sql](../supabase/2026-10-25-base.sql): First tables: profiles, teams, posts
+  - [2026-10-27-multi-teams.sql](../supabase/2026-10-27-multi-teams.sql): Several teams per player
+  - [2026-10-27-team-streak.sql](../supabase/2026-10-27-team-streak.sql): Team streak
+  - [2026-10-28-matchday-pack.sql](../supabase/2026-10-28-matchday-pack.sql): Match data storage
+  - [2026-10-28-numeric-team-codes.sql](../supabase/2026-10-28-numeric-team-codes.sql): 6-digit team codes
+  - [2026-10-29-backups.sql](../supabase/2026-10-29-backups.sql): Player backups
+  - [2026-10-29-gift-trials.sql](../supabase/2026-10-29-gift-trials.sql): Gift codes, one trial per account
+  - [2026-10-30-lifetime-codes.sql](../supabase/2026-10-30-lifetime-codes.sql): Lifetime codes
+  - [2026-10-30-safety.sql](../supabase/2026-10-30-safety.sql): Block, report, delete account
+  - [2026-11-01-waitlist-codes.sql](../supabase/2026-11-01-waitlist-codes.sql): Discount codes for the waitlist
+  - [2026-11-01-waitlist.sql](../supabase/2026-11-01-waitlist.sql): Website waitlist
+  - [2026-11-08-local-teams.sql](../supabase/2026-11-08-local-teams.sql): Teams nearby and join requests
+  - [2026-11-08-map-teams.sql](../supabase/2026-11-08-map-teams.sql): Teams on the map
+  - [2026-11-08-session-media.sql](../supabase/2026-11-08-session-media.sql): Photos and videos on sessions
+  - [2026-11-12-creators.sql](../supabase/2026-11-12-creators.sql): Creator program: codes, purchases, commission
+  - [2026-11-13-new-project-finish.sql](../supabase/2026-11-13-new-project-finish.sql): Last step for a new project
+  - [2026-11-14-coach.sql](../supabase/2026-11-14-coach.sql): Chat's daily limit
+  - [2026-11-14-creator-links.sql](../supabase/2026-11-14-creator-links.sql): Creator links on our site
+  - [2026-11-15-ai-and-ranks.sql](../supabase/2026-11-15-ai-and-ranks.sql): Film and food limits (`ai_take`), leaderboard
+  - [2026-11-17-creator-email.sql](../supabase/2026-11-17-creator-email.sql): Creators sign up by email
+  - [2026-11-17-creator-offer-codes.sql](../supabase/2026-11-17-creator-offer-codes.sql): Apple offer codes for creators
+  - [2026-11-17-creator-portal.sql](../supabase/2026-11-17-creator-portal.sql): Portal: approval, balances, withdrawals
+  - [2026-11-17-nutrition-plan.sql](../supabase/2026-11-17-nutrition-plan.sql): Nutrition plan limit
+  - [2026-11-17-sandbox-switch.sql](../supabase/2026-11-17-sandbox-switch.sql): Switch for testing purchases
+  - [2026-11-18-creator-stats-link.sql](../supabase/2026-11-18-creator-stats-link.sql): Fixes an old creator link
+  - [2026-11-25-portal-admins.sql](../supabase/2026-11-25-portal-admins.sql): Who is a portal admin
+  - [2026-11-28-admin-dashboard.sql](../supabase/2026-11-28-admin-dashboard.sql): Numbers for the team dashboard
+  - [2026-12-03-leaderboard-periods.sql](../supabase/2026-12-03-leaderboard-periods.sql): Leaderboard: today, week, total
+  - [2026-12-27-live-call.sql](../supabase/2026-12-27-live-call.sql): Live call log and its limits (45 minutes a day)
+  - [make-setup.py](../supabase/make-setup.py): Joins the dated files into setup-new-project.sql
+  - [setup-new-project.sql](../supabase/setup-new-project.sql): Database for a new, empty project (made by make-setup.py). Older than the newest dated files: run it again before using it
+  - **[functions/](../supabase/functions/)**: server code
+    - **[_shared/](../supabase/functions/_shared/)**
+      - [ai.ts](../supabase/functions/_shared/ai.ts): Shared by the AI functions: who is asking, subscription check, DAILY LIMITS
+    - **[coach/](../supabase/functions/coach/)**
+      - [index.ts](../supabase/functions/coach/index.ts): Ask Socco chat (Claude)
+    - **[creator-auth/](../supabase/functions/creator-auth/)**
+      - [index.ts](../supabase/functions/creator-auth/index.ts): Creator accounts for the portal
+    - **[film-review/](../supabase/functions/film-review/)**
+      - [index.ts](../supabase/functions/film-review/index.ts): AI film review (Claude)
+    - **[food-scan/](../supabase/functions/food-scan/)**
+      - [index.ts](../supabase/functions/food-scan/index.ts): AI food scan (Claude)
+    - **[live-call/](../supabase/functions/live-call/)**
+      - [index.ts](../supabase/functions/live-call/index.ts): Live call: opens it with OpenAI, logs the time, writes the brief (Claude)
+    - **[matchday-pull/](../supabase/functions/matchday-pull/)**
+      - [index.ts](../supabase/functions/matchday-pull/index.ts): Nightly match data for the old Matchday tab
+    - **[nutrition-plan/](../supabase/functions/nutrition-plan/)**
+      - [index.ts](../supabase/functions/nutrition-plan/index.ts): AI nutrition plan (Claude)
+    - **[revenuecat-webhook/](../supabase/functions/revenuecat-webhook/)**
+      - [index.ts](../supabase/functions/revenuecat-webhook/index.ts): RevenueCat reports every purchase here
