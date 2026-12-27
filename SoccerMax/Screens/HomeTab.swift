@@ -18,10 +18,10 @@ struct HomeTab: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
-                    coachCard
-                    today
+                    coachCard.tourSpot(.coach)
+                    today.tourSpot(.today)
                     HomeRankCard()
-                    GlobalBoardCard()
+                    GlobalBoardCard().tourSpot(.board)
                     week
                     shortcuts
                     fuel
@@ -32,6 +32,7 @@ struct HomeTab: View {
                 .padding(.bottom, 40)
             }
             .scrollIndicators(.hidden)
+            .tourScroll(.home)
             .tabRoot("Home")
             .page()
         }

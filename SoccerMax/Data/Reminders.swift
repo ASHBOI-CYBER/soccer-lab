@@ -24,6 +24,7 @@ enum Reminders {
 
     /// The first time any paywall showed (the clock for the plan-waiting reminders).
     static func paywallSeen() {
+        Tour.paywallSeen()   // whoever gets in from here is shown around (UI/Tour.swift)
         if UserDefaults.standard.object(forKey: paywallKey) == nil { UserDefaults.standard.set(Date(), forKey: paywallKey) }
     }
 

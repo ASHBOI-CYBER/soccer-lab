@@ -24171,6 +24171,46 @@
         }
       }
     },
+    "App tour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Tour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visita por la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visite de l'app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour dell'app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rondleiding"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour do app"
+          }
+        }
+      }
+    },
     "Apple": {
       "localizations": {
         "de": {
@@ -60293,6 +60333,46 @@
         }
       }
     },
+    "Food scan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essens-Scan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escáner de comida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan de repas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansione del cibo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eten scannen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanner de comida"
+          }
+        }
+      }
+    },
     "Foot up to meet it": {
       "localizations": {
         "de": {
@@ -62529,6 +62609,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spingi piano i fianchi in avanti finché senti l'allungamento davanti all'anca dietro."
+          }
+        }
+      }
+    },
+    "Get a nutrition plan built around your training.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hol dir einen Ernährungsplan, der auf dein Training abgestimmt ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consigue un plan de nutrición hecho a medida de tu entrenamiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtiens un plan nutrition construit autour de ton entraînement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottieni un piano alimentare costruito attorno al tuo allenamento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijg een voedingsplan dat is afgestemd op je training."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receba um plano de nutrição montado em torno do seu treino."
           }
         }
       }
@@ -64893,6 +65013,46 @@
         }
       }
     },
+    "Going for a run? I'll track your distance, pace and route.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehst du laufen? Ich zeichne Distanz, Tempo und Strecke auf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Sales a correr? Registro tu distancia, ritmo y ruta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu vas courir ? Je suis ta distance, ton allure et ton parcours."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai a correre? Registro distanza, ritmo e percorso."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga je hardlopen? Ik houd je afstand, tempo en route bij."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai correr? Eu registro sua distância, seu ritmo e seu percurso."
+          }
+        }
+      }
+    },
     "Gold": {
       "localizations": {
         "de": {
@@ -65329,6 +65489,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hai una partita questa settimana?"
+          }
+        }
+      }
+    },
+    "Got a question? Ask me any time. I know your position, your sessions and your food.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hast du eine Frage? Frag mich jederzeit. Ich kenne deine Position, deine Einheiten und dein Essen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes una duda? Pregúntame cuando quieras. Conozco tu posición, tus sesiones y tu comida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une question ? Demande-moi quand tu veux. Je connais ton poste, tes séances et ton alimentation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai una domanda? Chiedimi quando vuoi. Conosco il tuo ruolo, i tuoi allenamenti e la tua alimentazione."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heb je een vraag? Vraag het me wanneer je wilt. Ik ken je positie, je trainingen en je eten."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tem uma dúvida? Pergunte quando quiser. Eu conheço sua posição, seus treinos e sua alimentação."
           }
         }
       }
@@ -68689,6 +68889,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ecco cosa perderesti."
+          }
+        }
+      }
+    },
+    "Here's your whole week. Tap a day to see its drills, and set your match day so I can plan around it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier ist deine ganze Woche. Tippe auf einen Tag, um die Übungen zu sehen, und stell deinen Spieltag ein, damit ich darum herum plane."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí tienes toda tu semana. Toca un día para ver sus ejercicios y marca tu día de partido para que planifique en torno a él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici toute ta semaine. Touche un jour pour voir ses exercices, et indique ton jour de match pour que je m'organise autour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ecco tutta la tua settimana. Tocca un giorno per vedere gli esercizi e imposta il giorno della partita, così pianifico di conseguenza."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier is je hele week. Tik op een dag om de oefeningen te zien en stel je wedstrijddag in, dan plan ik eromheen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aqui está a sua semana inteira. Toque em um dia para ver os exercícios e marque o dia do jogo para eu planejar em torno dele."
           }
         }
       }
@@ -95357,6 +95597,46 @@
         }
       }
     },
+    "Next": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo"
+          }
+        }
+      }
+    },
     "Next month": {
       "localizations": {
         "de": {
@@ -98113,6 +98393,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nutrizione"
+          }
+        }
+      }
+    },
+    "Nutrition plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ernährungsplan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan de nutrición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan nutrition"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piano alimentare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voedingsplan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plano de nutrição"
           }
         }
       }
@@ -125117,6 +125437,46 @@
         }
       }
     },
+    "Show me around": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeig mir alles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enséñamelo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fais-moi visiter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fammi vedere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leid me rond"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me mostre o app"
+          }
+        }
+      }
+    },
     "Show me on the leaderboard": {
       "localizations": {
         "de": {
@@ -126953,6 +127313,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salta l'accesso (versione di prova)"
+          }
+        }
+      }
+    },
+    "Skip tour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltar la visita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer la visite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta il tour"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rondleiding overslaan"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pular o tour"
           }
         }
       }
@@ -143437,6 +143837,46 @@
         }
       }
     },
+    "Take a photo of your meal and the AI estimates the calories and protein for you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach ein Foto von deinem Essen und die KI schätzt Kalorien und Protein für dich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una foto de tu comida y la IA calcula las calorías y proteínas aproximadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prends ton repas en photo et l'IA estime les calories et les protéines pour toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scatta una foto del tuo pasto e l'IA stima calorie e proteine per te."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een foto van je maaltijd en de AI schat de calorieën en eiwitten voor je."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tire uma foto da sua refeição e a IA estima as calorias e proteínas para você."
+          }
+        }
+      }
+    },
     "Take a photo of your plate. The AI names each food and counts the calories, protein, carbs and fat. You check it before anything is added.": {
       "localizations": {
         "de": {
@@ -145913,6 +146353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sono %@ al mese."
+          }
+        }
+      }
+    },
+    "That's everything! Your plan is ready, so let's get to work.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das war alles! Dein Plan steht, also legen wir los."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Eso es todo! Tu plan está listo, así que a trabajar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est tout ! Ton plan est prêt, alors au travail."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È tutto! Il tuo piano è pronto, quindi mettiamoci al lavoro."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat is alles! Je plan staat klaar, dus aan de slag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É isso! Seu plano está pronto, então vamos ao trabalho."
           }
         }
       }
@@ -148797,6 +149277,46 @@
         }
       }
     },
+    "This is your training for today, picked for your position. Start here every day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist dein Training für heute, passend zu deiner Position. Starte jeden Tag hier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este es tu entrenamiento de hoy, elegido para tu posición. Empieza aquí cada día."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici ton entraînement du jour, choisi pour ton poste. Commence ici chaque jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo è il tuo allenamento di oggi, scelto per il tuo ruolo. Inizia da qui ogni giorno."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is je training voor vandaag, gekozen voor jouw positie. Begin hier elke dag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este é o seu treino de hoje, escolhido para a sua posição. Comece por aqui todo dia."
+          }
+        }
+      }
+    },
     "This isn't medical advice. If something hurts, stop and see a doctor or physio.": {
       "localizations": {
         "de": {
@@ -148833,6 +149353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isto não é conselho médico. Se algo doer, pare e procure um médico ou fisioterapeuta."
+          }
+        }
+      }
+    },
+    "This map shows your skills. Keep training and watch it grow.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Karte zeigt deine Fähigkeiten. Trainiere weiter und sieh zu, wie sie wächst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este mapa muestra tus habilidades. Sigue entrenando y mira cómo crece."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette carte montre tes compétences. Continue à t'entraîner et regarde-la grandir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa mappa mostra le tue abilità. Continua ad allenarti e guardala crescere."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze kaart toont je vaardigheden. Blijf trainen en zie hem groeien."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este mapa mostra suas habilidades. Continue treinando e veja ele crescer."
           }
         }
       }
@@ -150785,6 +151345,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pasti di oggi"
+          }
+        }
+      }
+    },
+    "Today's session": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heutige Einheit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión de hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séance du jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessione di oggi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training van vandaag"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treino de hoje"
           }
         }
       }
@@ -153865,6 +154465,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giorni di allenamento a settimana"
+          }
+        }
+      }
+    },
+    "Training earns you XP. See how you rank against players around the world.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training bringt dir XP. Sieh, wo du im Vergleich zu Spielern weltweit stehst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrenar te da XP. Mira en qué puesto estás frente a jugadores de todo el mundo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'entraînement te rapporte des XP. Compare-toi aux joueurs du monde entier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allenandoti guadagni XP. Guarda come sei messo rispetto ai giocatori di tutto il mondo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met trainen verdien je XP. Bekijk hoe je scoort tegen spelers over de hele wereld."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treinar te dá XP. Veja sua posição entre jogadores do mundo todo."
           }
         }
       }
@@ -157305,6 +157945,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envie um vídeo e receba os exercícios que corrigem o que deu errado."
+          }
+        }
+      }
+    },
+    "Upload a clip of yourself playing. You get a score, what to fix and the drills to do.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Clip von dir beim Spielen hoch. Du bekommst eine Bewertung, was du verbessern kannst und die passenden Übungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sube un vídeo tuyo jugando. Recibes una puntuación, qué corregir y los ejercicios que hacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie une vidéo de toi en train de jouer. Tu reçois une note, ce qu'il faut corriger et les exercices à faire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica un video in cui giochi. Ricevi un punteggio, cosa correggere e gli esercizi da fare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload een clip waarin je speelt. Je krijgt een score, wat beter kan en welke oefeningen je moet doen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie um vídeo seu jogando. Você recebe uma nota, o que corrigir e os exercícios para fazer."
           }
         }
       }
@@ -160829,6 +161509,46 @@
         }
       }
     },
+    "Want extra practice? Drills has the full library, ready-made sessions and voice drills.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willst du extra üben? Unter Übungen findest du die ganze Bibliothek, fertige Einheiten und Übungen mit Ansage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quieres practicar más? En Ejercicios está toda la biblioteca, sesiones listas y ejercicios con voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie de t'entraîner plus ? Dans Exercices, tu as toute la bibliothèque, des séances prêtes et des exercices vocaux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuoi allenarti di più? In Esercizi trovi tutta la libreria, sessioni pronte ed esercizi vocali."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wil je extra oefenen? Bij Oefeningen vind je de hele bibliotheek, kant-en-klare trainingen en oefeningen met stem."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quer praticar mais? Em Exercícios você tem a biblioteca completa, treinos prontos e exercícios por voz."
+          }
+        }
+      }
+    },
     "Warm up properly, play brave, have fun. Tell me how it went after. Good luck, %@!": {
       "localizations": {
         "de": {
@@ -162625,6 +163345,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peso através da bola"
+          }
+        }
+      }
+    },
+    "Welcome": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti diamo il benvenuto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welkom"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas"
           }
         }
       }
@@ -168213,6 +168973,46 @@
         }
       }
     },
+    "You're in, %@! I'm Socco. Let me show you around. It takes about a minute.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist drin, %@! Ich bin Socco. Ich zeig dir alles. Dauert etwa eine Minute."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ya estás dentro, %@! Soy Socco. Te enseño la app. Tardamos un minuto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est parti, %@ ! Moi, c'est Socco. Je te fais visiter. Ça prend environ une minute."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci sei, %@! Io sono Socco. Ti faccio fare un giro. Ci vuole circa un minuto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent binnen, %@! Ik ben Socco. Ik leid je rond. Het duurt ongeveer een minuut."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você entrou, %@! Eu sou o Socco. Vou te mostrar o app. Leva cerca de um minuto."
+          }
+        }
+      }
+    },
     "You're on 10 teams — leave one first.": {
       "localizations": {
         "de": {
@@ -168329,6 +169129,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hai superato l'obiettivo. Va bene in un giorno di allenamento duro; stasera vacci piano con gli spuntini."
+          }
+        }
+      }
+    },
+    "You're ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es kann losgehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est prêt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto pronto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent er klaar voor"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo pronto"
           }
         }
       }
@@ -170493,6 +171333,46 @@
         }
       }
     },
+    "Your skills": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Fähigkeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus habilidades"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes compétences"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue abilità"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw vaardigheden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas habilidades"
+          }
+        }
+      }
+    },
     "Your stance points the attacker the way you want them to go.": {
       "localizations": {
         "de": {
@@ -171049,6 +171929,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo video resta su questo telefono. Per l'analisi IA vengono inviati alcuni fotogrammi."
+          }
+        }
+      }
+    },
+    "Your week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Woche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw week"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua semana"
           }
         }
       }

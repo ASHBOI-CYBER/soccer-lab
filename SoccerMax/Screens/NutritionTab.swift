@@ -52,10 +52,10 @@ struct NutritionTab: View {
                     if !lab.body.isSet { personalise }
                     calories(d, goal)
                     macros(d, goal)
-                    meals(d)
+                    meals(d).tourSpot(.food)
                     mealPlans.id("mealPlans")
                     water(d, goal)
-                    NutritionPlanCard()
+                    NutritionPlanCard().tourSpot(.foodPlan)
                     Text("A general guide for active players, not medical advice. If you have a health condition, follow your doctor.")
                         .font(F.round(12, .medium)).foregroundStyle(C.muted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -64,6 +64,7 @@ struct NutritionTab: View {
                 .padding(.bottom, 110)
             }
             .scrollIndicators(.hidden)
+            .tourScroll(.nutrition)
             // the add-food button floats bottom right (2026-11-17, simple layout)
             .overlay(alignment: .bottomTrailing) {
                 if isToday {
@@ -89,7 +90,7 @@ struct NutritionTab: View {
         .sheet(isPresented: $editingBody) { FuelBodySheet() }
         .onAppear {
             // onboarding v5 (2026-12-12) no longer asks the food goal: the first visit here does, once
-            if !fuelAsked, lab.body.goal == nil, store.answers.fuelGoal == nil {
+            if !Tour.shared.on, !fuelAsked, lab.body.goal == nil, store.answers.fuelGoal == nil {
                 fuelAsked = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { editingBody = true }
             }

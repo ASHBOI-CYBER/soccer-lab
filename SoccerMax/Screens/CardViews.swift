@@ -285,6 +285,7 @@ struct SettingsView: View {
     @State private var redeeming = false
     /// RevenueCat Customer Center: manage / cancel / refund / plan change, all in-app (notes/39).
     @State private var billing = false
+    @Environment(\.dismiss) private var dismiss
     @State private var editName = false
     @State private var first = ""
     @State private var last = ""
@@ -393,6 +394,13 @@ struct SettingsView: View {
                     }
                 }
                 group("HELP") {
+                    Button {
+                        dismiss()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Tour.shared.start() }
+                    } label: {
+                        SettingRow(icon: "map.fill", title: "App tour") { Chevron() }
+                    }
+                    line
                     Link(destination: URL(string: "mailto:\(Legal.supportEmail)")!) {
                         SettingRow(icon: "envelope.fill", title: "Email support") { Chevron(out: true) }
                     }

@@ -660,11 +660,13 @@ private struct PhotoNudge: ViewModifier {
                 opened()
             }
             .onChange(of: phase) { old, p in if p == .active && old == .background { opened() } }
+            // Socco's tour goes first; the photo question waits until it is over
+            .onChange(of: Tour.shared.on) { _, on in if !on { opened() } }
             .sheet(isPresented: $asking) { PhotoAsk() }
     }
 
     private func opened() {
-        guard store.avatar == nil else { return }
+        guard store.avatar == nil, !Tour.shared.on, !Tour.due, DebugRoute.parts.first != "tour" else { return }
         if !askedOnce { ask(); return }
         opensSinceAsk += 1
         if opensSinceAsk >= 4 { ask() }

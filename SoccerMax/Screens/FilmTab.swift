@@ -37,7 +37,7 @@ struct FilmTab: View {
                     TabHeader("Film")
                     Text("Review your own game and get the drills that fix it.")
                         .font(F.round(14, .medium)).foregroundStyle(C.muted).padding(.top, -20).padding(.horizontal, 4)
-                    intro
+                    intro.tourSpot(.film)
                     steps
                     if lab.reviews.isEmpty { empty } else { history }
                 }
@@ -45,6 +45,7 @@ struct FilmTab: View {
                 .padding(.bottom, 40)
             }
             .scrollIndicators(.hidden)
+            .tourScroll(.film)
             .tabRoot("Film")
             .navigationDestination(for: FilmReview.self) { FilmReviewPage(review: $0) }
             .navigationDestination(for: Drill.self) { DrillDetail(drill: $0) }

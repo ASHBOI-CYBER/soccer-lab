@@ -220,6 +220,10 @@ struct MainTabs: View {
         }
         .onAppear { if DebugRoute.parts.first == "free" { FreeStart.shared.request = FreeRequest(area: nil) } }
         .onAppear { LiveRun.endAll() }
+        // Socco shows a new player around, once, right after the paywall (UI/Tour.swift)
+        .overlay { TourOverlay() }
+        .onAppear { Tour.shared.startIfDue() }
+        .onChange(of: Tour.shared.on ? Tour.shared.index : -1, initial: true) { _, i in if i >= 0 { tab = Tour.shared.step.tab } }
         // DEBUG `-route done:demo`: the session-done screen with a level-up, saving nothing
         .fullScreenCover(isPresented: $demoDone) { DemoDone() }
         .fullScreenCover(isPresented: $demoPaywall) { PaywallGate() }

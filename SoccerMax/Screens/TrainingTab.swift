@@ -58,10 +58,10 @@ struct TrainingTab: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     TabHeader("Training")
-                    TrainingPartPicker(part: $part)
+                    TrainingPartPicker(part: $part).tourSpot(.parts)
                     switch part {
                     case .plan:
-                        week
+                        week.tourSpot(.week)
                         if kind(day) == .match {
                             matchRoutine
                         } else if isRest(day) && !trainAnyway.contains(day) && !trainedToday {
@@ -74,13 +74,14 @@ struct TrainingTab: View {
                     case .drills:
                         TrainingDrillsPart()
                     case .fitness:
-                        TrainingFitnessPart { runCard } free: { free }
+                        TrainingFitnessPart { runCard.tourSpot(.run) } free: { free }
                     }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)
             }
             .scrollIndicators(.hidden)
+            .tourScroll(.training)
             .tabRoot("Training")
             .navigationDestination(for: Drill.self) { DrillDetail(drill: $0) }
             .navigationDestination(for: ProSession.self) { LabSessionPage(session: $0) }
@@ -90,6 +91,11 @@ struct TrainingTab: View {
             .page()
         }
         .fullScreenCover(isPresented: $running) { RunView().duoColumn() }
+        // Socco's tour opens the part it is talking about, and leaves the tab on the plan
+        .onChange(of: Tour.shared.on ? Tour.shared.index : -1, initial: true) { old, i in
+            if i >= 0, Tour.shared.step.tab == .training { path = NavigationPath(); part = Tour.shared.step.part ?? .plan }
+            else if i < 0, old >= 0 { part = .plan }
+        }
         .sheet(isPresented: $checkIn) {
             WeeklyCheckIn(week: max(1, LabPlan.week() - 1))
                 .presentationDetents([.large])
@@ -98,7 +104,7 @@ struct TrainingTab: View {
         .task {
             // a new week (from week 2): Socco asks how the last one felt, once
             let w = LabPlan.week()
-            if w >= 2, (store.answers.checkedWeek ?? 0) < w {
+            if w >= 2, !Tour.shared.on, (store.answers.checkedWeek ?? 0) < w {
                 try? await Task.sleep(for: .seconds(0.6))
                 checkIn = true
             }

@@ -99,6 +99,7 @@
 		BA73CD8033035D174FB7E1FA /* Fredoka-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B00987B9B227F3CDA09128FC /* Fredoka-Bold.ttf */; };
 		BC54C465AB81456F49283E2D /* ShareLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB05FA442C55F9BD37F8019E /* ShareLinks.swift */; };
 		BC629F144A14F74ECD90A23E /* Mascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 064CFB3C085FD292BEA04A81 /* Mascot.swift */; };
+		7E5A1D0C4B2F4E61A9D3C502 /* Tour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5A1D0C4B2F4E61A9D3C501 /* Tour.swift */; };
 		C0C1DED388CA1F2D3193F5C7 /* ProPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F82CABA29C9BA5059EF805 /* ProPhoto.swift */; };
 		C2476FEF4B6822FB8C3C933A /* Fredoka-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 994B7A0EE3B14AF23E4BAACA /* Fredoka-Medium.ttf */; };
 		C50A6110BE50AA80071AA153 /* StayOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B435D80AA02983AC7A69002D /* StayOffer.swift */; };
@@ -174,6 +175,7 @@
 		034846459EF50CAD0C01EF76 /* Stadiums */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Stadiums; path = SoccerMax/Resources/Stadiums; sourceTree = SOURCE_ROOT; };
 		03E7A1D9593EA509590695D1 /* LuckiestGuy-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "LuckiestGuy-Regular.ttf"; sourceTree = "<group>"; };
 		064CFB3C085FD292BEA04A81 /* Mascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mascot.swift; sourceTree = "<group>"; };
+		7E5A1D0C4B2F4E61A9D3C501 /* Tour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tour.swift; sourceTree = "<group>"; };
 		06D1176143C891A8AAF33D48 /* SessionLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLive.swift; sourceTree = "<group>"; };
 		07CBEE73F8A1EB4E5DFFC025 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		08BE223178BC6C87607A9FEF /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
@@ -329,6 +331,7 @@
 				1AD558C838C0EC14D7FEB106 /* Haptics.swift */,
 				90B8F65FA2FD91F3E5A5007D /* LevelBar.swift */,
 				064CFB3C085FD292BEA04A81 /* Mascot.swift */,
+				7E5A1D0C4B2F4E61A9D3C501 /* Tour.swift */,
 				50F82CABA29C9BA5059EF805 /* ProPhoto.swift */,
 				6CF1B29406288B4207DF9BF1 /* SpiderGraph.swift */,
 				E26A16887D8DF99535567C95 /* Stage3DView.swift */,
@@ -655,6 +658,7 @@
 				EF52972845962F45C7D9F0A2 /* TrainingTab.swift in Sources */,
 				CCE578D62205D6F8C433C934 /* LabData.swift in Sources */,
 				BC629F144A14F74ECD90A23E /* Mascot.swift in Sources */,
+				7E5A1D0C4B2F4E61A9D3C502 /* Tour.swift in Sources */,
 				9A3C9C849F063C4E08F0480E /* Matchday.swift in Sources */,
 				5B4BEC359CF60DD61B1A1207 /* MatchdayViews.swift in Sources */,
 				B8078286182F5521AB04A0E1 /* OnboardingFlow.swift in Sources */,
@@ -734,7 +738,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.skillerai.ios.widgets;
 				PRODUCT_NAME = SoccerMaxWidgets;
 				SDKROOT = iphoneos;
@@ -762,7 +766,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.skillerai.ios;
 				PRODUCT_NAME = SoccerMax;
 				SDKROOT = iphoneos;
@@ -841,7 +845,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.skillerai.ios.widgets;
 				PRODUCT_NAME = SoccerMaxWidgets;
 				SDKROOT = iphoneos;
@@ -932,7 +936,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.skillerai.ios;
 				PRODUCT_NAME = SoccerMax;
 				SDKROOT = iphoneos;

@@ -46,7 +46,7 @@ struct ProfileTab: View {
                     }
                     identity
                     numbers
-                    SkillMapCard()
+                    SkillMapCard().tourSpot(.skills)
                     // the big flame is gone (2026-11-13): the streak is the first tile above
                     // v3 (2026-11-08, user): no rank card; tap the level bar ? every level
                     Button { showBadges = true } label: { LevelBar(level: store.level, showsMore: true) }
@@ -59,6 +59,7 @@ struct ProfileTab: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 30)
             }
+            .tourScroll(.profile)
             .id(lang.code)   // a new language (Settings) redraws this page; the open Settings page stays open
             .defaultScrollAnchor(DebugRoute.parts.contains("bottom") ? .bottom : .top)
             .tabRoot("Profile")
