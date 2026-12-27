@@ -123,7 +123,7 @@ final class Coach {
         if !fixes.isEmpty {
             l.append("Fix List from film: " + fixes.map { "\(lib.drill($0).name) (\(lab.fixCount[$0] ?? 0) of \(Lab.fixGoal) done)" }.joined(separator: "; "))
         }
-        let calls = CallBriefs.shared.memory   // what Socco said on the last live calls (LiveCall.swift)
+        let calls = CallBriefs.shared.memory(1)   // the last live call (LiveCall.swift); the server cuts this summary at 8000 letters
         if !calls.isEmpty { l.append(calls) }
         for r in lab.reviews.prefix(3) {
             let when = r.date.formatted(.dateTime.day().month(.abbreviated))

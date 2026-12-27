@@ -241,9 +241,9 @@ final class CallBriefs {
 
     private func save() { UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: Self.key) }
 
-    /// What Socco should remember, in plain lines. Empty when there was no call yet.
-    var memory: String {
-        all.filter(\.enough).prefix(3).map { b in
+    /// What Socco should remember of the last calls, in plain lines. Empty when there was no call yet.
+    func memory(_ n: Int) -> String {
+        all.filter(\.enough).prefix(n).map { b in
             let when = b.date.formatted(.dateTime.day().month(.abbreviated))
             let work = b.weaknesses.map { p in
                 let names = p.drills.map { Library.shared.drill($0).name }.joined(separator: ", ")
@@ -341,7 +341,7 @@ final class LiveCall {
         // the list with ids replaces the chat's list of names
         var l = Coach.context(store).components(separatedBy: "\n").filter { !$0.hasPrefix("Drills in the app, by skill:") && !$0.hasPrefix("Live call with Socco") }
         l.append("Skill ratings in the app, out of 99 (they start from the player's own answers): \(ratings)")
-        let past = CallBriefs.shared.memory
+        let past = CallBriefs.shared.memory(3)
         l.append(past.isEmpty ? "No live calls before this one." : past)
         let groups = Dictionary(grouping: Library.shared.drills, by: \.skill)
         l.append("Drills in the app, by skill, as id=name: " + groups.keys.sorted().map { s in
@@ -506,8 +506,8 @@ struct LiveCallView: View {
         }
         .onAppear {
             #if DEBUG
-            if DebugRoute.parts == ["livecall", "demo"] { call.demo() }
-            if DebugRoute.parts == ["livecall", "brief"] { open = CallBriefs.demo }
+            if DebugRoute.parts.first == "livecall", DebugRoute.parts.contains("demo") { call.demo() }
+            if DebugRoute.parts.first == "livecall", DebugRoute.parts.contains("brief") { open = CallBriefs.demo }
             #endif
         }
         .task { await briefs.write(store) }   // one that couldn't be written last time
