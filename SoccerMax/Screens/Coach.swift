@@ -87,6 +87,7 @@ final class Coach {
         clear()
         consent(false)
         remaining = nil
+        CallBriefs.shared.reset()
     }
 
     private func save() {
@@ -122,6 +123,8 @@ final class Coach {
         if !fixes.isEmpty {
             l.append("Fix List from film: " + fixes.map { "\(lib.drill($0).name) (\(lab.fixCount[$0] ?? 0) of \(Lab.fixGoal) done)" }.joined(separator: "; "))
         }
+        let calls = CallBriefs.shared.memory   // what Socco said on the last live calls (LiveCall.swift)
+        if !calls.isEmpty { l.append(calls) }
         for r in lab.reviews.prefix(3) {
             let when = r.date.formatted(.dateTime.day().month(.abbreviated))
             if let ai = r.ai {

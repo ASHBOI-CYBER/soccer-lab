@@ -3,9 +3,13 @@
 // straight from the phone to OpenAI over WebRTC. Nothing is recorded.
 //   LiveWire        the WebRTC connection: camera, microphone, Socco's voice, and the "oai-events" message channel
 //   LiveCall        the call itself: permissions, start, time limit, captions, what it cost, hanging up
-//   LiveCallView    the yes from the player (and a parent), the call screen, the summary
+//   LiveCallView    the yes from the player (and a parent), the call screen
+//   CallBrief       the written summary after a call: what was discussed, strengths, what to work on, drills from the
+//                   app. Kept on the phone (last 20). Its drills go on the Fix List, and Socco reads the last ones
+//                   before the next call, so each session builds on the one before.
 // Only in test builds for now (`LiveCall.testing`): Settings > Test > Call Socco. English only until it ships.
-// Test builds: `-route livecall:demo` shows the call screen without calling, `livecall:ask` the question before it.
+// Test builds: `-route livecall:demo` shows the call screen without calling, `livecall:ask` the question before it,
+// `livecall:brief` a summary.
 import AVFoundation
 import SwiftUI
 import WebRTC
@@ -138,6 +142,122 @@ extension LiveWire: RTCPeerConnectionDelegate {
     func peerConnection(_ peerConnection: RTCPeerConnection, didOpen dataChannel: RTCDataChannel) {}
 }
 
+// MARK: - the summary
+
+struct CallPoint: Codable, Hashable {
+    var title: String
+    var detail: String
+    var drill_ids: [String]
+    /// Only drills this app has.
+    var drills: [String] { drill_ids.filter { Library.shared.has($0) } }
+}
+
+struct CallBrief: Codable, Hashable, Identifiable {
+    var id = UUID()
+    var date = Date()
+    var seconds = 0
+    var enough: Bool
+    var title: String
+    var summary: String
+    var discussed: [String]
+    var strengths: [CallPoint]
+    var weaknesses: [CallPoint]
+    var next: String
+
+    private enum CodingKeys: String, CodingKey { case id, date, seconds, enough, title, summary, discussed, strengths, weaknesses, next }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        date = try c.decodeIfPresent(Date.self, forKey: .date) ?? Date()
+        seconds = try c.decodeIfPresent(Int.self, forKey: .seconds) ?? 0
+        enough = try c.decode(Bool.self, forKey: .enough)
+        title = try c.decode(String.self, forKey: .title)
+        summary = try c.decode(String.self, forKey: .summary)
+        discussed = try c.decode([String].self, forKey: .discussed)
+        strengths = try c.decode([CallPoint].self, forKey: .strengths)
+        weaknesses = try c.decode([CallPoint].self, forKey: .weaknesses)
+        next = try c.decode(String.self, forKey: .next)
+    }
+}
+
+/// A call whose summary hasn't been written yet (no connection, or the app was closed): tried again next time.
+private struct WaitingBrief: Codable { var call: String; var transcript: String; var seconds: Int; var date: Date }
+
+@MainActor @Observable
+final class CallBriefs {
+    static let shared = CallBriefs()
+    private(set) var all: [CallBrief] = []
+    private(set) var writing = false
+    private(set) var problem: String?
+    private static let key = "live.briefs.v1"
+    private static let waitKey = "live.briefs.waiting.v1"
+
+    private init() {
+        if let d = UserDefaults.standard.data(forKey: Self.key), let b = try? JSONDecoder().decode([CallBrief].self, from: d) { all = b }
+    }
+
+    var waiting: Bool { UserDefaults.standard.data(forKey: Self.waitKey) != nil }
+
+    func ask(call: String, transcript: String, seconds: Int, store: AppStore) async {
+        let w = WaitingBrief(call: call, transcript: transcript, seconds: seconds, date: Date())
+        UserDefaults.standard.set(try? JSONEncoder().encode(w), forKey: Self.waitKey)
+        await write(store)
+    }
+
+    /// Writes the summary that is waiting, if there is one. The words of the call leave the phone's storage after that.
+    func write(_ store: AppStore) async {
+        guard !writing, let d = UserDefaults.standard.data(forKey: Self.waitKey), let w = try? JSONDecoder().decode(WaitingBrief.self, from: d) else { return }
+        writing = true; problem = nil
+        defer { writing = false }
+        do {
+            let (code, data) = try await Team.shared.api.function("live-call", ["action": "brief", "call": w.call, "transcript": w.transcript, "context": LiveCall.context(store), "lang": Lang.englishName])
+            struct Reply: Decodable { let brief: CallBrief?; let error: String? }
+            let r = try? JSONDecoder().decode(Reply.self, from: data)
+            if var b = r?.brief {
+                UserDefaults.standard.removeObject(forKey: Self.waitKey)
+                b.seconds = w.seconds; b.date = w.date
+                all = Array(([b] + all).prefix(20))
+                save()
+                Lab.shared.toFixList(b.weaknesses.flatMap(\.drills))
+                Haptics.play(.goal)
+            } else {
+                // too short, or already written: asking again won't help
+                if code == 400 || code == 409 { UserDefaults.standard.removeObject(forKey: Self.waitKey) }
+                problem = r?.error ?? "Couldn't write your summary. Try again."
+            }
+        } catch {
+            problem = "Couldn't write your summary. Check your connection."
+        }
+    }
+
+    func delete(_ b: CallBrief) { all.removeAll { $0.id == b.id }; save() }
+
+    /// Account deleted: the summaries go too.
+    func reset() {
+        all = []; problem = nil
+        UserDefaults.standard.removeObject(forKey: Self.key)
+        UserDefaults.standard.removeObject(forKey: Self.waitKey)
+    }
+
+    private func save() { UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: Self.key) }
+
+    /// What Socco should remember, in plain lines. Empty when there was no call yet.
+    var memory: String {
+        all.filter(\.enough).prefix(3).map { b in
+            let when = b.date.formatted(.dateTime.day().month(.abbreviated))
+            let work = b.weaknesses.map { p in
+                let names = p.drills.map { Library.shared.drill($0).name }.joined(separator: ", ")
+                return p.title + (names.isEmpty ? "" : " (drills given: \(names))")
+            }.joined(separator: "; ")
+            return "Live call with Socco on \(when), \(max(1, b.seconds / 60)) min, \(b.title): \(b.summary) Good at: \(b.strengths.map(\.title).joined(separator: "; ")). To work on: \(work). Before the next call: \(b.next)"
+        }.joined(separator: "\n")
+    }
+
+    #if DEBUG
+    static let demo: CallBrief? = try? JSONDecoder().decode(CallBrief.self, from: Data(#"{"enough":true,"seconds":1260,"title":"Finishing with your weaker foot","summary":"We worked on shooting with your left foot. By the end your standing foot was next to the ball almost every time, and your shots stayed lower.","discussed":["You asked why your left-foot shots go over the bar: you were leaning back.","We warmed up with toe taps, then shot from close range at half speed.","You tried ten shots with your chest over the ball. The last four stayed low."],"strengths":[{"title":"Quick feet","detail":"Your small touches before the shot are light and close.","drill_ids":["toe-taps"]}],"weaknesses":[{"title":"Leaning back when you shoot","detail":"Your chest goes back and the ball goes up. Put your standing foot beside the ball and keep your chest over it.","drill_ids":["wall-first-touch"]},{"title":"Looking up too late","detail":"Check the goal before your last touch, not after it.","drill_ids":["scan-and-turn"]}],"next":"Do your two drills three times this week, slowly at first, and tell me how it felt."}"#.utf8))
+    #endif
+}
+
 // MARK: - the call
 
 @MainActor @Observable
@@ -161,7 +281,7 @@ final class LiveCall {
     private(set) var muted = false
     /// Seconds since Socco joined, and the longest this call may run.
     private(set) var seconds = 0
-    private(set) var limit = 300
+    private(set) var limit = 2700
     /// Seconds billed, as OpenAI last said.
     private(set) var billed = 0
     private(set) var video: RTCVideoTrack?
@@ -173,13 +293,17 @@ final class LiveCall {
     private var lastWord = Date.distantPast
     private var warned = false
     private var closed = false
+    /// The words of the call, for the summary: who spoke, and what they said.
+    private var lines: [(who: String, text: String)] = []
+    private var heard = Date()
+    private var nudged = false
 
     var cost: Double { Double(max(billed, seconds)) / 60 * Self.perMinute }
 
     func start(_ store: AppStore) async {
         guard phase != .calling, phase != .live, phase != .ending else { return }
         phase = .calling
-        caption = ""; seconds = 0; billed = 0; warned = false; closed = false; muted = false; callID = nil
+        caption = ""; seconds = 0; billed = 0; warned = false; closed = false; muted = false; callID = nil; lines = []; heard = Date(); nudged = false
         guard await AVCaptureDevice.requestAccess(for: .video), await AVAudioApplication.requestRecordPermission() else {
             phase = .failed("Socco needs the camera and the microphone. Turn them on in Settings > Soccer Lab.")
             return
@@ -192,12 +316,12 @@ final class LiveCall {
             let sdp = try await w.offer()
             video = w.video
             guard phase == .calling else { return }   // hung up while it was ringing
-            let (code, data) = try await Team.shared.api.function("live-call", ["action": "start", "sdp": sdp, "context": Coach.context(store), "lang": Lang.englishName])
+            let (code, data) = try await Team.shared.api.function("live-call", ["action": "start", "sdp": sdp, "context": Self.context(store), "lang": Lang.englishName])
             struct Reply: Decodable { let sdp: String?; let call: String?; let seconds: Int?; let error: String? }
             let r = try? JSONDecoder().decode(Reply.self, from: data)
             callID = r?.call
             guard (200..<300).contains(code), let answer = r?.sdp else { return fail(r?.error ?? "Couldn't start the call. Try again.") }
-            limit = r?.seconds ?? 300
+            limit = r?.seconds ?? 2700
             guard phase == .calling else { await report("hung up while calling"); return }
             try await w.answer(answer)
         } catch let e as SupabaseError {
@@ -208,6 +332,27 @@ final class LiveCall {
         // Socco never joined
         try? await Task.sleep(for: .seconds(20))
         if phase == .calling, wire === w { await report("never joined"); fail("Socco didn't pick up. Try again.") }
+    }
+
+    /// What Socco knows about the player: what the chat knows, plus the skill ratings, earlier calls and drill ids.
+    static func context(_ store: AppStore) -> String {
+        let now = SkillMap.compute(store)
+        let ratings = SkillMap.keys.map { "\(SkillMap.attr($0).name) \(now.rating($0))" }.joined(separator: ", ")
+        // the list with ids replaces the chat's list of names
+        var l = Coach.context(store).components(separatedBy: "\n").filter { !$0.hasPrefix("Drills in the app, by skill:") && !$0.hasPrefix("Live call with Socco") }
+        l.append("Skill ratings in the app, out of 99 (they start from the player's own answers): \(ratings)")
+        let past = CallBriefs.shared.memory
+        l.append(past.isEmpty ? "No live calls before this one." : past)
+        let groups = Dictionary(grouping: Library.shared.drills, by: \.skill)
+        l.append("Drills in the app, by skill, as id=name: " + groups.keys.sorted().map { s in
+            "\(s): " + (groups[s] ?? []).map { "\($0.id)=\($0.name)" }.joined(separator: ", ")
+        }.joined(separator: " | "))
+        return l.joined(separator: "\n")
+    }
+
+    private func said(_ who: String, _ t: String) {
+        heard = Date(); nudged = false
+        if lines.last?.who == who { lines[lines.count - 1].text += t } else { lines.append((who, t)) }
     }
 
     private func fail(_ why: String) {
@@ -231,10 +376,13 @@ final class LiveCall {
             }
         case "session.output_transcript.delta":
             guard let t = e["delta"] as? String else { return }
+            said("Socco", t)
             if Date().timeIntervalSince(lastWord) > 1.6 { caption = "" }   // a new thought starts a new caption
             caption = String((caption + t).suffix(220))
             lastWord = Date()
             talking = true
+        case "session.input_transcript.delta":
+            if let t = e["delta"] as? String { said("Player", t) }
         case "session.usage.updated":
             if let s = (e["usage"] as? [String: Any])?["seconds"] as? NSNumber { billed = s.intValue }
         case "session.closed":
@@ -255,15 +403,29 @@ final class LiveCall {
         guard phase == .live else { return }
         seconds += 1
         if talking, Date().timeIntervalSince(lastWord) > 0.9 { talking = false }
-        if !warned, limit - seconds <= 25 {
+        if seconds % 30 == 0, let id = callID {
+            let s = max(billed, seconds)
+            Task { _ = try? await Team.shared.api.function("live-call", ["action": "beat", "call": id, "seconds": s]) }
+        }
+        // nobody has said a word for a while: Socco checks in, then hangs up, because every minute costs money
+        let quiet = Date().timeIntervalSince(heard)
+        if quiet > 100, !nudged {
+            nudged = true
+            wire?.send(["type": "session.instructions.append", "delegation_id": NSNull(), "content": "Nobody has spoken for a while. If the player is training, tell them what you see. If you can't see them, ask if they're still there."])
+        }
+        if quiet > 240 { await end("quiet"); return }
+        if !warned, limit - seconds <= 90 {
             warned = true
-            wire?.send(["type": "session.instructions.append", "delegation_id": NSNull(), "content": "About 20 seconds are left on this call. Give the one thing to remember from today and say goodbye."])
+            wire?.send(["type": "session.instructions.append", "delegation_id": NSNull(), "content": "About a minute and a half is left on this call. Finish what you are doing, then recap: what improved, the one thing to work on, which drill from the app to do, and that the written summary comes after the call. Say goodbye."])
         }
         if seconds >= limit { await end("time limit") }
     }
 
     func mute() { muted.toggle(); wire?.mute(muted) }
     func flip() async { await wire?.flip(); front = wire?.front ?? true }
+
+    /// The call's id and words, for the summary. Nil when there was nothing to sum up.
+    private(set) var ended: (call: String, transcript: String, seconds: Int)?
 
     func end(_ reason: String = "player") async {
         guard phase == .live || phase == .calling else { return }
@@ -277,6 +439,8 @@ final class LiveCall {
             for _ in 0..<30 where !closed { try? await Task.sleep(for: .milliseconds(100)) }
         }
         hangUp()
+        let words = lines.map { "\($0.who): \($0.text.trimmingCharacters(in: .whitespacesAndNewlines))" }.joined(separator: "\n")
+        ended = was == .live && lines.contains { $0.who == "Player" } ? callID.map { ($0, words, seconds) } : nil
         await report(reason)
         phase = was == .live ? .done : .ready
     }
@@ -296,7 +460,7 @@ final class LiveCall {
     }
 
     #if DEBUG
-    func demo() { phase = .live; seconds = 42; caption = "Nice, your standing foot was right beside the ball that time. Now lean over it a little more."; talking = true }
+    func demo() { phase = .live; seconds = 754; caption = "Nice, your standing foot was right beside the ball that time. Now lean over it a little more."; talking = true }
     #endif
 }
 
@@ -328,6 +492,8 @@ struct LiveCallView: View {
     @State private var call = LiveCall()
     @State private var team = Team.shared
     @State private var grownUp = false
+    @State private var briefs = CallBriefs.shared
+    @State private var open: CallBrief?
 
     var body: some View {
         ZStack {
@@ -341,8 +507,17 @@ struct LiveCallView: View {
         .onAppear {
             #if DEBUG
             if DebugRoute.parts == ["livecall", "demo"] { call.demo() }
+            if DebugRoute.parts == ["livecall", "brief"] { open = CallBriefs.demo }
             #endif
         }
+        .task { await briefs.write(store) }   // one that couldn't be written last time
+        .onChange(of: call.phase) { _, p in
+            guard p == .done, let e = call.ended else { return }
+            Task {
+                await briefs.ask(call: e.call, transcript: e.transcript, seconds: e.seconds, store: store)
+            }
+        }
+        .sheet(item: $open) { CallBriefView(brief: $0) }
         // leaving the app ends the call: it costs money every second
         .onChange(of: scene) { _, s in if s == .background { Task { await call.end("left the app") } } }
         .interactiveDismissDisabled()
@@ -374,9 +549,10 @@ struct LiveCallView: View {
                 } else {
                     Button { Task { await call.start(store) } } label: { Label { Text(verbatim: "Start the call") } icon: { Image(systemName: "video.fill") } }
                         .buttonStyle(.game(.brand))
-                    Text(verbatim: "Test version. Up to 5 minutes a call, 10 minutes a day.")
+                    Text(verbatim: "Test version. 45 minutes a day, in one call or several.")
                         .font(F.round(13, .medium)).foregroundStyle(C.muted)
                 }
+                if !briefs.all.isEmpty { past }
             }
             .padding(20)
             .frame(maxWidth: 560)
@@ -385,10 +561,34 @@ struct LiveCallView: View {
         .background(AppBackground())
     }
 
+    private var past: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: "Your calls").font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
+            ForEach(briefs.all) { b in
+                Button { open = b } label: {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(verbatim: b.title).font(F.round(16, .bold)).foregroundStyle(C.creme).multilineTextAlignment(.leading)
+                            Text(verbatim: b.date.formatted(.dateTime.day().month(.abbreviated)) + " · \(max(1, b.seconds / 60)) min")
+                                .font(F.round(13, .semibold)).foregroundStyle(C.muted)
+                        }
+                        Spacer(minLength: 0)
+                        Chevron()
+                    }
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(C.char800))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 10)
+    }
+
     private var consent: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(verbatim: "Before you call").font(.system(size: 17, weight: .bold)).foregroundStyle(C.creme)
-            Text(verbatim: "Socco is an AI, not a person, and it can get things wrong. During a call, your camera video, your voice and a short summary of your training go to OpenAI, the company that runs the live AI. Soccer Lab doesn't record or keep the call. Make sure nobody else is in view unless they're OK with it.")
+            Text(verbatim: "Socco is an AI, not a person, and it can get things wrong. During a call, your camera video, your voice and a short summary of your training go to OpenAI, the company that runs the live AI. After the call, the words you both said go to Anthropic, the company that makes the Claude AI, to write your summary. The summary is saved on your phone. Soccer Lab doesn't keep the video or the sound. Make sure nobody else is in view unless they're OK with it.")
                 .font(F.round(14, .medium)).foregroundStyle(C.creme2).fixedSize(horizontal: false, vertical: true)
             Toggle(isOn: $grownUp) {
                 Text(verbatim: "I'm 18 or older, or I'm 13 or older and my parent or guardian said yes to this.")
@@ -471,12 +671,109 @@ struct LiveCallView: View {
             Text(verbatim: "Good work!").font(.system(size: 28, weight: .heavy)).foregroundStyle(C.creme)
             Text(verbatim: "Call time \(time(call.seconds)) · billed \(time(call.billed)) · cost about " + String(format: "$%.2f", call.cost))
                 .font(F.round(15, .semibold)).foregroundStyle(C.creme2).multilineTextAlignment(.center)
+            if briefs.writing {
+                HStack(spacing: 10) {
+                    ProgressView().tint(C.brandHi)
+                    Text(verbatim: "Socco is writing your summary…").font(F.round(15, .semibold)).foregroundStyle(C.creme)
+                }
+            } else if let why = briefs.problem, call.ended != nil {
+                Text(verbatim: why).font(F.round(15, .semibold)).foregroundStyle(C.gold).multilineTextAlignment(.center)
+                if briefs.waiting {
+                    Button { Task { await briefs.write(store) } } label: { Text(verbatim: "Try again") }.buttonStyle(.game(.brand, height: 48, font: 17))
+                }
+            } else if call.ended != nil, let b = briefs.all.first {
+                Button { open = b } label: { Text(verbatim: "See your summary") }.buttonStyle(.game(.brand))
+            }
             Spacer()
-            Button { Task { await call.start(store) } } label: { Text(verbatim: "Call again") }.buttonStyle(.game(.brand))
+            Button { Task { await call.start(store) } } label: { Text(verbatim: "Call again") }.buttonStyle(.game(.charcoal)).disabled(briefs.writing)
             Button { dismiss() } label: { Text(verbatim: "Done") }.buttonStyle(.game(.charcoal))
         }
         .padding(20)
         .frame(maxWidth: 560)
         .background(AppBackground())
+    }
+}
+
+// MARK: - the summary screen
+
+struct CallBriefView: View {
+    let brief: CallBrief
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: brief.date.formatted(.dateTime.weekday(.wide).day().month(.wide)) + " · \(max(1, brief.seconds / 60)) min")
+                            .font(F.round(13, .bold)).foregroundStyle(C.brandHi)
+                        Text(verbatim: brief.title).font(.system(size: 28, weight: .heavy)).foregroundStyle(C.creme)
+                        Text(verbatim: brief.summary).font(F.round(16, .medium)).foregroundStyle(C.creme2)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    if !brief.next.isEmpty {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(verbatim: "Before your next call").font(F.round(13, .bold)).foregroundStyle(.white.opacity(0.85))
+                            Text(verbatim: brief.next).font(F.round(17, .bold)).foregroundStyle(.white)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.brand))
+                    }
+                    if !brief.weaknesses.isEmpty {
+                        part("What to work on", brief.weaknesses)
+                        if brief.weaknesses.contains(where: { !$0.drills.isEmpty }) {
+                            Text(verbatim: "These drills are on your Fix List in Training. Do each one \(Lab.fixGoal) times and it clears.")
+                                .font(F.round(13, .semibold)).foregroundStyle(C.muted).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    if !brief.strengths.isEmpty { part("What you do well", brief.strengths) }
+                    if !brief.discussed.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            heading("What we talked about")
+                            ForEach(Array(brief.discussed.enumerated()), id: \.offset) { _, line in
+                                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    Circle().fill(C.brandHi).frame(width: 6, height: 6)
+                                    Text(verbatim: line).font(F.round(15, .medium)).foregroundStyle(C.creme2)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                    }
+                    Text(verbatim: "Written by AI from your call, so it can get things wrong.")
+                        .font(F.round(12, .medium)).foregroundStyle(C.muted)
+                }
+                .padding(20)
+                .frame(maxWidth: 600, alignment: .leading)
+                .frame(maxWidth: .infinity)
+            }
+            .background(AppBackground())
+            .navigationDestination(for: Drill.self) { DrillDetail(drill: $0) }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { Button { dismiss() } label: { Text(verbatim: "Done").fontWeight(.bold) } }
+            }
+        }
+    }
+
+    private func heading(_ t: String) -> some View {
+        Text(verbatim: t).font(.system(size: 20, weight: .bold)).foregroundStyle(C.creme)
+    }
+
+    private func part(_ t: String, _ list: [CallPoint]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            heading(t)
+            ForEach(Array(list.enumerated()), id: \.offset) { _, p in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(verbatim: p.title).font(F.round(17, .bold)).foregroundStyle(C.creme)
+                    Text(verbatim: p.detail).font(F.round(15, .medium)).foregroundStyle(C.creme2)
+                    ForEach(p.drills, id: \.self) { id in LabDrillRow(drill: Library.shared.drill(id)) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(C.char800))
+            }
+        }
     }
 }

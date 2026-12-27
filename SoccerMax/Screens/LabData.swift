@@ -1073,13 +1073,18 @@ final class Lab {
     func add(_ review: FilmReview) -> [String] {
         reviews.insert(review, at: 0)
         bonusXP += Self.xpReview
+        toFixList(review.drills)
+        return review.drills
+    }
+
+    /// Puts drills at the top of the Fix List (a film review, or a live call with Socco).
+    func toFixList(_ drills: [String]) {
         var list = fixList
-        for d in review.drills.reversed() {
+        for d in drills.reversed() {
             list.removeAll { $0 == d }
             list.insert(d, at: 0)
         }
         fixList = Array(list.prefix(12))
-        return review.drills
     }
 
     func delete(_ review: FilmReview) {
