@@ -47,6 +47,8 @@ jobs:
             -sdk iphonesimulator -derivedDataPath build \
             -skipPackagePluginValidation -skipMacroValidation \
             ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- build 2>&1 | tee build.log | grep -E "error:|warning: unre|BUILD|^\*\*" || true
+          # the cache can hold an older app: a failed build must stop here, not photograph that one
+          grep -q "BUILD SUCCEEDED" build.log
           test -d build/Build/Products/Debug-iphonesimulator/SoccerMax.app
 
       - name: Show build errors

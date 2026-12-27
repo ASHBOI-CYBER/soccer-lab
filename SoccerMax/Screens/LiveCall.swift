@@ -573,7 +573,7 @@ struct LiveCallView: View {
                                 .font(F.round(13, .semibold)).foregroundStyle(C.muted)
                         }
                         Spacer(minLength: 0)
-                        Chevron()
+                        Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(C.muted)
                     }
                     .padding(14)
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(C.char800))
