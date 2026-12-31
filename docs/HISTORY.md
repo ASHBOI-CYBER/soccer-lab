@@ -2,13 +2,13 @@
 
 Newest last. Dates and versions come from the git history. To see the exact change behind a line, run `git log --oneline` and open the commit.
 
-## Where things stand (28 December 2026)
+## Where things stand (31 December 2026)
 
 | | State |
 |---|---|
-| App Store | 2.1 is live |
-| With Apple | 2.2 (build 53) was waiting for review when last checked, on 26 December |
-| In testing | 2.3: Socco's tour and the live call, on the `live-coach` branch |
+| App Store | 2.2 (build 53) is live |
+| With Apple | Build 59, for outside testers only. No new App Store version has been sent |
+| In testing | 2.3 (build 59): Socco's tour and the live call, from the `live-coach` branch |
 | Not proven yet | A real live call. It needs `OPENAI_API_KEY` in Supabase |
 | Android | Screens are built on the `android` branch. This history shows no release |
 
@@ -75,8 +75,8 @@ Newest last. Dates and versions come from the git history. To see the exact chan
 - AI stopped working because the server's Claude key was no longer valid. A new key fixed it without an app update.
 
 ### 25 to 26 December: 2.2
-- Yearly shows its price per week in large type, with the yearly price smaller below it. This was a deliberate choice, and Apple may reject it.
-- Sent to Apple with build 53.
+- Yearly shows its price per week in large type, with the yearly price smaller below it. This was a deliberate choice.
+- Sent to Apple with build 53. Apple approved it (seen live on 31 December).
 
 ### 27 December: Socco's tour (2.3)
 - After the paywall, Socco shows new players ten features on the real pages.
