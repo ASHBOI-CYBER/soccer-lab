@@ -15,6 +15,8 @@ final class Ranks {
         let pos: String?
         let xp: Int
         let me: Bool
+        /// For challenging them to a battle (Battles.swift). Nil: me, or they can't be challenged.
+        let tag: String?
         var id: String { "\(place)-\(name)-\(xp)-\(me)" }
     }
 
@@ -64,8 +66,12 @@ final class Ranks {
         loading = true
         defer { loading = false }
         await sync(store, force: force)
-        // public.leaderboard_period (supabase/2026-12-03-leaderboard-periods.sql); the old table if it isn't there yet
-        if let rows: [Row] = try? await Team.shared.api.rpc("leaderboard_period", ["p_scope": scope.rawValue, "p_limit": 50]) {
+        // public.leaderboard_battle (supabase/2026-12-31-battles.sql) says who can be challenged; the older tables if it
+        // isn't there yet (supabase/2026-12-03-leaderboard-periods.sql)
+        if let rows: [Row] = try? await Team.shared.api.rpc("leaderboard_battle", ["p_scope": scope.rawValue, "p_limit": 50]) {
+            boards[scope] = rows
+            if scope == .total { board = rows }
+        } else if let rows: [Row] = try? await Team.shared.api.rpc("leaderboard_period", ["p_scope": scope.rawValue, "p_limit": 50]) {
             boards[scope] = rows
             if scope == .total { board = rows }
         } else if scope == .total, let rows: [Row] = try? await Team.shared.api.rpc("leaderboard", ["p_limit": 50]) {
@@ -226,6 +232,11 @@ struct LeaderboardView: View {
     // test builds: `-route tab:home:board:today` / `:week` open that tab
     @State private var scope: Ranks.Scope = DebugRoute.parts.contains("today") ? .today : DebugRoute.parts.contains("week") ? .week : .total
 
+    /// The player I tapped to challenge, and what came of it (Battles.swift).
+    @State private var asking: Ranks.Row?
+    @State private var sent = false
+    @State private var refused = false
+
     private static let silver = Color(hex: 0xC9CFD5)
     private static let bronze = Color(hex: 0xD98B4E)
 
@@ -253,7 +264,7 @@ struct LeaderboardView: View {
                         podium.padding(.top, 26)
                         divider.padding(.top, 22)
                         VStack(spacing: 10) {
-                            ForEach(rows.filter { r in !top3.contains { $0.id == r.id } }) { r in row(r) }
+                            ForEach(rows.filter { r in !top3.contains { $0.id == r.id } }) { r in challengeable(r, row(r)) }
                         }
                         .padding(.top, 14)
                     }
@@ -275,6 +286,31 @@ struct LeaderboardView: View {
         .presentationDetents([.large])
         .presentationBackground(C.char900)
         .task(id: scope) { await ranks.load(store, scope: scope, force: ranks.boards[scope] == nil) }
+        .confirmationDialog(asking.map { String(localized: "Challenge \($0.name)") } ?? "", isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }),
+                            titleVisibility: .visible, presenting: asking) { r in
+            Button("Send challenge") {
+                guard let tag = r.tag else { return }
+                Task { if await Battles.shared.challenge(tag, store: store) { sent = true } else { refused = true } }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in Text("Whoever gains the most XP in 7 days wins. They have 48 hours to accept.") }
+        .alert("Challenge sent", isPresented: $sent) { Button("OK") {} } message: {
+            Text("The battle starts when they accept. You can follow it on Home.")
+        }
+        .alert("Couldn't send the challenge", isPresented: $refused) { Button("OK") {} } message: {
+            Text(Battles.shared.error ?? "Something went wrong. Try again.")
+        }
+    }
+
+    /// Tapping a player who can be challenged asks first.
+    @ViewBuilder private func challengeable(_ r: Ranks.Row?, _ content: some View) -> some View {
+        if let r, r.tag != nil {
+            Button { asking = r } label: { content }
+                .buttonStyle(.plain)
+                .accessibilityHint("Challenge to a 1v1 battle")
+        } else {
+            content
+        }
     }
 
     private var top3: [Ranks.Row] { Array(rows.prefix(3)).filter { $0.place <= 3 } }
@@ -337,7 +373,9 @@ struct LeaderboardView: View {
 
     private var podium: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            spot(1); spot(0); spot(2)
+            challengeable(top3[safe: 1], spot(1))
+            challengeable(top3[safe: 0], spot(0))
+            challengeable(top3[safe: 2], spot(2))
         }
         .background(alignment: .top) {
             Ellipse()
@@ -429,6 +467,10 @@ struct LeaderboardView: View {
             VStack(alignment: .trailing, spacing: 0) {
                 Text(compactXP(r.xp)).font(F.round(20, .heavy)).foregroundStyle(C.creme).monospacedDigit()
                 Text("XP").font(F.round(10, .heavy)).kerning(1.5).foregroundStyle(C.muted)
+            }
+            if r.tag != nil {
+                Image(systemName: "flag.2.crossed.fill").font(.system(size: 13, weight: .bold)).foregroundStyle(C.brandHi)
+                    .frame(width: 32, height: 32).background(Circle().fill(C.brand.opacity(0.18)))
             }
         }
         .padding(.vertical, 12).padding(.horizontal, 12)

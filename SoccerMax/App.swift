@@ -221,6 +221,8 @@ struct MainTabs: View {
         }
         .onAppear { if DebugRoute.parts.first == "free" { FreeStart.shared.request = FreeRequest(area: nil) } }
         .onAppear { LiveRun.endAll() }
+        // 1v1 battles: new XP reaches the server soon after it's earned (Screens/Battles.swift)
+        .battleSync()
         // Socco shows a new player around, once, right after the paywall (UI/Tour.swift)
         .overlay { TourOverlay() }
         .onAppear { Tour.shared.startIfDue() }

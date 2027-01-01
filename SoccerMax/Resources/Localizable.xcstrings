@@ -681,6 +681,46 @@
         }
       }
     },
+    "%@ challenged you": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fordert dich heraus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ te ha retado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ te défie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha sfidato"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ daagt je uit"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ desafiou você"
+          }
+        }
+      }
+    },
     "%@ foot · %@": {
       "localizations": {
         "de": {
@@ -3531,6 +3571,46 @@
         }
       }
     },
+    "%lld days left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %lld jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %lld giorni"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld dagen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %lld dias"
+          }
+        }
+      }
+    },
     "%lld days trained": {
       "localizations": {
         "en": {
@@ -4161,6 +4241,46 @@
         }
       }
     },
+    "%lld hours left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Stunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld horas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %lld heures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %lld ore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld uur"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %lld horas"
+          }
+        }
+      }
+    },
     "%lld kcal goal": {
       "localizations": {
         "de": {
@@ -4727,6 +4847,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esercizio da %lld min"
+          }
+        }
+      }
+    },
+    "%lld min left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Min."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %lld min"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %lld min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld min"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %lld min"
           }
         }
       }
@@ -5927,6 +6087,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld da sistemare"
+          }
+        }
+      }
+    },
+    "%lld won · %lld lost · %lld drawn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gewonnen · %lld verloren · %lld unentschieden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ganados · %lld perdidos · %lld empatados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gagnés · %lld perdus · %lld nuls"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vinte · %lld perse · %lld pari"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gewonnen · %lld verloren · %lld gelijk"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vitórias · %lld derrotas · %lld empates"
           }
         }
       }
@@ -9007,6 +9207,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 ora prima: uno spuntino leggero di carboidrati, come una banana"
+          }
+        }
+      }
+    },
+    "1 hour left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch 1 Stunde"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda 1 hora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore 1 heure"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora 1 ora"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog 1 uur"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta 1 hora"
           }
         }
       }
@@ -12611,6 +12851,46 @@
         }
       }
     },
+    "1V1 BATTLES": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-GEGEN-1-DUELLE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DUELOS 1 CONTRA 1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DUELS 1 CONTRE 1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SFIDE 1 CONTRO 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-TEGEN-1-DUELS"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DUELOS 1 CONTRA 1"
+          }
+        }
+      }
+    },
     "1v1 Defending": {
       "localizations": {
         "de": {
@@ -12647,6 +12927,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Difesa nell'1 contro 1"
+          }
+        }
+      }
+    },
+    "1v1 battles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-gegen-1-Duelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duelos 1 contra 1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duels 1 contre 1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfide 1 contro 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-tegen-1-duels"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duelos 1 contra 1"
           }
         }
       }
@@ -19091,6 +19411,46 @@
         }
       }
     },
+    "A battle lasts 7 days from when it's accepted. Most XP gained wins, and equal XP is a draw. One battle at a time. A challenge ends after 48 hours without an answer. Open the app before the battle ends so your last XP counts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Duell dauert ab der Annahme 7 Tage. Wer die meisten XP holt, gewinnt; bei gleichen XP ist es unentschieden. Nur ein Duell zur gleichen Zeit. Eine Herausforderung verfällt nach 48 Stunden ohne Antwort. Öffne die App vor dem Ende, damit deine letzten XP zählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un duelo dura 7 días desde que se acepta. Gana quien consiga más XP; con los mismos XP hay empate. Solo un duelo a la vez. Un reto caduca tras 48 horas sin respuesta. Abre la app antes de que termine para que cuenten tus últimos XP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un duel dure 7 jours à partir de son acceptation. Celui qui gagne le plus d'XP l'emporte ; à égalité d'XP, c'est un nul. Un seul duel à la fois. Un défi expire après 48 heures sans réponse. Ouvre l'app avant la fin pour que tes derniers XP comptent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una sfida dura 7 giorni da quando viene accettata. Vince chi guadagna più XP; a pari XP è pareggio. Una sola sfida alla volta. Una richiesta scade dopo 48 ore senza risposta. Apri l'app prima della fine perché contino i tuoi ultimi XP."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een duel duurt 7 dagen vanaf het accepteren. Wie de meeste XP haalt, wint; bij gelijke XP is het gelijkspel. Eén duel tegelijk. Een uitdaging vervalt na 48 uur zonder antwoord. Open de app voor het einde, zodat je laatste XP meetellen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um duelo dura 7 dias a partir da aceitação. Vence quem ganhar mais XP; com XP igual, é empate. Um duelo por vez. Um desafio expira após 48 horas sem resposta. Abra o app antes do fim para que seus últimos XP contem."
+          }
+        }
+      }
+    },
     "A clip of a touch, pass, shot, dribble or run.": {
       "localizations": {
         "de": {
@@ -21807,6 +22167,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accademia"
+          }
+        }
+      }
+    },
+    "Accept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annehmen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accetta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepteren"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceitar"
           }
         }
       }
@@ -27931,6 +28331,46 @@
         }
       }
     },
+    "Battle another player": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tritt gegen einen Spieler an"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compite contra otro jugador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affronte un autre joueur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida un altro giocatore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neem het op tegen een speler"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfrente outro jogador"
+          }
+        }
+      }
+    },
     "Be at top speed as you reach the middle cone.": {
       "localizations": {
         "de": {
@@ -30123,6 +30563,46 @@
         }
       }
     },
+    "Block": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blockieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocca"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeren"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear"
+          }
+        }
+      }
+    },
     "Block Tackle Shape": {
       "localizations": {
         "de": {
@@ -30159,6 +30639,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Postura del contrasto a bloccare"
+          }
+        }
+      }
+    },
+    "Block this player?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Spieler blockieren?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Bloquear a este jugador?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer ce joueur ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloccare questo giocatore?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze speler blokkeren?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear este jogador?"
           }
         }
       }
@@ -32763,6 +33283,46 @@
         }
       }
     },
+    "CHALLENGES FOR YOU": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HERAUSFORDERUNGEN FÜR DICH"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RETOS PARA TI"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÉFIS POUR TOI"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SFIDE PER TE"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UITDAGINGEN VOOR JOU"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DESAFIOS PARA VOCÊ"
+          }
+        }
+      }
+    },
     "CHECK IT, THEN ADD": {
       "localizations": {
         "de": {
@@ -34243,6 +34803,126 @@
         }
       }
     },
+    "Challenge %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ herausfordern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retar a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défier %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ uitdagen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desafiar %@"
+          }
+        }
+      }
+    },
+    "Challenge sent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herausforderung gesendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reto enviado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défi envoyé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida inviata"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitdaging verstuurd"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desafio enviado"
+          }
+        }
+      }
+    },
+    "Challenge to a 1v1 battle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum 1-gegen-1-Duell herausfordern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retar a un duelo 1 contra 1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défier en duel 1 contre 1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida 1 contro 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitdagen voor een 1-tegen-1-duel"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desafiar para um duelo 1 contra 1"
+          }
+        }
+      }
+    },
     "Chana chaat": {
       "localizations": {
         "de": {
@@ -35119,6 +35799,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Controlla il segnale e riprova, oppure scrivi a %@ e lo eliminiamo noi."
+          }
+        }
+      }
+    },
+    "Check your signal and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe deine Verbindung und versuch es noch mal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie ta connexion et réessaie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la connessione e riprova."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer je verbinding en probeer het opnieuw."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique sua conexão e tente de novo."
           }
         }
       }
@@ -40003,6 +40723,46 @@
         }
       }
     },
+    "Couldn't load your battles.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Duelle konnten nicht geladen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron cargar tus duelos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger tes duels."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile caricare le tue sfide."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je duels konden niet worden geladen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível carregar seus duelos."
+          }
+        }
+      }
+    },
     "Couldn't reach Coach. Check your connection.": {
       "localizations": {
         "de": {
@@ -40119,6 +40879,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non riesco a leggere quel video. Provane un altro."
+          }
+        }
+      }
+    },
+    "Couldn't send the challenge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herausforderung konnte nicht gesendet werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo enviar el reto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'envoyer le défi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile inviare la sfida"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitdaging kon niet worden verstuurd"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar o desafio"
           }
         }
       }
@@ -42929,6 +43729,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Decidi prima che arrivi il pallone."
+          }
+        }
+      }
+    },
+    "Decline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablehnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechazar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuser"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rifiuta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weigeren"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recusar"
           }
         }
       }
@@ -49569,6 +50409,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giro con trascinamento"
+          }
+        }
+      }
+    },
+    "Draw": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empate"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nul"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pari"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelijk"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empate"
           }
         }
       }
@@ -58769,6 +59649,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Concludi col piede più debole."
+          }
+        }
+      }
+    },
+    "Finish your battle first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende zuerst dein Duell."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina primero tu duelo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine d'abord ton duel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finisci prima la tua sfida."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak eerst je duel af."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine seu duelo primeiro."
           }
         }
       }
@@ -83853,6 +84773,46 @@
         }
       }
     },
+    "Let players challenge me": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieler dürfen mich herausfordern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que me reten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser les défis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permetti le sfide"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelers mogen mij uitdagen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que me desafiem"
+          }
+        }
+      }
+    },
     "Let the ball curve out toward the gate.": {
       "localizations": {
         "de": {
@@ -88113,6 +89073,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardo il tuo ruolo: %@"
+          }
+        }
+      }
+    },
+    "Lost": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verloren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persa"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlies"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derrota"
           }
         }
       }
@@ -93117,6 +94117,46 @@
         }
       }
     },
+    "More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais"
+          }
+        }
+      }
+    },
     "More drills and more sets.": {
       "localizations": {
         "de": {
@@ -93313,6 +94353,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mattina di allenamento"
+          }
+        }
+      }
+    },
+    "Most XP in 7 days wins.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die meisten XP in 7 Tagen gewinnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana quien consiga más XP en 7 días."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus d'XP en 7 jours l'emporte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vince chi fa più XP in 7 giorni."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De meeste XP in 7 dagen wint."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence quem fizer mais XP em 7 dias."
           }
         }
       }
@@ -96073,6 +97153,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ancora nessun XP oggi. Allenati per prenderti il primo posto."
+          }
+        }
+      }
+    },
+    "No XP yet. Train now to take the lead.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine XP. Trainiere jetzt und geh in Führung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay XP. Entrena ahora y ponte por delante."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore d'XP. Entraîne-toi pour prendre l'avantage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun XP. Allenati ora e passa in testa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen XP. Train nu en pak de leiding."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda sem XP. Treine agora e assuma a frente."
           }
         }
       }
@@ -100433,6 +101553,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri il cancello"
+          }
+        }
+      }
+    },
+    "Open the leaderboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rangliste öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la clasificación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le classement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la classifica"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranglijst openen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o ranking"
+          }
+        }
+      }
+    },
+    "Open the leaderboard and tap a player to challenge them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne die Rangliste und tippe auf einen Spieler, um ihn herauszufordern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la clasificación y toca a un jugador para retarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre le classement et touche un joueur pour le défier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la classifica e tocca un giocatore per sfidarlo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open de ranglijst en tik op een speler om die uit te dagen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o ranking e toque em um jogador para desafiá-lo."
           }
         }
       }
@@ -105233,6 +106433,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Raccoglilo e riparti. Poi cambia piede."
+          }
+        }
+      }
+    },
+    "Pick someone to beat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Such dir einen Gegner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige a quién ganar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis ton adversaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli chi battere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies je tegenstander"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha quem vencer"
           }
         }
       }
@@ -112997,6 +114237,46 @@
         }
       }
     },
+    "RESULTS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ERGEBNISSE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESULTADOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RÉSULTATS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RISULTATI"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESULTATEN"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RESULTADOS"
+          }
+        }
+      }
+    },
     "RESUME": {
       "localizations": {
         "de": {
@@ -115833,6 +117113,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sostituire la tua settimana con %@?"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar"
+          }
+        }
+      }
+    },
+    "Report this player": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Spieler melden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar a este jugador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler ce joueur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala questo giocatore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze speler melden"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar este jogador"
           }
         }
       }
@@ -123157,6 +124517,46 @@
         }
       }
     },
+    "Send challenge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herausforderung senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar reto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le défi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia la sfida"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitdaging versturen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar desafio"
+          }
+        }
+      }
+    },
     "Session": {
       "localizations": {
         "de": {
@@ -125557,6 +126957,46 @@
         }
       }
     },
+    "Show yourself on the leaderboard first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeig dich zuerst in der Rangliste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero hazte visible en la clasificación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche-toi d'abord dans le classement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima renditi visibile in classifica."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak jezelf eerst zichtbaar in de ranglijst."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeiro, apareça no ranking."
+          }
+        }
+      }
+    },
     "Showing %@ on your profile. Change": {
       "localizations": {
         "de": {
@@ -126673,6 +128113,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accedi di nuovo e riprova."
+          }
+        }
+      }
+    },
+    "Sign in to battle other players.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich an, um gegen andere Spieler anzutreten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión para competir contra otros jugadores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi pour affronter d'autres joueurs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi per sfidare altri giocatori."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in om het tegen andere spelers op te nemen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre para enfrentar outros jogadores."
           }
         }
       }
@@ -144957,6 +146437,46 @@
         }
       }
     },
+    "Tap a player on the leaderboard to challenge them. The most XP in 7 days wins.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe in der Rangliste auf einen Spieler, um ihn herauszufordern. Wer in 7 Tagen die meisten XP holt, gewinnt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca a un jugador de la clasificación para retarlo. Gana quien consiga más XP en 7 días."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche un joueur du classement pour le défier. Celui qui gagne le plus d'XP en 7 jours l'emporte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca un giocatore in classifica per sfidarlo. Vince chi guadagna più XP in 7 giorni."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een speler in de ranglijst om die uit te dagen. Wie in 7 dagen de meeste XP haalt, wint."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em um jogador do ranking para desafiá-lo. Vence quem ganhar mais XP em 7 dias."
+          }
+        }
+      }
+    },
     "Tap a skill": {
       "localizations": {
         "de": {
@@ -145993,6 +147513,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grazie, %@!"
+          }
+        }
+      }
+    },
+    "Thanks for telling us": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke für den Hinweis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias por avisarnos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci de nous l'avoir signalé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie per la segnalazione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt voor je melding"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado por avisar"
           }
         }
       }
@@ -147073,6 +148633,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il pallone resta entro un passo da te."
+          }
+        }
+      }
+    },
+    "The battle starts when they accept. You can follow it on Home.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Duell startet, sobald es angenommen wird. Du kannst es auf der Startseite verfolgen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El duelo empieza cuando acepte. Puedes seguirlo en Inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le duel commence dès qu'il est accepté. Tu peux le suivre sur l'accueil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sfida inizia quando viene accettata. Puoi seguirla nella Home."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het duel begint zodra het is geaccepteerd. Je volgt het op Home."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O duelo começa quando for aceito. Você pode acompanhar no Início."
           }
         }
       }
@@ -148837,6 +150437,86 @@
         }
       }
     },
+    "There is no chat. They see your first name, initial, position and battle score.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keinen Chat. Andere sehen deinen Vornamen, Anfangsbuchstaben, deine Position und deinen Duellstand."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay chat. Ven tu nombre, inicial, posición y puntos del duelo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'y a pas de chat. Les autres voient ton prénom, ton initiale, ton poste et ton score."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non c'è chat. Vedono il tuo nome, l'iniziale, il ruolo e il punteggio della sfida."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is geen chat. Ze zien je voornaam, initiaal, positie en duelscore."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há chat. Eles veem seu primeiro nome, inicial, posição e pontos do duelo."
+          }
+        }
+      }
+    },
+    "They already challenged you. Answer it on Home.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Spieler hat dich schon herausgefordert. Antworte auf der Startseite."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya te ha retado. Responde en Inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce joueur t'a déjà défié. Réponds sur l'accueil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti ha già sfidato. Rispondi nella Home."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze speler heeft jou al uitgedaagd. Antwoord op Home."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este jogador já desafiou você. Responda no Início."
+          }
+        }
+      }
+    },
     "They stay with this session.": {
       "localizations": {
         "de": {
@@ -148873,6 +150553,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restano con questa sessione."
+          }
+        }
+      }
+    },
+    "They turned you down. You can ask again in a few days.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Herausforderung wurde abgelehnt. Du kannst in ein paar Tagen wieder fragen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechazó tu reto. Puedes volver a intentarlo en unos días."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton défi a été refusé. Tu pourras réessayer dans quelques jours."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua sfida è stata rifiutata. Potrai riprovare tra qualche giorno."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je uitdaging is geweigerd. Over een paar dagen kun je het weer vragen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu desafio foi recusado. Você pode tentar de novo em alguns dias."
+          }
+        }
+      }
+    },
+    "They're already in a battle.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Spieler ist schon in einem Duell."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya está en un duelo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce joueur est déjà en duel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È già in una sfida."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze speler zit al in een duel."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este jogador já está em um duelo."
           }
         }
       }
@@ -149197,6 +150957,46 @@
         }
       }
     },
+    "This also blocks them. A running battle between you ends with no winner.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Spieler wird auch blockiert. Ein laufendes Duell zwischen euch endet ohne Sieger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se bloqueará al jugador. Un duelo en curso entre vosotros termina sin ganador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce joueur sera aussi bloqué. Un duel en cours entre vous se termine sans vainqueur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il giocatore verrà anche bloccato. Una sfida in corso tra voi finisce senza vincitore."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De speler wordt ook geblokkeerd. Een lopend duel tussen jullie eindigt zonder winnaar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O jogador também será bloqueado. Um duelo em andamento entre vocês termina sem vencedor."
+          }
+        }
+      }
+    },
     "This can't be undone.": {
       "localizations": {
         "de": {
@@ -149273,6 +151073,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non si può annullare. Profilo, posizione in classifica e backup verranno eliminati. Gli allenamenti su questo telefono restano."
+          }
+        }
+      }
+    },
+    "This challenge is no longer open.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Herausforderung ist nicht mehr offen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este reto ya no está abierto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce défi n'est plus ouvert."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa sfida non è più aperta."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze uitdaging staat niet meer open."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este desafio não está mais aberto."
           }
         }
       }
@@ -150865,6 +152705,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regola i passi perché il piede d'appoggio cada accanto al pallone."
+          }
+        }
+      }
+    },
+    "Time's up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit abgelaufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se acabó el tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps écoulé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo scaduto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tijd is om"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo esgotado"
           }
         }
       }
@@ -159429,6 +161309,46 @@
         }
       }
     },
+    "WAITING FOR AN ANSWER": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WARTET AUF ANTWORT"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESPERANDO RESPUESTA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EN ATTENTE DE RÉPONSE"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IN ATTESA DI RISPOSTA"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WACHT OP ANTWOORD"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AGUARDANDO RESPOSTA"
+          }
+        }
+      }
+    },
     "WARM-UP": {
       "localizations": {
         "de": {
@@ -162225,6 +164145,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non vediamo nessun giocatore in questo video. Provane uno in cui si veda bene."
+          }
+        }
+      }
+    },
+    "We look at every report within 24 hours and remove anything that breaks the rules.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir prüfen jede Meldung innerhalb von 24 Stunden und entfernen alles, was gegen die Regeln verstößt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisamos cada denuncia en 24 horas y eliminamos lo que incumpla las normas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous examinons chaque signalement sous 24 heures et supprimons tout ce qui enfreint les règles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlliamo ogni segnalazione entro 24 ore e rimuoviamo ciò che viola le regole."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We bekijken elke melding binnen 24 uur en verwijderen alles wat de regels overtreedt."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisamos cada denúncia em até 24 horas e removemos o que violar as regras."
           }
         }
       }
@@ -165629,6 +167589,46 @@
         }
       }
     },
+    "Whoever gains the most XP in 7 days wins. They have 48 hours to accept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer in 7 Tagen die meisten XP holt, gewinnt. Zum Annehmen bleiben 48 Stunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana quien consiga más XP en 7 días. Tiene 48 horas para aceptar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celui qui gagne le plus d'XP en 7 jours l'emporte. Il reste 48 heures pour accepter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vince chi guadagna più XP in 7 giorni. Ha 48 ore per accettare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie in 7 dagen de meeste XP haalt, wint. Accepteren kan binnen 48 uur."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence quem ganhar mais XP em 7 dias. O prazo para aceitar é de 48 horas."
+          }
+        }
+      }
+    },
     "Wholemeal bread": {
       "localizations": {
         "de": {
@@ -165989,6 +167989,46 @@
         }
       }
     },
+    "Withdraw": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurückziehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritira"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intrekken"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar"
+          }
+        }
+      }
+    },
     "Within 1 to 2 hours after": {
       "localizations": {
         "de": {
@@ -166065,6 +168105,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entro 30-60 minuti: proteine e carboidrati, come latte al cioccolato e una banana"
+          }
+        }
+      }
+    },
+    "Won": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieg"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagné"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winst"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitória"
           }
         }
       }
@@ -167309,6 +169389,46 @@
         }
       }
     },
+    "You already have a challenge waiting for an answer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine deiner Herausforderungen wartet noch auf Antwort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya tienes un reto esperando respuesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un de tes défis attend déjà une réponse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai già una sfida in attesa di risposta."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt al een uitdaging die op antwoord wacht."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já tem um desafio aguardando resposta."
+          }
+        }
+      }
+    },
     "You are arriving late when you press. Go as the ball travels, and slow down for the last two steps.": {
       "localizations": {
         "de": {
@@ -168309,6 +170429,86 @@
         }
       }
     },
+    "You can't challenge each other any more. A running battle between you ends with no winner. They won't be told.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr könnt euch nicht mehr herausfordern. Ein laufendes Duell zwischen euch endet ohne Sieger. Der andere Spieler erfährt nichts davon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya no podréis retaros. Un duelo en curso entre vosotros termina sin ganador. No se le avisará."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous ne pourrez plus vous défier. Un duel en cours entre vous se termine sans vainqueur. L'autre joueur n'en saura rien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non potrete più sfidarvi. Una sfida in corso tra voi finisce senza vincitore. L'altro giocatore non lo saprà."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jullie kunnen elkaar niet meer uitdagen. Een lopend duel tussen jullie eindigt zonder winnaar. De ander krijgt geen bericht."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vocês não poderão mais se desafiar. Um duelo em andamento entre vocês termina sem vencedor. O outro jogador não será avisado."
+          }
+        }
+      }
+    },
+    "You can't challenge this player.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst diesen Spieler nicht herausfordern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puedes retar a este jugador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ne peux pas défier ce joueur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non puoi sfidare questo giocatore."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt deze speler niet uitdagen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você não pode desafiar este jogador."
+          }
+        }
+      }
+    },
     "You can't use the same gate twice in a row.": {
       "localizations": {
         "de": {
@@ -168813,6 +171013,126 @@
         }
       }
     },
+    "You vs %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du gegen %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tú contra %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toi contre %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu contro %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jij tegen %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você contra %@"
+          }
+        }
+      }
+    },
+    "You're %lld XP ahead. Keep training.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du liegst %lld XP vorn. Trainiere weiter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vas %lld XP por delante. Sigue entrenando."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as %lld XP d'avance. Continue à t'entraîner."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei avanti di %lld XP. Continua ad allenarti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je staat %lld XP voor. Blijf trainen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está %lld XP à frente. Continue treinando."
+          }
+        }
+      }
+    },
+    "You're %lld XP behind. Train to catch up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du liegst %lld XP zurück. Trainiere und hol auf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vas %lld XP por detrás. Entrena para alcanzarle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as %lld XP de retard. Entraîne-toi pour revenir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei indietro di %lld XP. Allenati per recuperare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je staat %lld XP achter. Train om bij te komen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está %lld XP atrás. Treine para alcançar."
+          }
+        }
+      }
+    },
     "You're %lld g short on protein. A chicken breast and a yogurt would cover most of it.": {
       "localizations": {
         "de": {
@@ -168969,6 +171289,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Você entrou, %@! Eu sou o Socco. Vou te mostrar o app. Leva cerca de um minuto."
+          }
+        }
+      }
+    },
+    "You're level. The next drill takes the lead.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleichstand. Die nächste Übung bringt die Führung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vais empatados. El próximo ejercicio da la ventaja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous êtes à égalité. Le prochain exercice fera la différence."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siete pari. Il prossimo esercizio vale il vantaggio."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jullie staan gelijk. De volgende oefening geeft de leiding."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vocês estão empatados. O próximo exercício dá a vantagem."
           }
         }
       }
@@ -169169,6 +171529,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sei in testa. Continua così."
+          }
+        }
+      }
+    },
+    "You've sent 5 challenges today. Try again tomorrow.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast heute 5 Herausforderungen gesendet. Versuch es morgen wieder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has enviado 5 retos hoy. Inténtalo mañana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as envoyé 5 défis aujourd'hui. Réessaie demain."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai inviato 5 sfide oggi. Riprova domani."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt vandaag 5 uitdagingen verstuurd. Probeer het morgen weer."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você enviou 5 desafios hoje. Tente amanhã."
           }
         }
       }
@@ -169409,6 +171809,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "A quel punto parte il tuo piano Soccer Lab. Puoi gestirlo in Impostazioni, sotto il tuo nome, Abbonamenti."
+          }
+        }
+      }
+    },
+    "Your XP is still being added to the leaderboard. Try again later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine XP werden noch in die Rangliste übertragen. Versuch es später noch mal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus XP aún se están sumando a la clasificación. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes XP sont encore en cours d'ajout au classement. Réessaie plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi XP si stanno ancora aggiungendo alla classifica. Riprova più tardi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je XP wordt nog aan de ranglijst toegevoegd. Probeer het later opnieuw."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus XP ainda estão sendo somados ao ranking. Tente mais tarde."
           }
         }
       }

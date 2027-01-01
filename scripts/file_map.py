@@ -44,6 +44,7 @@ WHAT = {
     "SoccerMax/Onboarding/Paywall.swift": "The paywall: plan boxes, prices, graph, codes",
     # screens
     "SoccerMax/Screens/AIVision.swift": "Shared by the AI features: consent, sign-in gate, server calls, frames from a clip, meal photos",
+    "SoccerMax/Screens/Battles.swift": "1v1 battles: Home card, battles page, keeping the score fresh",
     "SoccerMax/Screens/BodyStep.swift": "Onboarding: age, height, weight",
     "SoccerMax/Screens/CancelFlow.swift": "Settings: why someone cancels, then Apple's page",
     "SoccerMax/Screens/CardViews.swift": "SETTINGS page, and one stat's page",
@@ -157,6 +158,7 @@ WHAT = {
     "supabase/2026-11-28-admin-dashboard.sql": "Numbers for the team dashboard",
     "supabase/2026-12-03-leaderboard-periods.sql": "Leaderboard: today, week, total",
     "supabase/2026-12-27-live-call.sql": "Live call log and its limits (45 minutes a day)",
+    "supabase/2026-12-31-battles.sql": "1v1 battles: the rules, the score, who can be challenged",
     # content and scripts
     "content/add_translations.py": "Puts translations into Localizable.xcstrings and checks them",
     "content/intro_clips.py": "Cuts the videos for the first onboarding page",

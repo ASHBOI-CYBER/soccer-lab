@@ -17,6 +17,7 @@ Newest last. Dates and versions come from the git history. To see the exact chan
 | `main` | what was last sent to Apple, and the website |
 | `onboarding-v5` | `main` plus the tour |
 | `live-coach` | `onboarding-v5` plus the live call and these documents |
+| `battles` | `live-coach` plus 1v1 battles |
 | `android` | the Android app |
 
 ## How it is put together
@@ -95,6 +96,15 @@ Newest last. Dates and versions come from the git history. To see the exact chan
 
 ### 28 December: these documents
 - README, file map, bug guide and this history.
+
+### 31 December to 2 January: 1v1 battles (not released)
+- Tap a player on the leaderboard to challenge them. They have 48 hours to accept, then the most XP gained in 7 days wins. Equal XP is a draw. One battle at a time, no chat.
+- **Draft rules:** the founders still have to confirm them.
+- Players can switch challenges off, block and report. The app never gets another player's account id.
+- Socco's tour has a new step for battles.
+- **How:** the server keeps the score whenever XP arrives, and it freezes by itself at the end. See [Battles.swift](../SoccerMax/Screens/Battles.swift) and [the database file](../supabase/2026-12-31-battles.sql).
+- **Checked:** 42 checks of the rules on a local test database. Not tried with two real phones.
+- **Before release:** run the database file on Supabase. Until then the battles page can't load.
 
 ## Adding to this page
 

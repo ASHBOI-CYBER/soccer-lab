@@ -29,6 +29,7 @@ Find what is broken, open that file, fix it, then check it. For every file in th
 | Profile | [ProfileViews.swift](../SoccerMax/Screens/ProfileViews.swift) | [ProfileExtras.swift](../SoccerMax/Screens/ProfileExtras.swift) |
 | Skill map numbers | [SpiderGraph.swift](../SoccerMax/UI/SpiderGraph.swift) (`SkillMap`) | |
 | Rank, XP, leaderboard | [Ranks.swift](../SoccerMax/Screens/Ranks.swift), [Stats.swift](../SoccerMax/Data/Stats.swift) | [leaderboard database file](../supabase/2026-12-03-leaderboard-periods.sql) |
+| 1v1 battles | [Battles.swift](../SoccerMax/Screens/Battles.swift) | [rules and score](../supabase/2026-12-31-battles.sql) |
 | Streak | [Streaks.swift](../SoccerMax/Screens/Streaks.swift), [Streak.swift](../SoccerMax/Shared/Streak.swift) | |
 | Settings | [CardViews.swift](../SoccerMax/Screens/CardViews.swift) | |
 
@@ -93,6 +94,7 @@ Each part of `routes` is `picture-name=route`. Use `device=ipad` for iPad. A nam
 | `paywall` | the paywall |
 | `ob:<step>` | one onboarding step (names in `OBStep`) |
 | `coach:demo` | Ask Socco with example messages |
+| `tab:home:battle` | the battles page with example battles |
 | `tour:3` | step 3 of the tour |
 | `tour:auto:0` | the tour playing by itself |
 | `tourdue` | the tour starting as it does for a new subscriber |

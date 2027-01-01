@@ -22,6 +22,7 @@ struct HomeTab: View {
                     today.tourSpot(.today)
                     HomeRankCard()
                     GlobalBoardCard().tourSpot(.board)
+                    BattleCard().tourSpot(.battle)   // 1v1 battles (Battles.swift)
                     week
                     shortcuts
                     fuel

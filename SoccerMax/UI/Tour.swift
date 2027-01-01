@@ -9,7 +9,7 @@
 import SwiftUI
 
 /// The features that can be lit up.
-enum TourSpot: String { case coach, today, board, week, parts, run, film, food, foodPlan, skills }
+enum TourSpot: String { case coach, today, board, battle, week, parts, run, film, food, foodPlan, skills }
 
 struct TourStep {
     let tab: AppTab
@@ -29,6 +29,7 @@ final class Tour {
         TourStep(tab: .home, spot: .coach, title: "Ask Socco", text: "Got a question? Ask me any time. I know your position, your sessions and your food."),
         TourStep(tab: .home, spot: .today, title: "Today's session", text: "Your plan for today is always here, built around your position and your week. Start here every day."),
         TourStep(tab: .home, spot: .board, title: "Leaderboard", text: "Training earns you XP. See how you rank against players around the world."),
+        TourStep(tab: .home, spot: .battle, title: "1v1 battles", text: "Tap a player on the leaderboard to challenge them. The most XP in 7 days wins."),
         TourStep(tab: .training, spot: .week, title: "Your week", text: "Here's your whole week. Tap a day to see its drills, and set your match day so I can plan around it.", part: .plan),
         TourStep(tab: .training, spot: .parts, title: "Drills", text: "Want extra practice? Drills has the full library, ready-made sessions and voice drills.", part: .drills),
         TourStep(tab: .training, spot: .run, title: "Live run", text: "Going for a run? I'll track your distance, pace and route.", part: .fitness),

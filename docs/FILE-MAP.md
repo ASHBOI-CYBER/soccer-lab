@@ -225,6 +225,7 @@ python scripts/file_map.py
     - **[Technique/](../SoccerMax/Resources/Technique/)** *(1 files, mostly pictures, videos or fonts)*
   - **[Screens/](../SoccerMax/Screens/)**: the pages
     - [AIVision.swift](../SoccerMax/Screens/AIVision.swift): Shared by the AI features: consent, sign-in gate, server calls, frames from a clip, meal photos
+    - [Battles.swift](../SoccerMax/Screens/Battles.swift): 1v1 battles: Home card, battles page, keeping the score fresh
     - [BodyStep.swift](../SoccerMax/Screens/BodyStep.swift): Onboarding: age, height, weight
     - [CancelFlow.swift](../SoccerMax/Screens/CancelFlow.swift): Settings: why someone cancels, then Apple's page
     - [CardViews.swift](../SoccerMax/Screens/CardViews.swift): SETTINGS page, and one stat's page
@@ -333,6 +334,7 @@ python scripts/file_map.py
   - [2026-11-28-admin-dashboard.sql](../supabase/2026-11-28-admin-dashboard.sql): Numbers for the team dashboard
   - [2026-12-03-leaderboard-periods.sql](../supabase/2026-12-03-leaderboard-periods.sql): Leaderboard: today, week, total
   - [2026-12-27-live-call.sql](../supabase/2026-12-27-live-call.sql): Live call log and its limits (45 minutes a day)
+  - [2026-12-31-battles.sql](../supabase/2026-12-31-battles.sql): 1v1 battles: the rules, the score, who can be challenged
   - [make-setup.py](../supabase/make-setup.py): Joins the dated files into setup-new-project.sql
   - [setup-new-project.sql](../supabase/setup-new-project.sql): Database for a new, empty project (made by make-setup.py). Older than the newest dated files: run it again before using it
   - **[functions/](../supabase/functions/)**: server code

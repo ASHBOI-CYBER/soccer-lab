@@ -77,6 +77,7 @@
 		A36BC63C7A4F84D6A2252282 /* TrainingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137F0A30CF78899A361D670B /* TrainingSettings.swift */; };
 		89830AABCF184F9B4BE5C6C0 /* TrainingHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = A921FA85435094AB89830AAB /* TrainingHub.swift */; };
 		AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */; };
+		B4771E5D1C2F4E61A9D3C602 /* Battles.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4771E5D1C2F4E61A9D3C601 /* Battles.swift */; };
 		AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626D713BF730237AF474E30 /* FoodList.swift */; };
 		D3DB4193051721BBD68C20B8 /* FoodScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */; };
 		F3CACABB659059DBFCEE9291 /* AIVision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EC31E389EDDA5EF3CACABB /* AIVision.swift */; };
@@ -160,6 +161,7 @@
 		531514971BE576A529C4E117 /* WeeklyCheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyCheckIn.swift; sourceTree = "<group>"; };
 		137F0A30CF78899A361D670B /* TrainingSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingSettings.swift; sourceTree = "<group>"; };
 		4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ranks.swift; sourceTree = "<group>"; };
+		B4771E5D1C2F4E61A9D3C601 /* Battles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Battles.swift; sourceTree = "<group>"; };
 		9626D713BF730237AF474E30 /* FoodList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodList.swift; sourceTree = "<group>"; };
 		DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodScan.swift; sourceTree = "<group>"; };
 		98EC31E389EDDA5EF3CACABB /* AIVision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIVision.swift; sourceTree = "<group>"; };
@@ -379,6 +381,7 @@
 				531514971BE576A529C4E117 /* WeeklyCheckIn.swift */,
 				137F0A30CF78899A361D670B /* TrainingSettings.swift */,
 				4BA38A0E4E7FE80FAE3CEFBB /* Ranks.swift */,
+				B4771E5D1C2F4E61A9D3C601 /* Battles.swift */,
 				9626D713BF730237AF474E30 /* FoodList.swift */,
 				DAF3AAF1E1F5D580D3DB4193 /* FoodScan.swift */,
 				98EC31E389EDDA5EF3CACABB /* AIVision.swift */,
@@ -652,6 +655,7 @@
 				37163E8265F384A927692763 /* WeeklyCheckIn.swift in Sources */,
 				A36BC63C7A4F84D6A2252282 /* TrainingSettings.swift in Sources */,
 				AE3CEFBBDF3C81B2CC5C0962 /* Ranks.swift in Sources */,
+				B4771E5D1C2F4E61A9D3C602 /* Battles.swift in Sources */,
 				AF474E30C2F3DC1D027771B7 /* FoodList.swift in Sources */,
 				D3DB4193051721BBD68C20B8 /* FoodScan.swift in Sources */,
 				F3CACABB659059DBFCEE9291 /* AIVision.swift in Sources */,

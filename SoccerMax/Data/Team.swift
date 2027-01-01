@@ -1102,6 +1102,13 @@ final class SupabaseREST {
         let known = ["no team with that code": "No team has that code.", "no gift with that code": "No team or gift has that code.",
                      "your own code": "That's your own gift code — send it to a friend.", "already on a team": "You're already on a team.",
                      "leave your team first": "Leave your team first.", "too many teams": "You're on 10 teams — leave one first.", "team is full": "That team is full (30 players).",
+                     // 1v1 battles (supabase/2026-12-31-battles.sql)
+                     "battle_unavailable": "You can't challenge this player.", "battle_hidden": "Show yourself on the leaderboard first.",
+                     "battle_catching_up": "Your XP is still being added to the leaderboard. Try again later.",
+                     "battle_busy_me": "Finish your battle first.", "battle_busy_them": "They're already in a battle.",
+                     "battle_waiting": "You already have a challenge waiting for an answer.", "battle_answer_first": "They already challenged you. Answer it on Home.",
+                     "battle_limit": "You've sent 5 challenges today. Try again tomorrow.", "battle_declined": "They turned you down. You can ask again in a few days.",
+                     "battle_gone": "This challenge is no longer open.",
                      "slow down": "Slow down — a few posts a minute.", "check constraint": "That's too long."]
         return known.first { m.contains($0.key) }?.value ?? "Something went wrong. Try again."
     }
